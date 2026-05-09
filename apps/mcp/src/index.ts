@@ -840,7 +840,13 @@ declare const Bun:
       serve: (opts: unknown) => { port: number };
     };
 
-if (typeof Bun !== "undefined") {
+// Stdio-only mode: when stdin is piped (Claude Code consumption), the HTTP/WS
+// server adds no value — Claude Code talks JSON-RPC over stdio and never opens
+// a socket to us. Skipping Bun.serve avoids competing for $PORT with the dev
+// server (5417) and means stdio installs need no PORT override.
+const STDIO_ONLY = !process.stdin.isTTY;
+
+if (typeof Bun !== "undefined" && !STDIO_ONLY) {
   Bun.serve({
     port: PORT,
     // Brain-agent SSE streams can stay open for the duration of a long
@@ -883,16 +889,14 @@ if (typeof Bun !== "undefined") {
       },
     },
   });
-  // stderr — keep stdout clean for the JSON-RPC channel.
-  if (process.stdin.isTTY) {
-    console.log(
-      `[mcp] ${SERVER_NAME}@${SERVER_VERSION} listening http://localhost:${PORT} ws://localhost:${PORT}/ws · vault=${realVaultPath} · ${registry.list().length} tools`
-    );
-  } else {
-    console.error(
-      `[mcp] ${SERVER_NAME}@${SERVER_VERSION} listening http://localhost:${PORT} ws://localhost:${PORT}/ws · vault=${realVaultPath} · ${registry.list().length} tools`
-    );
-  }
+  console.log(
+    `[mcp] ${SERVER_NAME}@${SERVER_VERSION} listening http://localhost:${PORT} ws://localhost:${PORT}/ws · vault=${realVaultPath} · ${registry.list().length} tools`
+  );
+} else if (STDIO_ONLY) {
+  // stderr only — stdout is the JSON-RPC channel.
+  console.error(
+    `[mcp] ${SERVER_NAME}@${SERVER_VERSION} stdio-only · vault=${realVaultPath} · ${registry.list().length} tools`
+  );
 } else {
   console.error("[mcp] Bun runtime required. Run with: bun run dev:mcp");
 }
