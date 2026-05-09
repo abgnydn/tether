@@ -1,0 +1,271 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+
+/* VaultTopbar — Solid port of v1's vault-topbar styling. The v1 version was
+   inline-style-heavy; we lift it into a proper CSS file so the component is
+   themable from `tokens.css` and works with our existing radial-gradient
+   stage backdrop. Cosmic-violet + cyan, Space Grotesk on chrome,
+   monospace on chips — same tone as `vault.css`. */
+
+/* The HUD root uses BOTH `.mv-vault-topbar` (component-private styling) and
+   `.vault-topbar` (the older bottom-anchored selector from vault.css that
+   the orbit's error pill was already aware of). The compound selector
+   `.mv-vault-topbar.vault-topbar` below wins specificity over the grid
+   layout in vault.css and forces the dense flex HUD layout. */
+.mv-vault-topbar,
+.mv-vault-topbar.vault-topbar {
+  position: absolute;
+  bottom: 14px;
+  left: 14px;
+  right: 14px;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: rgba(7, 7, 12, 0.55);
+  border: 1px solid var(--border, rgba(103, 232, 249, 0.08));
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  flex-wrap: wrap;
+  /* defeat the grid-template-columns from vault.css's older .vault-topbar */
+  grid-template-columns: none;
+}
+
+/* Brand badge ────────────────────────────────────────────────────────────── */
+
+.mv-vt__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 10px 4px 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border, rgba(255, 255, 255, 0.08));
+  font-family: var(--font-heading, "Space Grotesk", system-ui, sans-serif);
+  flex-shrink: 0;
+}
+
+.mv-vt__brand-logo {
+  font-size: 14px;
+  line-height: 1;
+  color: var(--accent, #a78bfa);
+}
+
+.mv-vault-topbar[data-brand="davakasasi"] .mv-vt__brand-logo {
+  color: var(--cyan, #67e8f9);
+}
+
+.mv-vt__brand-count {
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: var(--text-muted, rgba(148, 163, 184, 0.7));
+}
+
+.mv-vt__spacer {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+/* Search ─────────────────────────────────────────────────────────────────── */
+
+.mv-vt__search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(7, 7, 12, 0.6);
+  border: 1px solid var(--border-strong, rgba(103, 232, 249, 0.18));
+  width: min(360px, 40vw);
+  flex-shrink: 0;
+}
+
+.mv-vt__search:focus-within {
+  border-color: var(--accent, #a78bfa);
+  box-shadow: 0 0 0 3px var(--accent-soft, rgba(167, 139, 250, 0.18));
+}
+
+.mv-vt__search-icon {
+  color: var(--text-muted, rgba(148, 163, 184, 0.55));
+  font-size: 13px;
+}
+
+.mv-vt__search-input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--text, #f0f9ff);
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-size: 13px;
+}
+
+.mv-vt__search-input::placeholder {
+  color: var(--text-muted, rgba(148, 163, 184, 0.55));
+}
+
+/* Stats chips ────────────────────────────────────────────────────────────── */
+
+.mv-vt__stats {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.mv-vt__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border, rgba(255, 255, 255, 0.08));
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: var(--text-dim, rgba(226, 232, 240, 0.78));
+  white-space: nowrap;
+  position: relative;
+}
+
+.mv-vt__chip--muted {
+  color: var(--text-muted, rgba(148, 163, 184, 0.55));
+}
+
+.mv-vt__chip--amber {
+  color: rgba(251, 191, 36, 0.9);
+  border-color: rgba(251, 191, 36, 0.35);
+  background: rgba(251, 191, 36, 0.08);
+}
+
+.mv-vt__chip--alert {
+  color: rgba(248, 113, 113, 0.95);
+  border-color: rgba(248, 113, 113, 0.4);
+  background: rgba(248, 113, 113, 0.1);
+  animation: mvVtPulse 1.6s ease-in-out infinite;
+}
+
+@keyframes mvVtPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(248, 113, 113, 0.18); }
+  50%      { box-shadow: 0 0 0 6px rgba(248, 113, 113, 0); }
+}
+
+.mv-vt__chip-key {
+  color: var(--text-muted, rgba(148, 163, 184, 0.55));
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 10px;
+}
+
+.mv-vt__chip-val {
+  color: var(--text, #f0f9ff);
+  font-weight: 600;
+}
+
+.mv-vt__chip--amber .mv-vt__chip-val {
+  color: rgba(251, 191, 36, 1);
+}
+
+.mv-vt__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.mv-vt__dot--alert {
+  background: rgba(248, 113, 113, 0.95);
+  box-shadow: 0 0 8px rgba(248, 113, 113, 0.7);
+}
+
+/* Buttons ────────────────────────────────────────────────────────────────── */
+
+.mv-vt__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text-dim, rgba(226, 232, 240, 0.8));
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  border: 1px solid var(--border, rgba(255, 255, 255, 0.08));
+  cursor: pointer;
+  transition:
+    background 120ms ease,
+    color 120ms ease,
+    border-color 120ms ease;
+  white-space: nowrap;
+}
+
+.mv-vt__btn:hover {
+  background: rgba(167, 139, 250, 0.12);
+  border-color: rgba(167, 139, 250, 0.4);
+  color: var(--text, #f0f9ff);
+}
+
+.mv-vt__btn.is-pressed {
+  background: rgba(52, 211, 153, 0.12);
+  border-color: rgba(52, 211, 153, 0.35);
+  color: rgba(52, 211, 153, 0.95);
+}
+
+.mv-vt__btn-icon {
+  font-size: 13px;
+  line-height: 1;
+  opacity: 0.85;
+}
+
+.mv-vt__btn[data-mode="embeddings"] {
+  border-color: rgba(167, 139, 250, 0.45);
+  color: rgba(167, 139, 250, 0.95);
+  background: rgba(167, 139, 250, 0.12);
+}
+
+.mv-vt__btn[data-mode="tfidf"] {
+  border-color: rgba(103, 232, 249, 0.4);
+  color: rgba(103, 232, 249, 0.95);
+  background: rgba(103, 232, 249, 0.08);
+}
+
+/* Mini progress chip embedded in the semantic-edges button. */
+.mv-vt__chip-mini {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: rgba(251, 191, 36, 0.12);
+  border: 1px solid rgba(251, 191, 36, 0.4);
+  color: rgba(251, 191, 36, 0.95);
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1;
+  overflow: hidden;
+}
+
+.mv-vt__progress {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 2px;
+  background: rgba(251, 191, 36, 0.95);
+  transition: width 200ms ease;
+}
+
+/* Collab presence slot — sits between the brand badge and the search box. */
+.mv-vt__presence {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding-left: 6px;
+  padding-right: 6px;
+  border-left: 1px solid rgba(255, 255, 255, 0.06);
+}

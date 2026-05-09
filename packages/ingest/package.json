@@ -1,0 +1,31 @@
+{
+  "name": "@markview/ingest",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "main": "./index.ts",
+  "types": "./index.ts",
+  "exports": {
+    ".": "./index.ts",
+    "./docx": "./docx.ts",
+    "./pdf": "./pdf.ts",
+    "./csv": "./csv.ts",
+    "./xlsx": "./xlsx.ts",
+    "./udf": "./udf.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "bun test"
+  },
+  "dependencies": {
+    "@markview/core": "workspace:*",
+    "jszip": "^3.10.1",
+    "mammoth": "^1.12.0",
+    "pdfjs-dist": "^5.4.296",
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.1.14",
+    "typescript": "^5.7.2"
+  }
+}

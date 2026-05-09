@@ -1,0 +1,17 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "outDir": "dist",
+    "types": ["vite/client", "@webgpu/types"],
+    "paths": {
+      "@markview/core": ["../../packages/core"],
+      "@markview/viewer": ["../../packages/viewer"],
+      "@markview/kernels": ["../../packages/kernels"],
+      "@markview/ingest": ["../../packages/ingest"],
+      "@markview/storage": ["../../packages/storage"],
+      "@markview/veil": ["../../packages/veil"]
+    }
+  },
+  "include": ["src", "vite.config.ts"],
+  "exclude": ["src/**/*.test.ts", "src/**/*.test.tsx"]
+}

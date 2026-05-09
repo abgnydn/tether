@@ -1,0 +1,80 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+
+/* PresenceBar — stack-of-avatars + overflow chip.
+ *
+ * Class names re-rooted to the `mv-presence` namespace (Solid port). Visuals
+ * mirror v1's collab.css verbatim where possible — same 30% overlap, same
+ * 28px circle, same overflow-chip pill shape. */
+
+.mv-presence {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: inherit;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.78);
+  user-select: none;
+  pointer-events: auto;
+}
+
+.mv-presence__empty {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  color: rgba(255, 255, 255, 0.45);
+  font-variant: small-caps;
+  letter-spacing: 0.05em;
+}
+
+.mv-presence__stack {
+  display: inline-flex;
+  align-items: center;
+}
+
+.mv-presence__avatar {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid #0c0c14;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #fff;
+  cursor: default;
+  transition: transform 120ms ease, box-shadow 120ms ease;
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.35);
+  /* Soft lift so the colour reads as a chip not a flat disc. */
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.18),
+    0 1px 2px rgba(0, 0, 0, 0.35);
+}
+
+.mv-presence__avatar:hover {
+  transform: translateY(-1px);
+  z-index: 200 !important;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.32),
+    0 4px 12px rgba(0, 0, 0, 0.5);
+}
+
+.mv-presence__initials {
+  pointer-events: none;
+  line-height: 1;
+}
+
+.mv-presence__more {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}

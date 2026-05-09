@@ -1,0 +1,132 @@
+# SPDX-License-Identifier: Apache-2.0
+#
+# Cloudflare Workers deploy for markview-brain v2.
+#
+# Two jobs ship two Workers from `apps/mcp/workers/`:
+#   - share  → share.markview.app  (read-only /share/:id renderer, R2 + KV)
+#   - yjs    → yjs signaling Durable Object (no public HTTP surface)
+#
+# Required GitHub secrets:
+#   - CLOUDFLARE_API_TOKEN     (Workers:Edit, R2:Edit, KV:Edit)
+#   - CLOUDFLARE_ACCOUNT_ID
+#
+# Path filter is intentionally narrow — Workers source lives only under
+# `apps/mcp/workers/**` and its `wrangler.toml`. SPA edits never trigger
+# this workflow.
+
+name: deploy-workers
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "apps/mcp/workers/**"
+      - "apps/mcp/workers/wrangler.toml"
+      - ".github/workflows/deploy-workers.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-workers-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  share:
+    name: deploy share worker
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.13
+
+      - name: Cache bun store
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.bun/install/cache
+            node_modules
+          key: ${{ runner.os }}-bun-${{ hashFiles('bun.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-bun-
+
+      - name: Install
+        run: bun install --frozen-lockfile
+
+      - name: Typecheck workers
+        run: bun --filter "@markview/mcp" typecheck
+
+      - name: Test share worker
+        run: bun test apps/mcp/workers/share.test.ts
+
+      - name: Deploy share worker
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: apps/mcp/workers
+          command: deploy --env share
+
+      # Smoke test: the share Worker has no dedicated /health endpoint
+      # (route regex only matches /share/:id, everything else returns 404).
+      # We assert the origin is reachable AND not 5xx — a 404 at "/" is
+      # the expected healthy response, a 5xx means the Worker crashed.
+      - name: Smoke test share.markview.app
+        run: |
+          code=$(curl -fsS -o /dev/null -w "%{http_code}" --max-time 10 "https://share.markview.app/" || echo "000")
+          echo "share.markview.app/ → HTTP $code"
+          if [[ "$code" =~ ^5 ]] || [[ "$code" == "000" ]]; then
+            echo "::error::share Worker returned $code — deploy is unhealthy"
+            exit 1
+          fi
+
+  yjs:
+    name: deploy yjs signaling worker
+    runs-on: ubuntu-latest
+    needs: share
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.13
+
+      - name: Cache bun store
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.bun/install/cache
+            node_modules
+          key: ${{ runner.os }}-bun-${{ hashFiles('bun.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-bun-
+
+      - name: Install
+        run: bun install --frozen-lockfile
+
+      - name: Deploy yjs worker
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: apps/mcp/workers
+          command: deploy --env yjs
+
+      # No smoke step for yjs: DO routes are session-bound, no public
+      # health endpoint by design. The DO only accepts WebSocket upgrades
+      # to room-scoped paths; a curl to the root would just confuse the
+      # signal — wrangler deploy's own success is the deploy gate.

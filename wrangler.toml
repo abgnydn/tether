@@ -1,0 +1,42 @@
+name = "markview-brain"
+compatibility_date = "2026-04-01"
+compatibility_flags = ["nodejs_compat"]
+pages_build_output_dir = "apps/web/dist"
+
+# --------------------------------------------------------------
+# This is the PAGES-side wrangler config (the SolidJS SPA).
+# The two compute workers (share + yjs) have their own config
+# at `apps/mcp/workers/wrangler.toml` and are deployed separately.
+#
+# Provisioning checklist (one-time):
+#   wrangler pages project create markview-brain --production-branch main
+#   wrangler r2 bucket create markview-shares
+#   wrangler r2 bucket create markview-shares-preview
+#   wrangler kv:namespace create SHARE_KV
+#   wrangler kv:namespace create SHARE_KV --preview
+# Then paste the resulting ids into the placeholders below.
+# --------------------------------------------------------------
+
+# Yjs collab signaling — Durable Object. The DO class itself ships
+# with the `markview-yjs` worker (apps/mcp/workers/yjs-room.ts);
+# Pages binds to it by `script_name` so the SPA's API routes can
+# reach the same DO instances the worker exposes at /yjs/:room.
+[[durable_objects.bindings]]
+name = "YJS_SIGNAL"
+class_name = "YjsSignalRoom"
+script_name = "markview-yjs"
+
+# R2 — shared-doc snapshot bucket. The local MCP server is the only
+# writer; the `markview-share` worker is the only reader.
+[[r2_buckets]]
+binding = "SHARES"
+bucket_name = "markview-shares"
+preview_bucket_name = "markview-shares-preview"
+
+# KV — share metadata + short-lived tokens.
+# create with: wrangler kv:namespace create SHARE_KV
+# create with: wrangler kv:namespace create SHARE_KV --preview
+[[kv_namespaces]]
+binding = "SHARE_KV"
+id = "REPLACE_WITH_SHARE_KV_ID"          # TODO: paste namespace id from `wrangler kv:namespace create SHARE_KV`
+preview_id = "REPLACE_WITH_SHARE_KV_PREVIEW_ID"  # TODO: paste preview id from the --preview variant

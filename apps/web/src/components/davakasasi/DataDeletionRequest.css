@@ -1,0 +1,384 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+
+/* ──────────────────────────────────────────────────────────────────────
+   Themis — KVKK Madde 11 right-to-be-forgotten surface.
+   Styles the DataDeletionRequest section + its 2-stage confirmation modal.
+   Shares brand tokens with the rest of the davakasasi page (cosmic-violet
+   palette, BEM naming, bilingual two-line headers).
+   ──────────────────────────────────────────────────────────────────── */
+
+.kvkk-deletion {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px 20px;
+  margin: 16px 0;
+  border: 1px solid var(--border, rgba(255, 255, 255, 0.08));
+  border-radius: var(--radius-md, 10px);
+  background: rgba(255, 255, 255, 0.02);
+  font-family: var(--font-body, system-ui, -apple-system, sans-serif);
+  color: var(--fg, #d8d6e6);
+}
+
+.kvkk-deletion__head {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  padding-bottom: 12px;
+}
+
+.kvkk-deletion__title {
+  font-family: var(--font-heading, "Space Grotesk", sans-serif);
+  font-size: 1.05rem;
+  font-weight: 600;
+  margin: 0;
+  color: var(--fg-strong, #f4f2ff);
+}
+
+.kvkk-deletion__title-en {
+  color: var(--fg-muted, #9b96b6);
+  font-weight: 400;
+  font-size: 0.95em;
+}
+
+.kvkk-deletion__sub {
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--fg-muted, #9b96b6);
+  margin: 0;
+}
+
+.kvkk-deletion__sub-en {
+  color: rgba(155, 150, 182, 0.7);
+}
+
+.kvkk-deletion__row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.kvkk-deletion__label {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--fg-strong, #f4f2ff);
+}
+
+.kvkk-deletion__radio-row {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+}
+
+.kvkk-deletion__radio-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.kvkk-deletion__input,
+.kvkk-deletion__select,
+.kvkk-deletion__textarea {
+  background: rgba(0, 0, 0, 0.32);
+  border: 1px solid var(--border, rgba(255, 255, 255, 0.1));
+  color: var(--fg, #d8d6e6);
+  padding: 8px 10px;
+  font-size: 0.9rem;
+  border-radius: var(--radius-sm, 6px);
+  font-family: inherit;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.kvkk-deletion__input:focus,
+.kvkk-deletion__select:focus,
+.kvkk-deletion__textarea:focus {
+  outline: 2px solid var(--accent, #8a7df0);
+  outline-offset: -1px;
+}
+
+.kvkk-deletion__textarea {
+  resize: vertical;
+  min-height: 64px;
+  font-family: inherit;
+}
+
+.kvkk-deletion__hint {
+  font-size: 0.8rem;
+  color: var(--fg-muted, #9b96b6);
+  margin: 0;
+}
+
+.kvkk-deletion__hint--error {
+  color: var(--danger, #e07b7b);
+}
+
+.kvkk-deletion__cap {
+  font-size: 0.8em;
+  color: var(--fg-muted, #9b96b6);
+  font-weight: 400;
+}
+
+.kvkk-deletion__required {
+  color: var(--danger, #e07b7b);
+  font-weight: 700;
+}
+
+.kvkk-deletion__warn {
+  background: rgba(255, 200, 100, 0.08);
+  border: 1px solid rgba(255, 200, 100, 0.3);
+  color: #f5d59a;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm, 6px);
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.kvkk-deletion__action-row {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+  padding-top: 6px;
+}
+
+.kvkk-deletion__btn {
+  background: var(--accent, #8a7df0);
+  color: #0b0a14;
+  border: none;
+  padding: 9px 18px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border-radius: var(--radius-sm, 6px);
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.kvkk-deletion__btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.kvkk-deletion__btn:not(:disabled):hover {
+  filter: brightness(1.1);
+}
+
+.kvkk-deletion__error {
+  background: rgba(190, 60, 60, 0.12);
+  border: 1px solid rgba(190, 60, 60, 0.4);
+  color: #f0a8a8;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm, 6px);
+  font-size: 0.85rem;
+  margin: 0;
+}
+
+/* ─── Acknowledgement panel (post-submit) ─────────────────────────── */
+
+.kvkk-deletion__ack {
+  margin-top: 4px;
+  background: rgba(125, 240, 175, 0.06);
+  border: 1px solid rgba(125, 240, 175, 0.3);
+  border-radius: var(--radius-sm, 6px);
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.kvkk-deletion__ack-title {
+  margin: 0;
+  font-size: 0.95rem;
+  color: #a8e8c2;
+  font-weight: 600;
+}
+
+.kvkk-deletion__ack-sub {
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--fg-muted, #9b96b6);
+  margin: 0;
+}
+
+.kvkk-deletion__ack-sub-en {
+  color: rgba(155, 150, 182, 0.7);
+}
+
+.kvkk-deletion__ack-grid {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 6px 12px;
+  margin: 6px 0 0;
+  font-size: 0.85rem;
+}
+
+.kvkk-deletion__ack-grid dt {
+  color: var(--fg-muted, #9b96b6);
+  font-weight: 500;
+  align-self: center;
+}
+
+.kvkk-deletion__ack-grid dd {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.kvkk-deletion__ack-grid code {
+  font-family: var(--font-mono, ui-monospace, "SF Mono", Menlo, monospace);
+  font-size: 0.78rem;
+  background: rgba(0, 0, 0, 0.36);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  padding: 2px 6px;
+  border-radius: 4px;
+  word-break: break-all;
+  color: #d8d6e6;
+}
+
+.kvkk-deletion__copy {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: var(--fg, #d8d6e6);
+  padding: 2px 8px;
+  font-size: 0.75rem;
+  border-radius: 4px;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.kvkk-deletion__copy:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+/* ─── Confirmation modal ──────────────────────────────────────────── */
+
+.kvkk-deletion__modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 16px;
+}
+
+.kvkk-deletion__modal {
+  background: var(--bg-elevated, #14122a);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-md, 10px);
+  max-width: 540px;
+  width: 100%;
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  color: var(--fg, #d8d6e6);
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.6);
+}
+
+.kvkk-deletion__modal-title {
+  margin: 0;
+  font-family: var(--font-heading, "Space Grotesk", sans-serif);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #f5b9b9;
+}
+
+.kvkk-deletion__modal-title-en {
+  color: rgba(245, 185, 185, 0.7);
+  font-weight: 400;
+  font-size: 0.92em;
+}
+
+.kvkk-deletion__modal-body {
+  font-size: 0.88rem;
+  line-height: 1.55;
+  margin: 0;
+  color: var(--fg-muted, #c2bee0);
+}
+
+.kvkk-deletion__modal-body-en {
+  color: rgba(194, 190, 224, 0.7);
+}
+
+.kvkk-deletion__modal-body--strong {
+  color: var(--fg-strong, #f4f2ff);
+  font-weight: 500;
+}
+
+.kvkk-deletion__modal-token {
+  display: inline-block;
+  background: rgba(255, 255, 255, 0.08);
+  padding: 1px 7px;
+  border-radius: 3px;
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 0.95em;
+  color: #f5b9b9;
+  font-weight: 600;
+}
+
+.kvkk-deletion__modal-input {
+  background: rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: var(--fg, #d8d6e6);
+  padding: 10px 12px;
+  font-size: 1rem;
+  border-radius: var(--radius-sm, 6px);
+  font-family: var(--font-mono, ui-monospace, monospace);
+  text-align: center;
+  letter-spacing: 0.1em;
+}
+
+.kvkk-deletion__modal-input:focus {
+  outline: 2px solid #f5b9b9;
+  outline-offset: -1px;
+}
+
+.kvkk-deletion__modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding-top: 4px;
+}
+
+.kvkk-deletion__modal-cancel,
+.kvkk-deletion__modal-submit {
+  padding: 8px 16px;
+  border-radius: var(--radius-sm, 6px);
+  font-size: 0.88rem;
+  font-weight: 500;
+  cursor: pointer;
+  font-family: inherit;
+  border: 1px solid transparent;
+}
+
+.kvkk-deletion__modal-cancel {
+  background: transparent;
+  border-color: rgba(255, 255, 255, 0.12);
+  color: var(--fg, #d8d6e6);
+}
+
+.kvkk-deletion__modal-cancel:hover {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.kvkk-deletion__modal-submit {
+  background: #c44;
+  color: #1a1124;
+  font-weight: 700;
+}
+
+.kvkk-deletion__modal-submit:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.kvkk-deletion__modal-submit:not(:disabled):hover {
+  background: #d55;
+}

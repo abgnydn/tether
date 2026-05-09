@@ -1,0 +1,4 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "include": ["index.ts", "docx.ts", "pdf.ts", "csv.ts", "xlsx.ts", "udf.ts", "common.ts", "test/**/*.ts"]
+}

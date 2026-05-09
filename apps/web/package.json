@@ -1,0 +1,42 @@
+{
+  "name": "@markview/web",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test:e2e": "playwright test",
+    "test:e2e:headed": "playwright test --headed",
+    "test:e2e:install": "playwright install --with-deps chromium"
+  },
+  "dependencies": {
+    "@solidjs/router": "^0.15.1",
+    "@huggingface/transformers": "^3.0.0",
+    "@mlc-ai/web-llm": "^0.2.82",
+    "dexie": "^4.0.10",
+    "jspdf": "^2.5.1",
+    "solid-js": "^1.8.0",
+    "three": "^0.171.0",
+    "postprocessing": "^6.39.1",
+    "troika-three-text": "^0.52.0",
+    "yjs": "^13.6.20"
+  },
+  "devDependencies": {
+    "@markview/core": "workspace:*",
+    "@markview/ingest": "workspace:*",
+    "@markview/kernels": "workspace:*",
+    "@markview/storage": "workspace:*",
+    "@markview/veil": "workspace:*",
+    "@markview/viewer": "workspace:*",
+    "@playwright/test": "^1.49.0",
+    "@types/jspdf": "^2.0.0",
+    "@types/three": "^0.171.0",
+    "@webgpu/types": "^0.1.51",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.3",
+    "vite-plugin-solid": "^2.11.0"
+  }
+}

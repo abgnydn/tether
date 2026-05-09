@@ -1,0 +1,21 @@
+{
+  "_comment_format": "JSON-with-comments rejected by node's JSON.parse — keys prefixed with `_` carry rationale.",
+  "_comment_headroom": "Caps are ~1.3 x today's measurement, rounded to clean power-of-2-ish numbers. Today's actuals (2026-04-27): markview-doc.js = 49560 B / 15711 B gzip; apps/web index entry = 937588 B / 270 KB gzip.",
+  "_comment_intent": "A normal feature change should not trip the budget. A real regression (a dependency we forgot was bundled, an un-lazy KaTeX, etc.) will.",
+  "budgets": [
+    {
+      "label": "<markview-doc> webcomponent",
+      "_comment": "INDEX.md claim: 48.4 KB minified, 15.3 KB gzipped. Cap = 64 KiB / 20 KiB (~1.3x).",
+      "glob": "packages/viewer/dist/markview-doc.js",
+      "maxBytes": 65536,
+      "maxBytesGzipped": 20480
+    },
+    {
+      "label": "SPA initial bundle",
+      "_comment": "apps/web/dist/assets/index-*.js — Vite-hashed entry referenced from index.html. There are several index-*.js chunks; the budget runs per-file. Cap = 1.25 MiB raw / 360 KiB gzip (~1.3x today's 937 KB / 270 KB gzip on the fattest entry).",
+      "glob": "apps/web/dist/assets/index-*.js",
+      "maxBytes": 1310720,
+      "maxBytesGzipped": 368640
+    }
+  ]
+}

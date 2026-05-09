@@ -1,0 +1,29 @@
+{
+  "name": "@markview/viewer",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./index.ts",
+  "types": "./index.ts",
+  "exports": {
+    ".": "./index.ts",
+    "./markview-doc": "./src/markview-doc.ts",
+    "./render": "./src/render.ts",
+    "./styles": "./src/styles.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "bun run dist-config.ts",
+    "test": "bun test"
+  },
+  "dependencies": {
+    "@markview/core": "workspace:*",
+    "marked": "^12.0.0"
+  },
+  "devDependencies": {
+    "bun-types": "^1.1.42",
+    "esbuild": "^0.25.0",
+    "happy-dom": "^15.11.0",
+    "typescript": "^5.7.2"
+  }
+}

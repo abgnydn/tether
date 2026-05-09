@@ -1,0 +1,123 @@
+# SPDX-License-Identifier: Apache-2.0
+#
+# Production deploy for markview-brain v2.
+#
+# Two parallel jobs ship two CF Pages projects from the same repo:
+#   - markview-app  → https://markview.app        (default skin)
+#   - davakasasi    → https://davakasasi.com      (TR lawyer sibling skin)
+#
+# Required GitHub secrets (set once via `bun run provision:cf:with-secrets`,
+# which calls `apps/mcp/scripts/provision-cf.sh --with-secrets`):
+#   - CLOUDFLARE_API_TOKEN     (Pages:Edit, R2:Edit, KV:Edit, Workers:Edit)
+#   - CLOUDFLARE_ACCOUNT_ID
+#
+# Trade-off: deliberate non-dependency on ci.yml.
+# We do NOT gate this deploy on `workflow_run: ci` because the cross-workflow
+# rollback story is messy (a green deploy pinned to a SHA whose CI later went
+# red is harder to revert than just pushing a fix forward) and waiting for the
+# ubuntu+macos matrix would double our deploy latency. CI runs in parallel on
+# the same SHA — a red CI run is loud enough in the dashboard to catch by eye
+# while the deploy ships, and prod gets a `curl | grep <title>` smoke step at
+# the end of each job which is the only check that matters for "site is up".
+
+name: deploy-prod
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "apps/web/**"
+      - "packages/**"
+      - "apps/mcp/scripts/provision-cf.sh"
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-prod-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  deploy-markview:
+    name: deploy markview-app → markview.app
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      deployments: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.13
+
+      - name: Install
+        run: bun install --frozen-lockfile
+
+      - name: Build
+        run: bun run build
+
+      - name: Build webcomponent dist (for bundle budget)
+        run: bun --filter @markview/viewer build
+
+      # fail-fast — never deploy a regressed bundle.
+      # No --report-only flag: a budget violation exits 1 and skips the deploy.
+      # Caps are in scripts/bundle-budget.json with ~30% headroom over today's actuals.
+      - name: Bundle size budget (enforce)
+        run: bun run scripts/check-bundle-size.mjs
+
+      - name: Deploy to Cloudflare Pages (markview-app)
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy apps/web/dist --project-name=markview-app --branch=main
+
+      - name: Smoke test markview.app
+        run: |
+          curl -fsS https://markview.app | grep -q '<title>'
+
+  deploy-davakasasi:
+    name: deploy davakasasi → davakasasi.com
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      deployments: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.13
+
+      - name: Install
+        run: bun install --frozen-lockfile
+
+      - name: Build
+        run: bun run build
+
+      - name: Build webcomponent dist (for bundle budget)
+        run: bun --filter @markview/viewer build
+
+      # fail-fast — never deploy a regressed bundle.
+      - name: Bundle size budget (enforce)
+        run: bun run scripts/check-bundle-size.mjs
+
+      - name: Deploy to Cloudflare Pages (davakasasi)
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy apps/web/dist --project-name=davakasasi --branch=main
+
+      - name: Smoke test davakasasi.com
+        run: |
+          curl -fsS https://davakasasi.com | grep -q '<title>'

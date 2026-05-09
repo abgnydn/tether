@@ -1,0 +1,52 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+
+:root {
+  --bg: #07070c;
+  --bg-raised: #12121a;
+  --bg-card: rgba(24, 24, 36, 0.6);
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.18);
+  --text: #e8e8ef;
+  --text-dim: #9a9ab0;
+  --text-muted: #6a6a80;
+  --accent: #a78bfa;
+  --accent-soft: rgba(167, 139, 250, 0.15);
+  --accent-strong: #c4b5fd;
+  --cyan: #67e8f9;
+  --yellow: #fde047;
+  --success: #86efac;
+  --danger: #fca5a5;
+  --radius: 14px;
+  --radius-sm: 8px;
+  --font-heading: "Space Grotesk", -apple-system, BlinkMacSystemFont, "Inter", system-ui, sans-serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-image:
+    radial-gradient(1200px 700px at 75% 110%, rgba(167, 139, 250, 0.18), transparent 60%),
+    radial-gradient(900px 600px at 10% -10%, rgba(103, 232, 249, 0.08), transparent 60%);
+  background-attachment: fixed;
+}

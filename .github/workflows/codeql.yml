@@ -1,0 +1,70 @@
+# SPDX-License-Identifier: Apache-2.0
+#
+# CodeQL — GitHub-hosted SAST for markview-brain v2.
+#
+# Free for public repos. Catches SQL injection, XSS, command injection, and
+# ~150 other CWE patterns across our JS/TS surface (apps/web, apps/mcp,
+# packages/*, scripts/*). WGSL kernels are out of scope — CodeQL doesn't
+# speak WGSL, and they have no input from user-controlled strings anyway.
+#
+# Submodules: zero-tvm/ is recursive-checked-out so the workspace resolves,
+# but explicitly paths-ignored — it has its own CodeQL workflow upstream.
+
+name: codeql
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    # Weekly Monday 04:23 UTC = Monday 11:23 Asia/Bangkok.
+    # Staggered minute/hour avoids the GitHub cron herd at HH:00.
+    - cron: '23 4 * * 1'
+
+concurrency:
+  group: codeql-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  actions: read
+  contents: read
+  security-events: write
+
+jobs:
+  analyze:
+    name: analyze (${{ matrix.language }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        language: [javascript-typescript]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Initialize CodeQL
+        uses: github/codeql-action/init@v3
+        with:
+          languages: ${{ matrix.language }}
+          # Inline config so contributors see the rule set without leaving
+          # this file. security-and-quality is the broader of the two GH
+          # bundled suites (security-extended + maintainability + reliability).
+          config: |
+            disable-default-queries: false
+            queries:
+              - uses: security-and-quality
+            paths-ignore:
+              - 'node_modules/**'
+              - 'dist/**'
+              - 'build/**'
+              - '**/*.min.js'
+              - 'zero-tvm/**'
+
+      - name: Perform CodeQL Analysis
+        uses: github/codeql-action/analyze@v3
+        with:
+          category: "/language:${{ matrix.language }}"

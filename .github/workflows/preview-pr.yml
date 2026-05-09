@@ -1,0 +1,156 @@
+# SPDX-License-Identifier: Apache-2.0
+#
+# Preview deploys for pull requests.
+#
+# Single project: markview-app only. We deliberately do NOT preview-deploy the
+# davakasasi skin: random `*.markview-app.pages.dev` URLs are fine, but random
+# `*.davakasasi.pages.dev` URLs would risk Google indexing the lawyer surface
+# under a non-canonical hostname and confusing TR SEO before launch.
+#
+# Required secrets (same as deploy-prod.yml):
+#   - CLOUDFLARE_API_TOKEN
+#   - CLOUDFLARE_ACCOUNT_ID
+
+name: preview-pr
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+concurrency:
+  group: preview-pr-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  preview:
+    name: deploy preview → markview-app
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      pull-requests: write
+      deployments: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.13
+
+      - name: Install
+        run: bun install --frozen-lockfile
+
+      - name: Build
+        run: bun run build
+
+      - name: Build webcomponent dist (for bundle budget)
+        run: bun --filter @markview/viewer build
+
+      # Advisory only — exit 0 always so a 1-byte drift never blocks a PR.
+      # Enforcement happens in deploy-prod.yml (without --report-only) so the
+      # production deploy fails fast on a real regression.
+      - name: Bundle size budget (advisory)
+        run: bun run scripts/check-bundle-size.mjs --report-only > bundle-report.md
+        continue-on-error: true
+
+      - name: Deploy preview to Cloudflare Pages (markview-app)
+        id: deploy
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy apps/web/dist --project-name=markview-app --branch=${{ github.head_ref }}
+
+      - name: Comment preview URL on PR
+        uses: actions/github-script@v7
+        env:
+          DEPLOY_URL: ${{ steps.deploy.outputs.deployment-url }}
+        with:
+          script: |
+            const marker = '<!-- markview-preview-url -->';
+            const url = process.env.DEPLOY_URL || '(deploy URL not captured)';
+            const body = [
+              marker,
+              '**Preview deploy ready** (markview-app)',
+              '',
+              `- URL: ${url}`,
+              `- Branch: \`${context.payload.pull_request.head.ref}\``,
+              `- SHA: \`${context.payload.pull_request.head.sha.slice(0, 7)}\``,
+              '',
+              '_davakasasi skin is not preview-deployed by design — see `.github/workflows/preview-pr.yml` header._',
+            ].join('\n');
+
+            const { data: comments } = await github.rest.issues.listComments({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.payload.pull_request.number,
+              per_page: 100,
+            });
+
+            const existing = comments.find((c) => c.body && c.body.includes(marker));
+
+            if (existing) {
+              await github.rest.issues.updateComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                comment_id: existing.id,
+                body,
+              });
+            } else {
+              await github.rest.issues.createComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: context.payload.pull_request.number,
+                body,
+              });
+            }
+
+      - name: Comment bundle sizes on PR
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const marker = '<!-- markview-bundle-sizes -->';
+            let report = '';
+            try {
+              report = fs.readFileSync('bundle-report.md', 'utf8');
+            } catch (e) {
+              report = '_bundle report not produced — see job logs._';
+            }
+            const body = [
+              marker,
+              '**Bundle sizes** (advisory — enforced only on `main` deploy)',
+              '',
+              report,
+              '',
+              '_Budgets in `scripts/bundle-budget.json`. Fail-fast enforcement lives in `.github/workflows/deploy-prod.yml`._',
+            ].join('\n');
+
+            const { data: comments } = await github.rest.issues.listComments({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.payload.pull_request.number,
+              per_page: 100,
+            });
+
+            const existing = comments.find((c) => c.body && c.body.includes(marker));
+
+            if (existing) {
+              await github.rest.issues.updateComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                comment_id: existing.id,
+                body,
+              });
+            } else {
+              await github.rest.issues.createComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: context.payload.pull_request.number,
+                body,
+              });
+            }

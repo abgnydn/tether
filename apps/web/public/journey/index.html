@@ -1,0 +1,1108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Your Magic Notebook — A Journey</title>
+<style>
+  :root {
+    --bg: #050510;
+    --text: #e8e8ef;
+    --dim: #9a9ab0;
+    --muted: #6a6a80;
+    --accent: #a78bfa;
+    --accent-soft: rgba(167, 139, 250, 0.15);
+    --accent-strong: rgba(167, 139, 250, 0.4);
+    --card: rgba(20, 20, 32, 0.85);
+    --border: rgba(255, 255, 255, 0.1);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; height: 100%; overflow: hidden; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  canvas { display: block; }
+
+  #title { position: fixed; top: 24px; left: 24px; z-index: 10; pointer-events: none; }
+  #title h1 { margin: 0; font-size: 22px; font-weight: 600; letter-spacing: -0.02em; }
+  #title p { margin: 4px 0 0 0; font-size: 14px; color: var(--dim); }
+
+  #hint {
+    position: fixed; top: 24px; right: 24px; z-index: 10;
+    font-size: 12px; color: var(--muted); text-align: right;
+    line-height: 1.6; pointer-events: none;
+  }
+
+  #card {
+    position: fixed; bottom: 24px; left: 24px; right: 24px;
+    max-width: 760px; margin: 0 auto;
+    padding: 22px 26px 24px 26px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    z-index: 10;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+  }
+  #card .top {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 16px; margin-bottom: 12px;
+  }
+  #card .step {
+    font-size: 12px; color: var(--muted);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.04em; text-transform: uppercase;
+  }
+  #card .nav { display: flex; gap: 6px; }
+  #card button {
+    padding: 8px 14px;
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-strong);
+    color: #e8d8ff;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    font-family: inherit;
+    transition: background 0.15s;
+  }
+  #card button:hover { background: rgba(167,139,250,0.3); }
+  #card button:active { transform: translateY(1px); }
+  #card h2 {
+    margin: 0 0 10px 0;
+    font-size: 26px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+  }
+  #card p {
+    margin: 0;
+    font-size: 17px;
+    line-height: 1.55;
+    color: #d8d8e8;
+  }
+  #card .dot {
+    display: inline-block;
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    margin-right: 8px;
+    vertical-align: middle;
+    box-shadow: 0 0 12px currentColor;
+  }
+
+  #map {
+    position: fixed; top: 80px; right: 24px; z-index: 10;
+    display: flex; flex-direction: column; gap: 4px;
+    font-size: 11px; color: var(--muted);
+    max-height: 70vh; overflow-y: auto;
+    pointer-events: auto;
+  }
+  #map .pin {
+    padding: 4px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    border: 1px solid transparent;
+    background: rgba(20, 20, 32, 0.6);
+    transition: all 0.15s;
+    text-align: right;
+    white-space: nowrap;
+  }
+  #map .pin:hover { color: #d8d8e8; border-color: var(--border); }
+  #map .pin.active {
+    color: #fff;
+    background: var(--accent-soft);
+    border-color: var(--accent-strong);
+  }
+  #map .pin .swatch {
+    display: inline-block;
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    margin-left: 8px;
+    vertical-align: middle;
+  }
+</style>
+</head>
+<body>
+
+<div id="title">
+  <h1>Your Magic Notebook</h1>
+  <p>a journey through everything inside</p>
+</div>
+<div id="hint">
+  drag to look around · scroll to zoom<br>
+  ← → keys to walk through<br>
+  click a pin to jump
+</div>
+
+<div id="map"></div>
+
+<div id="card">
+  <div class="top">
+    <span class="step">step <span id="step-num">1</span> of <span id="step-total">17</span></span>
+    <div class="nav">
+      <button id="prev">← back</button>
+      <button id="auto">▶ auto-tour</button>
+      <button id="next">next →</button>
+    </div>
+  </div>
+  <h2><span class="dot" id="dot"></span><span id="title-label">…</span></h2>
+  <p id="body-label">…</p>
+</div>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+<script type="module">
+import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+
+// ─── stations ──────────────────────────────────────────────────────────
+const STATIONS = [
+  { name: "1. You at the Door",
+    body: "This is you. You walk up to the front door of a magic notebook on the internet. Just the door. Nothing is open yet.",
+    pos: [0, -0.6, 32], color: 0xffd060, builder: "you" },
+
+  { name: "2. The Door Asks One Thing",
+    body: "The door asks one nice question: \"Can I peek into your folder of notes?\" You point at where your notebook lives on your computer. The door promises it will only look inside that folder, nowhere else. It opens.",
+    pos: [0, 0, 22], color: 0xa78bfa, builder: "door" },
+
+  { name: "3. Meet Your Friend",
+    body: "Inside, your friend is waiting. They live in your notebook. They've read everything you ever wrote, and they remember it all. You can ask them anything: \"find my notes about cats\", \"remind me about Tuesday\", \"help me write a letter\". This is the room you start in every time.",
+    pos: [0, 0.5, 6], color: 0x67e8f9, builder: "friend" },
+
+  { name: "4. Your Floating Thoughts",
+    body: "Look left. Every thought you ever wrote is floating in a big circle as a glowing ball. Touch one to read it. Pull two close to see how they connect. Push one to the side to put it away. Your friend keeps the circle tidy.",
+    pos: [-13, 0, 2], color: 0x86efac, builder: "thought-ring" },
+
+  { name: "5. Make and Change Thoughts",
+    body: "Whisper a new thought and a new ball appears in the circle. Hold a ball and write on it to change what's inside. Drop a ball into the basket to throw it away. Your friend writes everything down on the disk so it stays safe.",
+    pos: [-16, -3, -5], color: 0xbef264, builder: "pen-paper" },
+
+  { name: "6. The Helpers Room",
+    body: "Look right. Tiny helpers are doing jobs you asked them to. One is reading a long book. One is writing a story. One is fixing a broken thing. Each helper has a little board over their head showing what they're working on right now.",
+    pos: [13, 0, 2], color: 0xfbbf24, builder: "helpers" },
+
+  { name: "7. Hire and Send Helpers Home",
+    body: "Want a new helper? Tell your friend what to do and pick which folder they should work in — a new helper appears. Don't need a helper anymore? Tap them on the shoulder, they wave goodbye and disappear. Want to talk to a helper while they work? Whisper through their door.",
+    pos: [16, -3, -5], color: 0xfde047, builder: "helper-plus" },
+
+  { name: "8. The Memory Wall",
+    body: "Look behind you. Every chat you ever had with your friend is on this wall, in order, like a stack of pictures. Make a wish — \"show me the chats from last Tuesday\" — and the wall finds it. Nothing is ever forgotten.",
+    pos: [0, 4, -8], color: 0xc084fc, builder: "wall" },
+
+  { name: "9. The Sky Face",
+    body: "Look way up. A giant face made of stars. That's your friend, but bigger, in the sky. Press the spacebar to fly. You can fly anywhere — past the cheek, near the eyes. Tell the face what to do: \"give me wings\", \"make the sky red\". The face listens and changes things.",
+    pos: [0, 22, -3], color: 0xfde047, builder: "skyface" },
+
+  { name: "10. The Sky Face Sees You",
+    body: "The face really sees you, not just hears you. When you fly close, it knows. When you grow wings, it sees the wings. It writes a small note about every visitor it ever met, and remembers you next time you come back.",
+    pos: [5, 18, -8], color: 0xfef08a, builder: "eye" },
+
+  { name: "11. The Friendly Guard",
+    body: "Here is a guard, between your friend and the outside world. Each thought has a color. Green and blue are okay to share. Purple is private. Red is no-one's business. Before anything goes outside, the guard checks the color.",
+    pos: [0, -1, -16], color: 0x99f6e4, builder: "shield" },
+
+  { name: "12. What the Guard Does With Purple",
+    body: "When a purple thought needs to go outside, the guard mixes it with other thoughts that look like it — like hiding one leaf in a pile of leaves. The big friends in the cloud help with the question, but they cannot tell which leaf is the real one. Red thoughts? The guard never lets them out, not ever.",
+    pos: [-3, -3, -22], color: 0x5eead4, builder: "leaves" },
+
+  { name: "13. The Cloud Friends",
+    body: "Far away in the clouds, very smart big friends. They know lots of things. Your friend asks them when the question is hard. The guard always — always — checks the color before letting your friend talk to them.",
+    pos: [0, 5, -38], color: 0x93c5fd, builder: "cloud" },
+
+  { name: "14. The Home Helper",
+    body: "For red thoughts, your friend talks to the home helper instead. The home helper lives inside your computer in a tiny house. They aren't as smart as the cloud friends, but they never ever tell anyone anything.",
+    pos: [-14, -7, -22], color: 0xfb923c, builder: "house" },
+
+  { name: "15. The Trust Book",
+    body: "Near the door, a small open book. Every time anyone reads, writes, or sends a thought outside, this book writes it down. Who. When. Why. You can read the book any time. You can carry it away if you want.",
+    pos: [-7, -1, 14], color: 0xfca5a5, builder: "book" },
+
+  { name: "16. The Lawyer's Door",
+    body: "Across the way, a different door. Same magic notebook, but for grown-ups who do serious work — like helping people in court. Their door is stricter. For every thought, they have to say \"yes, this is okay\" before any cloud friend can see it. The trust book is always open right next to them.",
+    pos: [24, -0.5, 18], color: 0xf472b6, builder: "lawyer-door" },
+
+  { name: "17. The Messenger (only if you want)",
+    body: "Out by the path, a small flying messenger. If you ever go to a different magic place — a different chat with a different friend — the messenger can carry a thought there for you. But only one at a time, and only when you say so. You can leave the messenger at home if you don't need it.",
+    pos: [-26, -1.5, 24], color: 0xfb7185, builder: "messenger" },
+];
+
+// ─── connections (data flow path through the architecture) ─────────────
+const CONNECTIONS = [
+  [0, 1], [1, 2],                    // you → door → friend
+  [2, 3], [3, 4],                    // friend → notes → make
+  [2, 5], [5, 6],                    // friend → helpers → hire
+  [2, 7],                            // friend → memory wall
+  [2, 8], [8, 9],                    // friend → sky face → sees you
+  [2, 10], [10, 11], [11, 12],       // friend → guard → cohort → cloud
+  [2, 13],                           // friend → home helper (red path)
+  [2, 14],                           // friend → trust book (logging)
+  // 15 (lawyer's door) and 16 (messenger) deliberately not connected —
+  // they are separate paths, parallel to your main brain.
+];
+
+// ─── three.js setup ────────────────────────────────────────────────────
+const scene = new THREE.Scene();
+scene.fog = new THREE.FogExp2(0x05050f, 0.0085);
+
+const camera = new THREE.PerspectiveCamera(60, innerWidth/innerHeight, 0.1, 800);
+camera.position.set(0, 6, 50);
+
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setSize(innerWidth, innerHeight);
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setClearColor(0x05050f, 1);
+document.body.appendChild(renderer.domElement);
+
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+controls.dampingFactor = 0.06;
+
+// ─── starfield + nebulae (atmosphere) ──────────────────────────────────
+function makeStars(count, rMin, rMax, size, opacity) {
+  const g = new THREE.BufferGeometry();
+  const p = new Float32Array(count * 3);
+  for (let i = 0; i < count; i++) {
+    const r = rMin + Math.random() * (rMax - rMin);
+    const t = Math.random() * Math.PI * 2;
+    const ph = Math.acos(2 * Math.random() - 1);
+    p[i*3]   = r * Math.sin(ph) * Math.cos(t);
+    p[i*3+1] = r * Math.sin(ph) * Math.sin(t);
+    p[i*3+2] = r * Math.cos(ph);
+  }
+  g.setAttribute("position", new THREE.BufferAttribute(p, 3));
+  return new THREE.Points(g, new THREE.PointsMaterial({
+    color: 0xffffff, size, transparent: true, opacity, sizeAttenuation: true,
+  }));
+}
+scene.add(makeStars(2500, 80, 250, 0.45, 0.7));
+scene.add(makeStars(1500, 250, 500, 0.8, 0.45));
+
+function nebula(x, y, z, color, scale) {
+  const m = new THREE.Mesh(
+    new THREE.SphereGeometry(scale, 24, 24),
+    new THREE.MeshBasicMaterial({
+      color, transparent: true, opacity: 0.05,
+      blending: THREE.AdditiveBlending, depthWrite: false,
+    })
+  );
+  m.position.set(x, y, z);
+  scene.add(m);
+}
+nebula(-30, 12, -60, 0x6b3aa0, 28);
+nebula(40, -18, -70, 0x3a4f9e, 32);
+nebula(0, 30, -90, 0x9e3a6f, 22);
+
+// lights
+scene.add(new THREE.AmbientLight(0x404060, 0.5));
+const sun = new THREE.PointLight(0xfff0d0, 0.8, 200);
+sun.position.set(30, 30, 30);
+scene.add(sun);
+
+// ─── figure builders (each returns a THREE.Group) ─────────────────────
+
+function buildYou(color) {
+  const g = new THREE.Group();
+  const mat = new THREE.MeshStandardMaterial({
+    color, emissive: color, emissiveIntensity: 0.5, roughness: 0.5
+  });
+  const body = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.32, 1.0, 16), mat);
+  body.position.y = 0;
+  g.add(body);
+  const head = new THREE.Mesh(new THREE.SphereGeometry(0.34, 24, 24), mat);
+  head.position.y = 0.85;
+  g.add(head);
+  // arms (simple capsule indicators)
+  const arm1 = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 0.7, 8), mat);
+  arm1.position.set(-0.4, 0.1, 0);
+  arm1.rotation.z = -0.3;
+  g.add(arm1);
+  const arm2 = arm1.clone();
+  arm2.position.x = 0.4;
+  arm2.rotation.z = 0.3;
+  g.add(arm2);
+  return g;
+}
+
+function buildDoor(color) {
+  const g = new THREE.Group();
+  const fmat = new THREE.MeshStandardMaterial({
+    color, emissive: color, emissiveIntensity: 0.7, roughness: 0.4
+  });
+  // frame edges
+  const top = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.18, 0.18), fmat);
+  top.position.y = 2.1;
+  g.add(top);
+  const bot = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.18, 0.18), fmat);
+  bot.position.y = -2.1;
+  g.add(bot);
+  const left = new THREE.Mesh(new THREE.BoxGeometry(0.18, 4.3, 0.18), fmat);
+  left.position.x = -1.31;
+  g.add(left);
+  const right = new THREE.Mesh(new THREE.BoxGeometry(0.18, 4.3, 0.18), fmat);
+  right.position.x = 1.31;
+  g.add(right);
+  // inside glow
+  const inner = new THREE.Mesh(
+    new THREE.PlaneGeometry(2.4, 4.1),
+    new THREE.MeshBasicMaterial({
+      color, transparent: true, opacity: 0.22,
+      blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide,
+    })
+  );
+  g.add(inner);
+  return g;
+}
+
+function buildFriendOrb(color) {
+  const g = new THREE.Group();
+  // outer translucent presence
+  const outer = new THREE.Mesh(
+    new THREE.SphereGeometry(1.6, 32, 32),
+    new THREE.MeshBasicMaterial({
+      color, transparent: true, opacity: 0.32,
+      blending: THREE.AdditiveBlending, depthWrite: false,
+    })
+  );
+  g.add(outer);
+  // mid layer
+  const mid = new THREE.Mesh(
+    new THREE.SphereGeometry(1.05, 32, 32),
+    new THREE.MeshBasicMaterial({
+      color, transparent: true, opacity: 0.5,
+      blending: THREE.AdditiveBlending, depthWrite: false,
+    })
+  );
+  g.add(mid);
+  // inner core (white-hot)
+  const core = new THREE.Mesh(
+    new THREE.SphereGeometry(0.6, 32, 32),
+    new THREE.MeshStandardMaterial({
+      color: 0xffffff, emissive: color, emissiveIntensity: 1.4, roughness: 0.2
+    })
+  );
+  g.add(core);
+  return g;
+}
+
+function buildThoughtRing(color) {
+  const g = new THREE.Group();
+  const mat = new THREE.MeshStandardMaterial({
+    color, emissive: color, emissiveIntensity: 0.6, roughness: 0.5
+  });
+  const N = 14;
+  const radius = 3.0;
+  for (let i = 0; i < N; i++) {
+    const angle = (i / N) * Math.PI * 2;
+    const ball = new THREE.Mesh(new THREE.SphereGeometry(0.32, 16, 16), mat);
+    ball.position.set(Math.cos(angle) * radius, Math.sin(angle * 0.5) * 0.6, Math.sin(angle) * radius);
+    g.add(ball);
+  }
+  // soft connecting circle
+  const ring = new THREE.Mesh(
+    new THREE.TorusGeometry(radius, 0.02, 6, 64),
+    new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0.3 })
+  );
+  ring.rotation.x = Math.PI / 2;
+  g.add(ring);
+  // wiki-link lines (a few cross-links between random nodes)
+  const linkMat = new THREE.LineBasicMaterial({ color, transparent: true, opacity: 0.18 });
+  for (let k = 0; k < 6; k++) {
+    const a = Math.floor(Math.random() * N);
+    const b = (a + 3 + Math.floor(Math.random() * (N - 6))) % N;
+    const aa = (a / N) * Math.PI * 2;
+    const bb = (b / N) * Math.PI * 2;
+    const lineGeom = new THREE.BufferGeometry().setFromPoints([
+      new THREE.Vector3(Math.cos(aa) * radius, 0, Math.sin(aa) * radius),
+      new THREE.Vector3(Math.cos(bb) * radius, 0, Math.sin(bb) * radius),
+    ]);
+    g.add(new THREE.Line(lineGeom, linkMat));
+  }
+  return g;
+}
+
+function buildPenPaper(color) {
+  const g = new THREE.Group();
+  // paper
+  const paper = new THREE.Mesh(
+    new THREE.BoxGeometry(1.7, 0.06, 1.2),
+    new THREE.MeshStandardMaterial({
+      color: 0xf6f6e8, emissive: 0x6a6a50, emissiveIntensity: 0.25, roughness: 0.65
+    })
+  );
+  paper.rotation.x = -0.2;
+  paper.position.y = -0.2;
+  g.add(paper);
+  // ink lines on paper
+  const lineMat = new THREE.LineBasicMaterial({ color, transparent: true, opacity: 0.7 });
+  for (let i = 0; i < 4; i++) {
+    const y = -0.16;
+    const z = -0.4 + i * 0.25;
+    const lineGeom = new THREE.BufferGeometry().setFromPoints([
+      new THREE.Vector3(-0.6 + Math.random() * 0.1, y, z),
+      new THREE.Vector3(0.4 + Math.random() * 0.2, y - 0.005, z),
+    ]);
+    const line = new THREE.Line(lineGeom, lineMat);
+    line.rotation.x = -0.2;
+    g.add(line);
+  }
+  // pen body
+  const pmat = new THREE.MeshStandardMaterial({
+    color, emissive: color, emissiveIntensity: 0.5, roughness: 0.4
+  });
+  const pen = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 1.1, 12), pmat);
+  pen.rotation.set(-0.15, 0, 0.65);
+  pen.position.set(0.3, 0.05, 0.05);
+  g.add(pen);
+  // pen tip
+  const tip = new THREE.Mesh(
+    new THREE.ConeGeometry(0.05, 0.16, 12),
+    new THREE.MeshStandardMaterial({ color: 0x222222, emissive: 0x444444, emissiveIntensity: 0.4 })
+  );
+  tip.rotation.set(-0.15, 0, 0.65);
+  tip.position.set(-0.04, -0.32, 0.18);
+  g.add(tip);
+  return g;
+}
+
+function buildHelpers(color) {
+  const g = new THREE.Group();
+  const positions = [[-1.3, 0, 0], [0, 0, 0.2], [1.3, 0, 0], [-0.7, 0, -1.2], [0.7, 0, -1.2]];
+  const mat = new THREE.MeshStandardMaterial({
+    color, emissive: color, emissiveIntensity: 0.55, roughness: 0.5
+  });
+  positions.forEach((p, i) => {
+    const helper = new THREE.Group();
+    const body = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.2, 0.75, 12), mat);
+    body.position.y = 0;
+    helper.add(body);
+    const head = new THREE.Mesh(new THREE.SphereGeometry(0.22, 16, 16), mat);
+    head.position.y = 0.6;
+    helper.add(head);
+    // status board over head
+    const board = new THREE.Mesh(
+      new THREE.BoxGeometry(0.32, 0.14, 0.05),
+      new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.85 })
+    );
+    board.position.y = 1.05;
+    helper.add(board);
+    // tiny activity dot on the board
+    const dot = new THREE.Mesh(
+      new THREE.SphereGeometry(0.04, 8, 8),
+      new THREE.MeshBasicMaterial({ color: i % 2 ? 0x86efac : 0xfbbf24 })
+    );
+    dot.position.set(-0.1, 1.05, 0.04);
+    helper.add(dot);
+    helper.position.set(...p);
+    g.add(helper);
+  });
+  return g;
+}
+
+function buildHelperPlus(color) {
+  const g = new THREE.Group();
+  const mat = new THREE.MeshStandardMaterial({
+    color, emissive: color, emissiveIntensity: 0.55, roughness: 0.5
+  });
+  const body = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.24, 0.9, 12), mat);
+  body.position.y = 0;
+  g.add(body);
+  const head = new THREE.Mesh(new THREE.SphereGeometry(0.26, 16, 16), mat);
+  head.position.y = 0.7;
+  g.add(head);
+  // big floating plus (hire icon)
+  const plusMat = new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0.95 });
+  const hbar = new THREE.Mesh(new THREE.BoxGeometry(0.85, 0.18, 0.18), plusMat);
+  hbar.position.set(1.4, 0.6, 0);
+  g.add(hbar);
+  const vbar = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.85, 0.18), plusMat);
+  vbar.position.set(1.4, 0.6, 0);
+  g.add(vbar);
+  // a faded ghost helper to the left (one going home)
+  const ghost = new THREE.MeshBasicMaterial({
+    color, transparent: true, opacity: 0.25,
+    blending: THREE.AdditiveBlending, depthWrite: false,
+  });
+  const ghostBody = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.2, 0.7, 12), ghost);
+  ghostBody.position.set(-1.4, 0, 0);
+  g.add(ghostBody);
+  const ghostHead = new THREE.Mesh(new THREE.SphereGeometry(0.21, 16, 16), ghost);
+  ghostHead.position.set(-1.4, 0.55, 0);
+  g.add(ghostHead);
+  return g;
+}
+
+function buildMemoryWall(color) {
+  const g = new THREE.Group();
+  const cols = 6, rows = 4;
+  const mat = new THREE.MeshStandardMaterial({
+    color, emissive: color, emissiveIntensity: 0.4,
+    roughness: 0.6, transparent: true, opacity: 0.85, side: THREE.DoubleSide,
+  });
+  for (let r = 0; r < rows; r++) {
+    for (let c = 0; c < cols; c++) {
+      const panel = new THREE.Mesh(new THREE.PlaneGeometry(0.55, 0.85), mat);
+      panel.position.set(
+        (c - cols/2 + 0.5) * 0.7,
+        (r - rows/2 + 0.5) * 1.0,
+        Math.random() * 0.06,
+      );
+      panel.rotation.y = (Math.random() - 0.5) * 0.05;
+      g.add(panel);
+    }
+  }
+  // a stand-alone bigger panel up front (the "current" chat)
+  const focus = new THREE.Mesh(new THREE.PlaneGeometry(0.7, 1.0), mat);
+  focus.position.set(0, 0.3, 0.5);
+  g.add(focus);
+  return g;
+}
+
+function buildSkyFace(color) {
+  const g = new THREE.Group();
+  const radius = 3.5;
+  // soft glowing sphere as the head
+  const head = new THREE.Mesh(
+    new THREE.SphereGeometry(radius, 48, 48),
+    new THREE.MeshBasicMaterial({
+      color, transparent: true, opacity: 0.18,
+      depthWrite: false, blending: THREE.AdditiveBlending,
+    })
+  );
+  g.add(head);
+  // star points covering the head
+  const pts = [];
+  const N = 800;
+  for (let i = 0; i < N; i++) {
+    const t = Math.random() * Math.PI * 2;
+    const p = Math.acos(2 * Math.random() - 1);
+    pts.push(new THREE.Vector3(
+      radius * Math.sin(p) * Math.cos(t),
+      radius * Math.sin(p) * Math.sin(t),
+      radius * Math.cos(p),
+    ));
+  }
+  const ptsGeom = new THREE.BufferGeometry().setFromPoints(pts);
+  const stars = new THREE.Points(ptsGeom, new THREE.PointsMaterial({
+    color, size: 0.07, transparent: true, opacity: 0.85,
+  }));
+  g.add(stars);
+  // eyes (warm cores)
+  const eyeMat = new THREE.MeshStandardMaterial({
+    color: 0xfff5d0, emissive: 0xfff5d0, emissiveIntensity: 1.4, roughness: 0.3
+  });
+  const leftEye = new THREE.Mesh(new THREE.SphereGeometry(0.5, 24, 24), eyeMat);
+  leftEye.position.set(-1.0, 0.7, radius * 0.85);
+  g.add(leftEye);
+  const rightEye = leftEye.clone();
+  rightEye.position.x = 1.0;
+  g.add(rightEye);
+  // mouth (curved arc)
+  const mouth = new THREE.Mesh(
+    new THREE.TorusGeometry(0.7, 0.07, 8, 32, Math.PI * 0.7),
+    new THREE.MeshBasicMaterial({ color: 0xfff5d0, transparent: true, opacity: 0.75 })
+  );
+  mouth.position.set(0, -0.85, radius * 0.85);
+  mouth.rotation.x = Math.PI;
+  g.add(mouth);
+  return g;
+}
+
+function buildEye(color) {
+  const g = new THREE.Group();
+  // sclera (white of the eye)
+  const sclera = new THREE.Mesh(
+    new THREE.SphereGeometry(0.75, 32, 32),
+    new THREE.MeshStandardMaterial({
+      color: 0xfff5e8, emissive: 0xfff5e8, emissiveIntensity: 0.5, roughness: 0.4
+    })
+  );
+  g.add(sclera);
+  // iris
+  const iris = new THREE.Mesh(
+    new THREE.SphereGeometry(0.36, 24, 24),
+    new THREE.MeshStandardMaterial({
+      color, emissive: color, emissiveIntensity: 0.7, roughness: 0.4
+    })
+  );
+  iris.position.z = 0.5;
+  g.add(iris);
+  // pupil
+  const pupil = new THREE.Mesh(
+    new THREE.SphereGeometry(0.18, 24, 24),
+    new THREE.MeshStandardMaterial({
+      color: 0x100515, emissive: 0x100515, emissiveIntensity: 0.3
+    })
+  );
+  pupil.position.z = 0.7;
+  g.add(pupil);
+  g.userData.followCamera = true;
+  return g;
+}
+
+function buildShield(color) {
+  const g = new THREE.Group();
+  // shield body (rounded with a rim)
+  const body = new THREE.Mesh(
+    new THREE.BoxGeometry(2.0, 2.6, 0.18),
+    new THREE.MeshStandardMaterial({
+      color, emissive: color, emissiveIntensity: 0.5, roughness: 0.4,
+      transparent: true, opacity: 0.9
+    })
+  );
+  g.add(body);
+  // edge ring (ellipse)
+  const edge = new THREE.Mesh(
+    new THREE.TorusGeometry(1.3, 0.06, 8, 48),
+    new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0.8 })
+  );
+  edge.scale.set(0.85, 1.12, 1);
+  g.add(edge);
+  // crest in center
+  const crest = new THREE.Mesh(
+    new THREE.SphereGeometry(0.32, 16, 16),
+    new THREE.MeshStandardMaterial({
+      color: 0xffffff, emissive: color, emissiveIntensity: 1.2, roughness: 0.3
+    })
+  );
+  crest.position.z = 0.12;
+  g.add(crest);
+  // chevron under crest
+  const chevMat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.7 });
+  const chev = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.12, 0.05), chevMat);
+  chev.position.set(0, -0.5, 0.1);
+  chev.rotation.z = 0.2;
+  g.add(chev);
+  return g;
+}
+
+function buildLeaves(color) {
+  const g = new THREE.Group();
+  // 6 similar small leaves clustered (cohort blending)
+  const mat = new THREE.MeshStandardMaterial({
+    color, emissive: color, emissiveIntensity: 0.55, roughness: 0.5,
+    transparent: true, opacity: 0.75, side: THREE.DoubleSide,
+  });
+  for (let i = 0; i < 6; i++) {
+    const leaf = new THREE.Mesh(new THREE.PlaneGeometry(0.85, 0.55), mat);
+    leaf.position.set(
+      (Math.random() - 0.5) * 0.6,
+      (Math.random() - 0.5) * 0.4,
+      (Math.random() - 0.5) * 0.4,
+    );
+    leaf.rotation.set(
+      Math.random() * 0.7 - 0.35,
+      Math.random() * 0.6,
+      Math.random() * 0.6 - 0.3,
+    );
+    g.add(leaf);
+  }
+  // one slightly highlighted "real" leaf (still indistinguishable)
+  return g;
+}
+
+function buildCloud(color) {
+  const g = new THREE.Group();
+  const mat = new THREE.MeshStandardMaterial({
+    color: 0xffffff, emissive: color, emissiveIntensity: 0.45, roughness: 0.7,
+    transparent: true, opacity: 0.78
+  });
+  const positions = [
+    [0, 0, 0, 1.05], [-1.5, 0.3, 0, 0.9], [1.5, 0.4, 0, 0.95],
+    [-0.7, 0.85, 0.3, 0.78], [0.8, 0.85, 0.3, 0.82],
+    [0, 0.45, -0.7, 0.85], [-0.4, -0.5, 0.2, 0.7],
+  ];
+  positions.forEach(([x, y, z, r]) => {
+    const sphere = new THREE.Mesh(new THREE.SphereGeometry(r, 18, 18), mat);
+    sphere.position.set(x, y, z);
+    g.add(sphere);
+  });
+  return g;
+}
+
+function buildHouse(color) {
+  const g = new THREE.Group();
+  // walls
+  const body = new THREE.Mesh(
+    new THREE.BoxGeometry(1.6, 1.3, 1.6),
+    new THREE.MeshStandardMaterial({
+      color, emissive: color, emissiveIntensity: 0.4, roughness: 0.6
+    })
+  );
+  body.position.y = 0;
+  g.add(body);
+  // roof (4-sided pyramid)
+  const roof = new THREE.Mesh(
+    new THREE.ConeGeometry(1.25, 0.95, 4),
+    new THREE.MeshStandardMaterial({
+      color: 0x9a3a1a, emissive: color, emissiveIntensity: 0.4, roughness: 0.6
+    })
+  );
+  roof.position.y = 1.13;
+  roof.rotation.y = Math.PI / 4;
+  g.add(roof);
+  // window (warm light inside)
+  const win = new THREE.Mesh(
+    new THREE.PlaneGeometry(0.45, 0.45),
+    new THREE.MeshBasicMaterial({ color: 0xfff080, transparent: true, opacity: 0.95 })
+  );
+  win.position.set(0, 0.05, 0.81);
+  g.add(win);
+  // door
+  const dr = new THREE.Mesh(
+    new THREE.PlaneGeometry(0.3, 0.55),
+    new THREE.MeshBasicMaterial({ color: 0x6a3a20 })
+  );
+  dr.position.set(0.4, -0.3, 0.81);
+  g.add(dr);
+  return g;
+}
+
+function buildBook(color) {
+  const g = new THREE.Group();
+  const pageMat = new THREE.MeshStandardMaterial({
+    color: 0xfafaf0, emissive: color, emissiveIntensity: 0.2,
+    roughness: 0.7, side: THREE.DoubleSide,
+  });
+  const left = new THREE.Mesh(new THREE.PlaneGeometry(0.95, 1.2), pageMat);
+  left.position.set(-0.46, 0, 0);
+  left.rotation.y = -0.22;
+  g.add(left);
+  const right = new THREE.Mesh(new THREE.PlaneGeometry(0.95, 1.2), pageMat);
+  right.position.set(0.46, 0, 0);
+  right.rotation.y = 0.22;
+  g.add(right);
+  // text lines
+  const lineMat = new THREE.LineBasicMaterial({ color, transparent: true, opacity: 0.6 });
+  for (const px of [-0.46, 0.46]) {
+    for (let i = 0; i < 5; i++) {
+      const tilt = px < 0 ? -0.22 : 0.22;
+      const lineGeom = new THREE.BufferGeometry().setFromPoints([
+        new THREE.Vector3(px - 0.36, 0.4 - i * 0.18, 0.01),
+        new THREE.Vector3(px + 0.36, 0.4 - i * 0.18, 0.01),
+      ]);
+      const line = new THREE.Line(lineGeom, lineMat);
+      line.rotation.y = tilt;
+      line.position.x = 0;
+      g.add(line);
+    }
+  }
+  // spine glow
+  const spine = new THREE.Mesh(
+    new THREE.BoxGeometry(0.05, 1.25, 0.08),
+    new THREE.MeshStandardMaterial({
+      color, emissive: color, emissiveIntensity: 0.7, roughness: 0.4
+    })
+  );
+  g.add(spine);
+  return g;
+}
+
+function buildLawyerDoor(color) {
+  // a more formal door with a horizontal lintel beam over the top
+  const g = buildDoor(color);
+  const beam = new THREE.Mesh(
+    new THREE.BoxGeometry(3.0, 0.22, 0.28),
+    new THREE.MeshStandardMaterial({
+      color, emissive: color, emissiveIntensity: 0.7, roughness: 0.4
+    })
+  );
+  beam.position.y = 2.4;
+  g.add(beam);
+  // pillars on either side (visual cue: legal/serious)
+  const pmat = new THREE.MeshStandardMaterial({
+    color, emissive: color, emissiveIntensity: 0.5, roughness: 0.5
+  });
+  const pl = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, 4.4, 12), pmat);
+  pl.position.set(-1.55, 0, 0);
+  g.add(pl);
+  const pr = pl.clone();
+  pr.position.x = 1.55;
+  g.add(pr);
+  return g;
+}
+
+function buildMessenger(color) {
+  const g = new THREE.Group();
+  // body (small ovoid)
+  const body = new THREE.Mesh(
+    new THREE.SphereGeometry(0.35, 16, 16),
+    new THREE.MeshStandardMaterial({
+      color, emissive: color, emissiveIntensity: 0.6, roughness: 0.4
+    })
+  );
+  body.scale.set(1, 0.85, 1.5);
+  g.add(body);
+  // wings (animated in tick)
+  const wingShape = new THREE.Shape();
+  wingShape.moveTo(0, 0);
+  wingShape.lineTo(0.95, 0.45);
+  wingShape.lineTo(0.65, -0.12);
+  wingShape.closePath();
+  const wingGeom = new THREE.ShapeGeometry(wingShape);
+  const wingMat = new THREE.MeshBasicMaterial({
+    color, transparent: true, opacity: 0.7,
+    blending: THREE.AdditiveBlending, side: THREE.DoubleSide, depthWrite: false,
+  });
+  const leftWing = new THREE.Mesh(wingGeom, wingMat);
+  leftWing.position.set(-0.05, 0.05, 0);
+  leftWing.rotation.y = Math.PI;
+  g.add(leftWing);
+  g.userData.leftWing = leftWing;
+  const rightWing = new THREE.Mesh(wingGeom, wingMat);
+  rightWing.position.set(0.05, 0.05, 0);
+  g.add(rightWing);
+  g.userData.rightWing = rightWing;
+  // tiny scroll under it
+  const scroll = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.09, 0.09, 0.34, 12),
+    new THREE.MeshStandardMaterial({
+      color: 0xfafaf0, emissive: color, emissiveIntensity: 0.3, roughness: 0.5
+    })
+  );
+  scroll.rotation.z = Math.PI / 2;
+  scroll.position.set(0, -0.32, 0.22);
+  g.add(scroll);
+  // soft trail (small dots)
+  const trailMat = new THREE.MeshBasicMaterial({
+    color, transparent: true, opacity: 0.5,
+    blending: THREE.AdditiveBlending, depthWrite: false,
+  });
+  for (let i = 0; i < 5; i++) {
+    const t = new THREE.Mesh(new THREE.SphereGeometry(0.05 - i * 0.008, 8, 8), trailMat);
+    t.position.set(-0.4 - i * 0.25, 0.05, 0);
+    t.userData.trailIndex = i;
+    g.add(t);
+  }
+  return g;
+}
+
+const BUILDERS = {
+  "you": buildYou,
+  "door": buildDoor,
+  "friend": buildFriendOrb,
+  "thought-ring": buildThoughtRing,
+  "pen-paper": buildPenPaper,
+  "helpers": buildHelpers,
+  "helper-plus": buildHelperPlus,
+  "wall": buildMemoryWall,
+  "skyface": buildSkyFace,
+  "eye": buildEye,
+  "shield": buildShield,
+  "leaves": buildLeaves,
+  "cloud": buildCloud,
+  "house": buildHouse,
+  "book": buildBook,
+  "lawyer-door": buildLawyerDoor,
+  "messenger": buildMessenger,
+};
+
+// ─── build station figures ────────────────────────────────────────────
+const stationGroups = [];
+STATIONS.forEach((s, i) => {
+  const figure = BUILDERS[s.builder](s.color);
+  figure.position.set(...s.pos);
+  // soft halo behind every station for "where it is" cue
+  const haloSize = (s.builder === "skyface" || s.builder === "cloud") ? 5.0
+                  : (s.builder === "lawyer-door" || s.builder === "door") ? 3.4
+                  : 2.4;
+  const halo = new THREE.Mesh(
+    new THREE.SphereGeometry(haloSize, 24, 24),
+    new THREE.MeshBasicMaterial({
+      color: s.color, transparent: true, opacity: 0.06,
+      blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.BackSide,
+    })
+  );
+  halo.position.set(...s.pos);
+  scene.add(halo);
+  scene.add(figure);
+  stationGroups.push({ ...s, group: figure, halo, idx: i, baseY: s.pos[1] });
+});
+
+// ─── connection lines + traveling pulses (data flow) ──────────────────
+const pulses = [];
+CONNECTIONS.forEach(([a, b], idx) => {
+  const sa = stationGroups[a];
+  const sb = stationGroups[b];
+  const va = new THREE.Vector3(...sa.pos);
+  const vb = new THREE.Vector3(...sb.pos);
+  // line
+  const lineGeom = new THREE.BufferGeometry().setFromPoints([va, vb]);
+  const line = new THREE.Line(lineGeom, new THREE.LineBasicMaterial({
+    color: 0xffffff, transparent: true, opacity: 0.13,
+  }));
+  scene.add(line);
+  // a pulse traveling along the line — color blended
+  const colA = new THREE.Color(sa.color);
+  const colB = new THREE.Color(sb.color);
+  const pulseColor = colA.clone().lerp(colB, 0.5);
+  const pulse = new THREE.Mesh(
+    new THREE.SphereGeometry(0.13, 12, 12),
+    new THREE.MeshBasicMaterial({ color: pulseColor, transparent: true, opacity: 0.9 })
+  );
+  scene.add(pulse);
+  pulses.push({ pulse, va, vb, t: Math.random(), speed: 0.13 + Math.random() * 0.1 });
+});
+
+// ─── UI: side map (clickable pins) ────────────────────────────────────
+const mapEl = document.getElementById("map");
+STATIONS.forEach((s, i) => {
+  const el = document.createElement("div");
+  el.className = "pin";
+  el.dataset.idx = i;
+  el.innerHTML = `${s.name}<span class="swatch" style="background:#${s.color.toString(16).padStart(6,"0")}"></span>`;
+  el.onclick = () => { goTo(i); setAuto(false); };
+  mapEl.appendChild(el);
+});
+
+const titleLabel = document.getElementById("title-label");
+const bodyLabel = document.getElementById("body-label");
+const stepNum = document.getElementById("step-num");
+const stepTotal = document.getElementById("step-total");
+const dotEl = document.getElementById("dot");
+stepTotal.textContent = STATIONS.length;
+
+// ─── camera tour ──────────────────────────────────────────────────────
+const cameraGoal = new THREE.Vector3();
+const targetGoal = new THREE.Vector3();
+let currentIdx = 0;
+let autoMode = false;
+let autoTimer = 0;
+const AUTO_DWELL = 7.5;
+
+function offsetForStation(s) {
+  const b = s.builder;
+  if (b === "skyface") return new THREE.Vector3(0, 1, 18);
+  if (b === "cloud") return new THREE.Vector3(0, 1, 14);
+  if (b === "friend") return new THREE.Vector3(2, 2, 9);
+  if (b === "messenger") return new THREE.Vector3(2, 1, 6);
+  if (b === "wall") return new THREE.Vector3(0, 0, 8);
+  if (b === "door" || b === "lawyer-door") return new THREE.Vector3(0, 0.5, 8);
+  if (b === "thought-ring") return new THREE.Vector3(2, 1, 8);
+  if (b === "helpers") return new THREE.Vector3(2, 1, 8);
+  if (b === "shield") return new THREE.Vector3(2, 1, 7);
+  if (b === "house") return new THREE.Vector3(2, 1, 6);
+  if (b === "book") return new THREE.Vector3(0, 1.5, 5);
+  return new THREE.Vector3(2, 1, 7);
+}
+
+function goTo(idx) {
+  currentIdx = ((idx % STATIONS.length) + STATIONS.length) % STATIONS.length;
+  const s = stationGroups[currentIdx];
+  const off = offsetForStation(s);
+  targetGoal.set(...s.pos);
+  cameraGoal.copy(targetGoal).add(off);
+  titleLabel.textContent = s.name;
+  bodyLabel.textContent = s.body;
+  stepNum.textContent = currentIdx + 1;
+  dotEl.style.color = `#${s.color.toString(16).padStart(6,"0")}`;
+  document.querySelectorAll("#map .pin").forEach((el, i) => {
+    el.classList.toggle("active", i === currentIdx);
+  });
+  autoTimer = 0;
+}
+
+function setAuto(v) {
+  autoMode = v;
+  document.getElementById("auto").textContent = autoMode ? "⏸ pause" : "▶ auto-tour";
+}
+
+document.getElementById("prev").onclick = () => { goTo(currentIdx - 1); setAuto(false); };
+document.getElementById("next").onclick = () => { goTo(currentIdx + 1); setAuto(false); };
+document.getElementById("auto").onclick = () => { setAuto(!autoMode); };
+
+window.addEventListener("keydown", (e) => {
+  if (e.key === "ArrowLeft")  { goTo(currentIdx - 1); setAuto(false); }
+  if (e.key === "ArrowRight") { goTo(currentIdx + 1); setAuto(false); }
+  if (e.key === " ")          { e.preventDefault(); setAuto(!autoMode); }
+});
+
+window.addEventListener("resize", () => {
+  camera.aspect = innerWidth / innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth, innerHeight);
+});
+
+// init
+goTo(0);
+setAuto(true);
+
+// ─── animation loop ───────────────────────────────────────────────────
+const clock = new THREE.Clock();
+function animate() {
+  const dt = clock.getDelta();
+  const t = clock.getElapsedTime();
+
+  // gentle float on every station
+  stationGroups.forEach((s, i) => {
+    s.group.position.y = s.baseY + Math.sin(t * 0.5 + i * 1.3) * 0.18;
+    s.halo.position.y  = s.baseY + Math.sin(t * 0.5 + i * 1.3) * 0.18;
+    s.halo.material.opacity = 0.05 + 0.04 * Math.sin(t * 1.1 + i * 0.7);
+
+    // station-specific motion
+    if (s.builder === "thought-ring") {
+      s.group.rotation.y += dt * 0.08;
+    }
+    if (s.builder === "skyface") {
+      s.group.rotation.y += dt * 0.04;
+    }
+    if (s.builder === "friend") {
+      s.group.rotation.y += dt * 0.15;
+    }
+    if (s.builder === "eye") {
+      // pupil-iris combo turns to face camera
+      s.group.lookAt(camera.position);
+    }
+    if (s.builder === "messenger") {
+      // wing flap
+      const flap = Math.sin(t * 8) * 0.6;
+      if (s.group.userData.leftWing)  s.group.userData.leftWing.rotation.z  =  flap;
+      if (s.group.userData.rightWing) s.group.userData.rightWing.rotation.z = -flap;
+      // gentle bob already from baseY; add slight z-drift
+      s.group.position.x = s.pos[0] + Math.sin(t * 0.4) * 0.4;
+    }
+    if (s.builder === "helpers") {
+      // helpers gently shift weight
+      s.group.children.forEach((h, k) => {
+        h.position.y = Math.sin(t * 1.2 + k) * 0.05;
+      });
+    }
+  });
+
+  // traveling pulses on connection lines (data flow)
+  pulses.forEach((p) => {
+    p.t += dt * p.speed;
+    if (p.t > 1) p.t = 0;
+    p.pulse.position.lerpVectors(p.va, p.vb, p.t);
+    p.pulse.material.opacity = 0.45 + 0.45 * Math.sin(p.t * Math.PI);
+  });
+
+  // camera lerp toward goal
+  camera.position.lerp(cameraGoal, 0.022);
+  controls.target.lerp(targetGoal, 0.04);
+  controls.update();
+
+  // auto tour advance
+  if (autoMode) {
+    autoTimer += dt;
+    if (autoTimer >= AUTO_DWELL) {
+      autoTimer = 0;
+      goTo(currentIdx + 1);
+    }
+  }
+
+  renderer.render(scene, camera);
+  requestAnimationFrame(animate);
+}
+animate();
+</script>
+</body>
+</html>

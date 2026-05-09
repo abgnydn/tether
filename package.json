@@ -1,0 +1,38 @@
+{
+  "name": "markview-brain-v2",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "bun --filter @markview/web dev",
+    "dev:mcp": "bun --filter @markview/mcp dev",
+    "build": "bun --filter @markview/web build",
+    "lint": "eslint .",
+    "typecheck": "bun --filter '*' typecheck",
+    "test:e2e": "bun --filter @markview/web test:e2e",
+    "test:e2e:headed": "bun --filter @markview/web test:e2e:headed",
+    "test:e2e:install": "bun --filter @markview/web test:e2e:install",
+    "provision:cf": "bash apps/mcp/scripts/provision-cf.sh",
+    "provision:cf:with-secrets": "bash apps/mcp/scripts/provision-cf.sh --with-secrets",
+    "provision:cf:dry-run": "bash apps/mcp/scripts/provision-cf.sh --dry-run",
+    "provision:cf:test": "bash apps/mcp/scripts/provision-cf.test.sh",
+    "check:bundle": "node scripts/check-bundle-size.mjs",
+    "check:bundle:report": "node scripts/check-bundle-size.mjs --report-only",
+    "rollback:pages": "bash apps/mcp/scripts/rollback-pages.sh",
+    "rollback:pages:test": "bash apps/mcp/scripts/rollback-pages.test.sh"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.17.0",
+    "@typescript-eslint/eslint-plugin": "^8.18.0",
+    "@typescript-eslint/parser": "^8.18.0",
+    "eslint": "^9.17.0",
+    "eslint-plugin-solid": "^0.14.5",
+    "turbo": "^2.3.3",
+    "typescript": "^5.7.2"
+  },
+  "packageManager": "bun@1.1.42"
+}

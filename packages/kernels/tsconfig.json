@@ -1,0 +1,7 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "types": ["@webgpu/types"]
+  },
+  "include": ["index.ts", "cosineSim.ts", "search.ts", "tfidfSpMV.ts", "kHopBFS.ts", "wgsl.d.ts"]
+}

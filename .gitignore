@@ -1,0 +1,15 @@
+node_modules
+.turbo
+dist
+.env
+.env.*
+!.env.example
+.DS_Store
+.wrangler
+*.log
+.vite
+bun.lockb
+.cache
+# provision-cf.sh writes <wrangler.toml>.bak next to each rewritten file
+*.bak
+*.tmp.*

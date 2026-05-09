@@ -1,0 +1,69 @@
+# SPDX-License-Identifier: Apache-2.0
+#
+# Dependabot — automated dependency PRs for markview-brain v2.
+#
+# Two ecosystems:
+#  - npm: Bun's lockfile (bun.lock) is npm-compatible; Dependabot reads it
+#    via package.json + workspaces. Root + apps/* + packages/* auto-detected.
+#  - github-actions: keeps actions/checkout@v4, oven-sh/setup-bun@v2,
+#    github/codeql-action@v3, etc. pinned to current majors.
+#
+# Schedule: Monday 06:00 Asia/Bangkok = Sunday 23:00 UTC. Lands during the
+# user's evening so PRs are waiting Monday morning Bangkok time.
+#
+# No auto-merge. A malicious dep shipping a hijacked patch (e.g. event-stream
+# 3.3.6) is a known supply-chain attack vector — manual review is the gate.
+
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: "/"
+    schedule:
+      interval: weekly
+      day: monday
+      time: "06:00"
+      timezone: "Asia/Bangkok"
+    open-pull-requests-limit: 5
+    labels:
+      - deps
+      - automated
+    commit-message:
+      prefix: "deps"
+      include: "scope"
+    groups:
+      production-deps:
+        applies-to: version-updates
+        dependency-type: production
+        update-types:
+          - minor
+          - patch
+      dev-deps:
+        applies-to: version-updates
+        dependency-type: development
+        update-types:
+          - minor
+          - patch
+    ignore:
+      # Major bumps need human review — auto-PR major creates churn and
+      # breaks lockfile-resolved transitive trees.
+      - dependency-name: "*"
+        update-types:
+          - "version-update:semver-major"
+      # WebGPU types are spec-tracking; they drift independently of our usage
+      # and frequently emit type-only changes that would just rerun typecheck.
+      - dependency-name: "@webgpu/types"
+
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly
+      day: monday
+      time: "06:00"
+      timezone: "Asia/Bangkok"
+    open-pull-requests-limit: 3
+    labels:
+      - deps
+      - automated
+      - ci
+    commit-message:
+      prefix: "ci"

@@ -1,0 +1,38 @@
+{
+  "name": "@markview/storage",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "main": "./index.ts",
+  "types": "./index.ts",
+  "exports": {
+    ".": "./index.ts",
+    "./schema": "./schema.ts",
+    "./dexie-schema": "./dexie-schema.ts",
+    "./fsacc": "./fsacc.ts",
+    "./yjs-binding": "./yjs-binding.ts",
+    "./ingest": "./ingest.ts",
+    "./tfidf": "./tfidf.ts",
+    "./embeddings": "./embeddings.ts",
+    "./vault-store": "./vault-store.ts",
+    "./workspaces": "./workspaces.ts",
+    "./kvkk-deletion-adapter": "./kvkk-deletion-adapter.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "bun test --preload fake-indexeddb/auto"
+  },
+  "dependencies": {
+    "@markview/core": "workspace:*",
+    "@markview/ingest": "workspace:*",
+    "@markview/veil": "workspace:*",
+    "dexie": "^4.0.10",
+    "yjs": "^13.6.20"
+  },
+  "devDependencies": {
+    "@huggingface/transformers": "^3.0.0",
+    "@types/bun": "^1.1.14",
+    "fake-indexeddb": "^6.0.0",
+    "typescript": "^5.7.2"
+  }
+}

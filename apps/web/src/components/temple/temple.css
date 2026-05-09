@@ -1,0 +1,194 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+
+/* temple.css — minimal chrome around the embodied chat iframe.
+ *
+ * The temple is full-bleed dark; the iframe carries its own three.js scene.
+ * We add a subtle "embodied chat" eyebrow label top-right and a small
+ * picture-book footer link bottom-center so the 8-yo journey path stays
+ * reachable from /temple.
+ */
+
+.temple-route {
+  position: fixed;
+  inset: 0;
+  background: #02020a;
+  color: var(--text);
+  overflow: hidden;
+  z-index: 0;
+}
+
+.temple-route__frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: #02020a;
+  display: block;
+}
+
+/* Eyebrow label — top-right, low-opacity, brand-cyan accent. */
+.temple-route__eyebrow {
+  position: absolute;
+  top: 14px;
+  right: 18px;
+  z-index: 2;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--cyan);
+  opacity: 0.7;
+  pointer-events: none;
+  text-shadow: 0 0 12px rgba(103, 232, 249, 0.35);
+}
+
+/* Picture-book journey footer — bottom-center, very small. */
+.temple-route__journey-link {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-muted);
+  text-decoration: none;
+  padding: 4px 10px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: rgba(7, 7, 12, 0.6);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  transition: color 120ms ease, border-color 120ms ease;
+}
+.temple-route__journey-link:hover {
+  color: var(--text);
+  border-color: var(--border-strong);
+}
+
+/* ── summon-gate states ─────────────────────────────────────────────────── */
+
+.temple-gate {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(800px 500px at 50% 50%, rgba(167, 139, 250, 0.08), transparent 70%),
+    #02020a;
+  z-index: 1;
+}
+
+.temple-gate__card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  padding: 32px 40px;
+  text-align: center;
+  max-width: 480px;
+}
+
+/* Pulsing star — the temple's signature face glyph. Six-spoke gleam. */
+.temple-star {
+  width: 64px;
+  height: 64px;
+  display: grid;
+  place-items: center;
+  position: relative;
+  color: var(--accent-strong);
+  filter: drop-shadow(0 0 12px rgba(167, 139, 250, 0.55));
+  animation: temple-pulse 2.4s ease-in-out infinite;
+}
+.temple-star__glyph {
+  font-family: var(--font-heading);
+  font-size: 38px;
+  line-height: 1;
+  font-weight: 300;
+  letter-spacing: -0.02em;
+}
+.temple-star--failed {
+  color: var(--danger);
+  filter: drop-shadow(0 0 12px rgba(252, 165, 165, 0.45));
+  animation: none;
+}
+.temple-star--failed .temple-star__glyph {
+  opacity: 0.85;
+}
+
+@keyframes temple-pulse {
+  0%, 100% {
+    transform: scale(1);
+    filter: drop-shadow(0 0 8px rgba(167, 139, 250, 0.35));
+  }
+  50% {
+    transform: scale(1.08);
+    filter: drop-shadow(0 0 22px rgba(167, 139, 250, 0.85));
+  }
+}
+
+.temple-gate__heading {
+  font-family: var(--font-heading);
+  font-size: 22px;
+  letter-spacing: -0.01em;
+  color: var(--text);
+  margin: 0;
+}
+
+.temple-gate__sub {
+  font-size: 14px;
+  color: var(--text-dim);
+  margin: 0;
+  max-width: 380px;
+  line-height: 1.55;
+}
+
+.temple-gate__diag {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-muted);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  max-width: 440px;
+  text-align: left;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.temple-gate__retry {
+  appearance: none;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--text);
+  background: var(--accent-soft);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  padding: 8px 18px;
+  cursor: pointer;
+  transition: background 120ms ease;
+}
+.temple-gate__retry:hover {
+  background: rgba(167, 139, 250, 0.25);
+}
+
+.temple-gate__install-hint {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--cyan);
+  background: rgba(103, 232, 249, 0.08);
+  border: 1px solid rgba(103, 232, 249, 0.25);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  max-width: 440px;
+}
+.temple-gate__install-hint code {
+  font-family: var(--font-mono);
+  background: rgba(0, 0, 0, 0.35);
+  padding: 1px 6px;
+  border-radius: 4px;
+  color: var(--text);
+}
