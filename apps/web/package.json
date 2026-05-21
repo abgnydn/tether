@@ -13,13 +13,13 @@
     "test:e2e:install": "playwright install --with-deps chromium"
   },
   "dependencies": {
-    "@solidjs/router": "^0.15.1",
+    "@solidjs/router": "^0.16.1",
     "@huggingface/transformers": "^3.0.0",
     "@mlc-ai/web-llm": "^0.2.82",
     "dexie": "^4.0.10",
     "jspdf": "^2.5.1",
     "solid-js": "^1.8.0",
-    "three": "^0.171.0",
+    "three": "^0.184.0",
     "postprocessing": "^6.39.1",
     "troika-three-text": "^0.52.0",
     "yjs": "^13.6.20"
