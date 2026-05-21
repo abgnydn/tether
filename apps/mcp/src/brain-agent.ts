@@ -771,6 +771,16 @@ SSE pipe converts assistant text + tool_use events into UI tokens for the user.
 
 ${persona}`;
 
+    // Strip MARKVIEW_BRAIN_ROLE from the child env. The supervisor sets this
+    // to "supervisor" via launchd; the spawned `claude -p` will load the
+    // markview-brain MCP via its own config, and that stdio-loaded MCP must
+    // boot WITHOUT the supervisor flag — otherwise the child MCP also spawns
+    // its own brain-agent and the chain forks unbounded. The IS_SUPERVISOR
+    // gate in index.ts is the primary defense; this is belt-and-suspenders
+    // against accidental env inheritance.
+    const childEnv: NodeJS.ProcessEnv = { ...process.env };
+    delete childEnv.MARKVIEW_BRAIN_ROLE;
+
     const proc = this.spawnFn(
       this.claudeBin,
       [
@@ -787,7 +797,7 @@ ${persona}`;
         "--append-system-prompt",
         systemAppend,
       ],
-      { stdio: ["pipe", "pipe", "pipe"], cwd: this.cwd },
+      { stdio: ["pipe", "pipe", "pipe"], cwd: this.cwd, env: childEnv },
     );
 
     this.proc = proc;

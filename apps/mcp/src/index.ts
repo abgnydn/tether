@@ -101,6 +101,15 @@ const SERVER_NAME = "markview-brain";
 const SERVER_VERSION = "0.1.0";
 const PORT = Number(process.env.PORT ?? 5417);
 
+// Only the launchd-managed supervisor instance should spawn the brain-agent
+// `claude -p` subprocess, the Iris stdio MCP children, and the Bun HTTP/WS
+// listener. When this same module is loaded as a stdio MCP child by a
+// different `claude` process, MARKVIEW_BRAIN_ROLE is unset → we register
+// tools and serve stdio JSON-RPC only. Without this gate, every spawned
+// `claude -p` recursively re-loads markview-brain via its own MCP config and
+// triggers another brain-agent spawn → unbounded fork chain.
+const IS_SUPERVISOR = process.env.MARKVIEW_BRAIN_ROLE === "supervisor";
+
 // ---------------------------------------------------------------------------
 // Vault path resolution
 // ---------------------------------------------------------------------------
@@ -290,9 +299,12 @@ if (enableSlack) integrationOrchestrator.register(new SlackIntegration());
 if (enableGmail) integrationOrchestrator.register(new GmailIntegration());
 // Fire-and-forget — startAll is allSettled, never throws. Tools register on
 // the shared registry as each child finishes its handshake.
-void integrationOrchestrator.startAll(registry).catch((err) => {
-  console.error(`[iris] startAll error: ${(err as Error).message}`);
-});
+// Supervisor-only: stdio children must not spawn the Slack/Gmail stdio MCPs.
+if (IS_SUPERVISOR) {
+  void integrationOrchestrator.startAll(registry).catch((err) => {
+    console.error(`[iris] startAll error: ${(err as Error).message}`);
+  });
+}
 
 // ---------------------------------------------------------------------------
 // Hono HTTP app
@@ -719,7 +731,11 @@ const brainAgent = new BrainAgentSupervisor({
   personaPath: path.join(realVaultPath, "agents", "brain.md"),
   cwd: realVaultPath,
 });
-brainAgent.start();
+// Supervisor-only: stdio children of another `claude` must not start the
+// brain-agent subprocess. Without this, the spawned `claude -p` re-loads
+// markview-brain via its own MCP config and recursively spawns another brain
+// agent → fork bomb.
+if (IS_SUPERVISOR) brainAgent.start();
 
 app.post(
   "/api/brain/chat",
@@ -840,13 +856,12 @@ declare const Bun:
       serve: (opts: unknown) => { port: number };
     };
 
-// Stdio-only mode: when stdin is piped (Claude Code consumption), the HTTP/WS
-// server adds no value — Claude Code talks JSON-RPC over stdio and never opens
-// a socket to us. Skipping Bun.serve avoids competing for $PORT with the dev
-// server (5417) and means stdio installs need no PORT override.
-const STDIO_ONLY = !process.stdin.isTTY;
-
-if (typeof Bun !== "undefined" && !STDIO_ONLY) {
+// HTTP/WS listener runs only on the supervisor instance (set via the launchd
+// plist's MARKVIEW_BRAIN_ROLE=supervisor env var). Stdio MCP children loaded
+// by other `claude` processes serve JSON-RPC over stdio and skip Bun.serve —
+// avoids $PORT contention with the dev server (5417) and is half the recursion
+// gate (the other half is on the brain-agent + integrations side above).
+if (typeof Bun !== "undefined" && IS_SUPERVISOR) {
   Bun.serve({
     port: PORT,
     // Brain-agent SSE streams can stay open for the duration of a long
@@ -892,7 +907,7 @@ if (typeof Bun !== "undefined" && !STDIO_ONLY) {
   console.log(
     `[mcp] ${SERVER_NAME}@${SERVER_VERSION} listening http://localhost:${PORT} ws://localhost:${PORT}/ws · vault=${realVaultPath} · ${registry.list().length} tools`
   );
-} else if (STDIO_ONLY) {
+} else if (!IS_SUPERVISOR) {
   // stderr only — stdout is the JSON-RPC channel.
   console.error(
     `[mcp] ${SERVER_NAME}@${SERVER_VERSION} stdio-only · vault=${realVaultPath} · ${registry.list().length} tools`

@@ -1,6 +1,6 @@
 # Bun config — link workspaces so packages/* resolve via symlink
 [install]
-linker = "isolated"
+linker = "hoisted"
 
 [install.scopes]
 # (reserved)
