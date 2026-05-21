@@ -67,12 +67,6 @@ const STRINGS: Bundle = {
     topbar_count_many: "{n} notes",
     topbar_new: "+ new",
     topbar_pick: "open folder",
-
-    // davakasasi tints
-    dvk_tint_cyan: "Halka Açık",
-    dvk_tint_amber: "İş Ürünü",
-    dvk_tint_violet: "Müvekkil–Avukat Gizli",
-    dvk_tint_rose: "Acil",
   },
   tr: {
     empty_solo: "Kasa boş.",
@@ -106,16 +100,11 @@ const STRINGS: Bundle = {
 
     search_placeholder: "kasada ara…",
 
-    topbar_title: "davakasası",
+    topbar_title: "markview",
     topbar_count_one: "1 belge",
     topbar_count_many: "{n} belge",
     topbar_new: "+ yeni",
     topbar_pick: "klasör aç",
-
-    dvk_tint_cyan: "Halka Açık",
-    dvk_tint_amber: "İş Ürünü",
-    dvk_tint_violet: "Müvekkil–Avukat Gizli",
-    dvk_tint_rose: "Acil",
   },
 };
 

@@ -596,120 +596,6 @@ app.get("/api/sessions", async (c) => {
   return c.json({ sessions: filtered, count: filtered.length });
 });
 
-// ---------------------------------------------------------------------------
-// /api/audit/append — Themis KVKK Madde 11 deletion-row sink (Hephaestus-3)
-// ---------------------------------------------------------------------------
-// The DataDeletionRequest UI calls Themis's `executeKVKKDeletion(req, ctx)`
-// engine; the live `ctx.appendAuditRow(row)` adapter (in
-// `@markview/storage/kvkk-deletion-adapter`) POSTs the row here so it lands
-// in the durable JSONL log alongside every other audited operation.
-//
-// Same-origin guarded: a remote actor must not be able to forge KVKK audit
-// rows even on a misconfigured firewall. We accept Origin: localhost:5173
-// or 127.0.0.1:5173 (the SPA dev server) — mirroring Iris's pattern.
-//
-// Shape contract: the body is Themis's `AuditRow` from
-// `@markview/veil/kvkk-deletion`, which is WIDER than the audit log's
-// internal AuditRow (decision: 'allowed' | 'error' vs 'allow' | 'deny';
-// no transport / duration_ms / approval_decision). We map at the boundary:
-//   - decision: 'allowed' -> 'allow'; 'error' -> 'deny' (the engine names
-//     partial-failure rows 'error' but the durable log uses 'deny' for
-//     anything non-allow).
-//   - transport: 'sse-internal' (the adapter is an in-process call from
-//     the SPA via the local API; the brain agent stdio surface is not in
-//     play here).
-//   - duration_ms: 0 (the engine pre-computed the durations across its
-//     four phases; a single number on the audit row would lose detail.
-//     Forensic readers correlate via args_hash to the engine's record).
-//   - reason carries the engine's bilingual / error-decorated reason
-//     verbatim (it's already PII-safe — Themis's engine guarantees it).
-const KVKK_AUDIT_ALLOWED_ORIGINS = new Set([
-  "http://localhost:5173",
-  "http://127.0.0.1:5173",
-]);
-app.post("/api/audit/append", async (c) => {
-  const origin = c.req.header("Origin");
-  if (!origin || !KVKK_AUDIT_ALLOWED_ORIGINS.has(origin)) {
-    return c.json(
-      { error: "same-origin required (markview MCP is local-only)" },
-      403,
-    );
-  }
-  let body: unknown;
-  try {
-    body = await c.req.json();
-  } catch {
-    return c.json({ error: "invalid JSON body" }, 400);
-  }
-  if (!body || typeof body !== "object") {
-    return c.json({ error: "expected AuditRow object" }, 400);
-  }
-  const row = body as Record<string, unknown>;
-  // Required-field validation — fail closed. The forensic value of an
-  // audit row is zero if any of these are missing.
-  const requiredStringFields = [
-    "ts",
-    "tool",
-    "args_hash",
-    "decision",
-    "reason",
-    "tier",
-    "message_preview",
-    "reply_preview",
-    "client_id",
-  ];
-  for (const f of requiredStringFields) {
-    if (typeof row[f] !== "string" || (row[f] as string).length === 0) {
-      return c.json({ error: `missing or empty field: ${f}` }, 400);
-    }
-  }
-  if (typeof row.documents_deleted_count !== "number") {
-    return c.json(
-      { error: "missing or non-numeric: documents_deleted_count" },
-      400,
-    );
-  }
-  // Tool gate — only KVKK-deletion rows accepted on this endpoint. Other
-  // audit subsystems use audit.append directly via in-process calls.
-  if (row.tool !== "kvkk_delete") {
-    return c.json(
-      { error: `unsupported tool on this endpoint: ${String(row.tool)}` },
-      400,
-    );
-  }
-  const decisionRaw = String(row.decision);
-  if (decisionRaw !== "allowed" && decisionRaw !== "error") {
-    return c.json(
-      { error: `invalid decision: ${decisionRaw} (expected allowed|error)` },
-      400,
-    );
-  }
-  const decisionForLog: "allow" | "deny" =
-    decisionRaw === "allowed" ? "allow" : "deny";
-
-  // Synthesize the row id ourselves — the audit log has no id field, but
-  // the adapter's contract requires an opaque id token the UI can copy
-  // for the bar association. Use a high-entropy `kvkk-delete-` prefix so
-  // a future audit_search filter can find them.
-  const auditId = `kvkk-delete-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
-
-  audit.append({
-    ts: String(row.ts),
-    tool: "kvkk_delete",
-    args_hash: String(row.args_hash),
-    decision: decisionForLog,
-    reason: String(row.reason),
-    duration_ms: 0,
-    transport: "sse-internal",
-    client_id: String(row.client_id),
-    message_preview: String(row.message_preview),
-    reply_preview: String(row.reply_preview),
-    tier: row.tier as "internal",
-    session_id: auditId,
-  });
-  return c.json({ id: auditId });
-});
-
 // Raw export — same file, served as `application/x-ndjson` so a click in the
 // SPA downloads the JSONL verbatim.
 app.get("/api/audit/export", (c) => {
@@ -760,8 +646,7 @@ app.post(
 // EventSource and pulses doc nodes on each frame.
 //
 // Both endpoints are loopback-only by design; the Origin allowlist is the
-// same one used by `/api/integrations/*`, `/api/audit/health`, and the
-// KVKK audit-append sink.
+// same one used by `/api/integrations/*` and `/api/audit/health`.
 app.route(
   "/api/brain",
   createBrainDocsRouter({ supervisor: brainAgent }),

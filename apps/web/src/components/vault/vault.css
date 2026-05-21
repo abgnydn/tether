@@ -92,16 +92,6 @@
   background: rgba(255, 255, 255, 0.02);
 }
 
-.vault-topbar[data-brand="davakasasi"] .vault-topbar__logo {
-  color: var(--cyan);
-}
-.vault-topbar[data-brand="davakasasi"] .vault-topbar__title {
-  background: linear-gradient(180deg, var(--text), var(--cyan));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
 .vault-topbar__center {
   display: flex;
   justify-content: center;

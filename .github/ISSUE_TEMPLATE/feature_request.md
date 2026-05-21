@@ -27,7 +27,7 @@ Pick the specialist whose domain this lands in (see `_pantheon/`):
 - [ ] **Hephaestus-Backend** — MCP server, tools, sessions
 - [ ] **Talos** — Zero-TVM, hand-forged WGSL showcases
 - [ ] **Iris** — Slack / Gmail / comms integrations
-- [ ] **Themis** — KVKK, governance, audit, DavaKasası
+- [ ] **Themis** — governance, audit, permissions
 - [ ] **Asclepius** — resilience, supervisor, error recovery
 - [ ] **Aegis** — handoff, docs, pitch, public-facing
 
@@ -37,7 +37,6 @@ Pick the specialist whose domain this lands in (see `_pantheon/`):
 - [ ] MCP tool addition (specify approval class: auto / ask-15m / always-ask)
 - [ ] New WGSL kernel (must ship with `getCompilationInfo` + `pushErrorScope` + range check)
 - [ ] New Veil adapter (must hard-block secret-tier at construction)
-- [ ] DavaKasası-only (TR locale, KVKK profile)
 - [ ] Touches `/setup` (must NOT install under `~/Documents/`)
 
 ## Acceptance

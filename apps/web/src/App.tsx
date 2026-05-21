@@ -21,7 +21,6 @@ const TABS = [
   { path: "/history", label: "history" },
   { path: "/temple", label: "temple" },
   { path: "/share", label: "share" },
-  { path: "/davakasasi", label: "davakasasi" },
   { path: "/journey", label: "journey" },
 ] as const;
 

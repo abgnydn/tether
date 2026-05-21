@@ -34,9 +34,8 @@ account_id = "41e136d9f4de064bed69b0e1c07ba984"
 [env.share]
 name = "markview-share"
 main = "share.ts"
-# Custom domains (markview.app, davakasasi.com.tr) aren't in this account;
-# use workers.dev for the preview deploy. Re-enable routes once zones are
-# transferred / DNS is wired.
+# Custom domains aren't in this account yet; use workers.dev for the
+# preview deploy. Re-enable routes once zones are transferred / DNS is wired.
 workers_dev = true
 
 [[env.share.kv_namespaces]]

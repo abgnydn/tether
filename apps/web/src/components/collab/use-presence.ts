@@ -77,7 +77,7 @@ const rooms = new Map<string, RoomState>();
 //
 // Order:
 //   1. `import.meta.env.VITE_YJS_URL` — explicit override (e.g. for staging).
-//   2. Production hostname (markview.app, davakasasi.com.tr) → wss://<host>/yjs/<room>.
+//   2. Production hostname (markview.app) → wss://<host>/yjs/<room>.
 //   3. Otherwise → null (in-browser-only single-tab mode). The local Hono on
 //      :5417 does NOT mount /yjs — only the deployed CF Worker does. So in
 //      dev, two browser tabs talking to localhost:5173 will not see each
@@ -95,9 +95,7 @@ function resolveSignalingUrl(roomId: string): string | null {
   // Match prod-domain hosts; locally we have no /yjs mount on :5417.
   if (
     host === "markview.app" ||
-    host === "www.markview.app" ||
-    host === "davakasasi.com.tr" ||
-    host === "www.davakasasi.com.tr"
+    host === "www.markview.app"
   ) {
     return `wss://${host}/yjs/${encodeURIComponent(roomId)}`;
   }

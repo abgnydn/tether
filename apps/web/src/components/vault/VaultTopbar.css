@@ -52,10 +52,6 @@
   color: var(--accent, #a78bfa);
 }
 
-.mv-vault-topbar[data-brand="davakasasi"] .mv-vt__brand-logo {
-  color: var(--cyan, #67e8f9);
-}
-
 .mv-vt__brand-count {
   font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
   font-size: 11px;

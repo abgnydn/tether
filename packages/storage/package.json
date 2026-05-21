@@ -15,8 +15,7 @@
     "./tfidf": "./tfidf.ts",
     "./embeddings": "./embeddings.ts",
     "./vault-store": "./vault-store.ts",
-    "./workspaces": "./workspaces.ts",
-    "./kvkk-deletion-adapter": "./kvkk-deletion-adapter.ts"
+    "./workspaces": "./workspaces.ts"
   },
   "scripts": {
     "typecheck": "tsc --noEmit",

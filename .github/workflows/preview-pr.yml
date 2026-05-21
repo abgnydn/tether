@@ -2,10 +2,7 @@
 #
 # Preview deploys for pull requests.
 #
-# Single project: markview-app only. We deliberately do NOT preview-deploy the
-# davakasasi skin: random `*.markview-app.pages.dev` URLs are fine, but random
-# `*.davakasasi.pages.dev` URLs would risk Google indexing the lawyer surface
-# under a non-canonical hostname and confusing TR SEO before launch.
+# Single project: markview-app.
 #
 # Required secrets (same as deploy-prod.yml):
 #   - CLOUDFLARE_API_TOKEN
@@ -80,8 +77,6 @@ jobs:
               `- URL: ${url}`,
               `- Branch: \`${context.payload.pull_request.head.ref}\``,
               `- SHA: \`${context.payload.pull_request.head.sha.slice(0, 7)}\``,
-              '',
-              '_davakasasi skin is not preview-deployed by design — see `.github/workflows/preview-pr.yml` header._',
             ].join('\n');
 
             const { data: comments } = await github.rest.issues.listComments({

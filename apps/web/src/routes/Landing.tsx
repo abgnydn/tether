@@ -53,7 +53,6 @@ interface Vertical {
 }
 
 const VERTICALS: Vertical[] = [
-  { id: "law",       label: "Law",       sub: "DavaKasası · live", color: "#fbbf24", live: true,  href: "/davakasasi",        copy: "Per-matter vault for lawyers. KVKK-grade, .udf-ready." },
   { id: "research",  label: "Research",  sub: "soon",              color: "#a78bfa", live: false, href: "#vertical-research", copy: "Paper graph: cite, follow, query — local citation memory." },
   { id: "medicine",  label: "Medicine",  sub: "soon",              color: "#34d399", live: false, href: "#vertical-medicine", copy: "Patient context vault. HIPAA-safe by design — never uploads." },
   { id: "code",      label: "Code",      sub: "soon",              color: "#67e8f9", live: false, href: "#vertical-code",     copy: "Repo-wide knowledge: PRs, ADRs, postmortems, all linked." },
@@ -98,20 +97,13 @@ export default function Landing() {
         </h1>
         <p class="atlas-sub">
           Drag any document into a 3D semantic graph. Query it from Claude,
-          Cursor, ChatGPT — without uploading a single file. Five verticals,
-          one substrate. <strong>Law is the first lens. Yours is next.</strong>
+          Cursor, ChatGPT — without uploading a single file. One substrate,
+          many lenses. <strong>Yours is next.</strong>
         </p>
         <div class="atlas-cta">
           <A href="/chat" class="atlas-cta-primary">
             Open the brain
             <span class="atlas-cta-arrow">→</span>
-          </A>
-          <A href="/davakasasi" class="atlas-cta-secondary">
-            <span
-              class="atlas-cta-dot"
-              style={{ background: "#fbbf24" }}
-            />
-            DavaKasası — for lawyers
           </A>
         </div>
         <div class="atlas-scroll-hint">scroll · explore the verticals</div>
@@ -169,8 +161,8 @@ export default function Landing() {
           <article>
             <h3>Worldwide</h3>
             <p>
-              Turkish lawyers today. Tokyo radiologists tomorrow. The
-              substrate is locale- and law-agnostic; only the lens changes.
+              The substrate is locale-, profession-, and law-agnostic.
+              Only the lens changes.
             </p>
           </article>
         </div>
@@ -179,7 +171,6 @@ export default function Landing() {
       <footer class="atlas-foot">
         <A href="/vault">/vault</A>
         <A href="/chat">/chat</A>
-        <A href="/davakasasi">/davakasasi</A>
         <A href="/temple">/temple</A>
         <span class="atlas-foot-mark">markview · 2026</span>
       </footer>

@@ -65,11 +65,10 @@ function uniqueRegistryName(): string {
 
 // Wipe cross-test pollution before every spec. fake-indexeddb persists IDB
 // state across the whole bun:test run, so docs seeded by sibling test files
-// (notably `kvkk-deletion-adapter.test.ts`, which writes into the singleton
-// `markview-brain-v2` DB) leak into `migrateLegacyIfPresent()` and cause it
-// to bootstrap a `default` workspace on a registry the spec believes is
-// pristine. Deleting the legacy Dexie DB + the FSAccess DB before each test
-// guarantees the migration probe sees a true empty slate.
+// can leak into `migrateLegacyIfPresent()` and cause it to bootstrap a
+// `default` workspace on a registry the spec believes is pristine. Deleting
+// the legacy Dexie DB + the FSAccess DB before each test guarantees the
+// migration probe sees a true empty slate.
 const LEGACY_FSACC_DB_NAME = 'markview-brain-v2-fsacc';
 
 async function wipeLegacyDBs(): Promise<void> {

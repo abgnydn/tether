@@ -89,7 +89,7 @@ Cloudflare resources (Pages project, R2 buckets, KV namespaces) are NOT torn dow
 
 ### When to use
 
-- A `deploy-prod.yml` run shipped a broken build to `markview.app` or `davakasasi.com` and the smoke step missed it (or the smoke is `<title>`-shallow).
+- A `deploy-prod.yml` run shipped a broken build to `markview.app` and the smoke step missed it (or the smoke is `<title>`-shallow).
 - You need a known-good URL live in under a minute while you fix forward.
 
 ### How
@@ -122,7 +122,7 @@ Type `rollback` exactly. Anything else aborts (exit 1).
 2. Filters to production + `latest_stage.status == "success"`, sorted desc by `created_on`.
 3. Picks the previous deployment (index 1) — or whichever id you passed via `--to`.
 4. Calls the Cloudflare API directly: `POST /accounts/:account_id/pages/projects/:project/deployments/:deployment/rollback` (wrangler 4.x has no rollback verb — verified against 4.84.1).
-5. Smoke-tests the prod URL (`https://markview.app` or `https://davakasasi.com`) by curling for `<title>`.
+5. Smoke-tests the prod URL (`https://markview.app`) by curling for `<title>`.
 
 ### Required env
 

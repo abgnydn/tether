@@ -3,7 +3,7 @@
 // Shared helpers for the heavy ingest parsers.
 //
 // Every public parser in this package agrees to:
-//   - Run entirely in the user's browser (KVKK posture from old MarkView).
+//   - Run entirely in the user's browser (local-first posture).
 //   - Never throw on malformed input — instead, return an IngestResult with
 //     `kind:'txt'` and a `[corrupt or unsupported file: <name>]` body, plus a
 //     console.warn breadcrumb that surfaces in DevTools.

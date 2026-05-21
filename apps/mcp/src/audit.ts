@@ -9,8 +9,7 @@
  *   - We use SYNC writes (`fs.appendFileSync`). The latency hit is ~≤2 ms
  *     per row on local SSD; in exchange we get the forensic guarantee that
  *     a row visible to the SPA is also durable on disk before the next
- *     audit.append() returns. This is mandatory for KVKK Madde 12 — the
- *     PDF export tool must see rows that survive a process kill.
+ *     audit.append() returns — rows visible to the SPA survive a process kill.
  *   - On startup the constructor reads up to RING_CAPACITY most-recent
  *     rows from disk back into the ring so audit_search has a hot tail.
  *     Older rows stay on disk and remain greppable.
@@ -804,7 +803,7 @@ export class AuditLog {
     const line = JSON.stringify(row, auditReplacer) + "\n";
     try {
       // Sync write — see file-header durability rationale (≤2 ms hit on SSD,
-      // mandatory for KVKK Madde 12 forensic guarantee).
+      // ensures rows visible to the SPA survive a process kill).
       fs.appendFileSync(this.logPath, line, "utf8");
       this._lastWriteTs = Date.now();
     } catch (e) {

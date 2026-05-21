@@ -10,11 +10,6 @@
 // page goes through `parseFiles()` from @markview/storage and lands in the
 // orbit + Dexie.
 //
-// Brand variants:
-//   - `markview` (default): violet/cyan, "markview" wordmark
-//   - `davakasasi`: same engine, locked TR locale, "davakasası" wordmark and
-//     the cyan/amber/violet tints surface as legal-privilege labels.
-//
 // Empty state: an FSAccess "pick a folder" CTA + drop hint. Once the user
 // drops or picks, we fill the orbit. We never auto-prompt the picker — that
 // must come from a click handler.
@@ -32,13 +27,10 @@ import { usePresence, pickRandomColor } from "../collab/use-presence";
 import { PresenceBar } from "../collab/PresenceBar";
 import "./vault.css";
 
-export type VaultBrand = "markview" | "davakasasi";
-
 export interface VaultExperienceProps {
   /** Optional collab room id. (v1: parameter is plumbed but not consumed —
    *  the Yjs presence layer ships in a follow-up stream.) */
   roomId?: string;
-  brand?: VaultBrand;
   /** Lock the locale before any t() call in this render tree. */
   forceLocale?: Locale;
 }
@@ -46,8 +38,6 @@ export interface VaultExperienceProps {
 export default function VaultExperience(props: VaultExperienceProps) {
   // Lock locale synchronously *before* any t() call; effects are too late.
   if (props.forceLocale) setLocale(props.forceLocale);
-
-  const brand = (): VaultBrand => props.brand ?? "markview";
 
   const vault = useVault();
 
@@ -190,20 +180,6 @@ export default function VaultExperience(props: VaultExperienceProps) {
     input.value = ""; // allow same-file re-pick
   }
 
-  // ── tint labels for DavaKasası ──────────────────────────────────────────
-
-  const tintLabels = createMemo<
-    Partial<Record<VaultDoc["tint"], string>> | undefined
-  >(() => {
-    if (brand() !== "davakasasi") return undefined;
-    return {
-      cyan: t("dvk_tint_cyan"),
-      amber: t("dvk_tint_amber"),
-      violet: t("dvk_tint_violet"),
-      rose: t("dvk_tint_rose"),
-    };
-  });
-
   // Seed self once on mount so other peers can see us as soon as the room
   // opens. The hook tolerates being called before `roomId()` resolves —
   // pending self-state is flushed when the room binds.
@@ -238,7 +214,6 @@ export default function VaultExperience(props: VaultExperienceProps) {
   return (
     <div
       class="vault-experience"
-      classList={{ [`vault-brand--${brand()}`]: true }}
       onDragEnter={onDragEnter}
       onDragOver={onDragOver}
       onDragLeave={onDragLeave}
@@ -283,7 +258,6 @@ export default function VaultExperience(props: VaultExperienceProps) {
         embodiedMode={embodiedMode}
         onEmbodiedToggle={() => setEmbodiedMode((v) => !v)}
         stats={stats}
-        brand={brand()}
         onAddFile={() => fileInputRef?.click()}
         onPickFolder={() => void vault.pickFolder()}
         presenceSlot={
@@ -339,7 +313,6 @@ export default function VaultExperience(props: VaultExperienceProps) {
           <VaultModal
             doc={doc()}
             vault={vault}
-            tintLabels={tintLabels()}
             onClose={() => vault.setActiveId(null)}
           />
         )}

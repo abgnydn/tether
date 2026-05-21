@@ -59,8 +59,6 @@ export interface VaultTopbarProps {
   onAddFile?: () => void;
   /** Open the FSAccess directory picker. */
   onPickFolder?: () => void;
-  /** Forced brand pill — purely cosmetic; defaults to "markview" badge. */
-  brand?: "markview" | "davakasasi";
   /** Optional collab presence slot. Caller renders <PresenceBar /> here.
    *  Iris 3 mounts this from VaultExperience when `roomId` is set. */
   presenceSlot?: JSX.Element;
@@ -91,13 +89,10 @@ export function VaultTopbar(props: VaultTopbarProps) {
     <div
       class="mv-vault-topbar vault-topbar"
       data-testid="vault-topbar"
-      data-brand={props.brand ?? "markview"}
     >
       {/* Brand badge + count */}
       <div class="mv-vt__brand" aria-hidden="false">
-        <span class="mv-vt__brand-logo" aria-hidden="true">
-          {(props.brand ?? "markview") === "davakasasi" ? "⚖" : "◉"}
-        </span>
+        <span class="mv-vt__brand-logo" aria-hidden="true">◉</span>
         <span class="mv-vt__brand-count" data-testid="vt-brand-count">
           {props.stats().docs.toLocaleString()} docs
         </span>

@@ -119,18 +119,3 @@ export {
   seedDemo,
   DEMO_SEED_COUNT,
 } from "./seed-demo";
-
-// KVKK Madde 11 live deletion adapter — wires Themis's pure engine
-// (`@markview/veil/executeKVKKDeletion`) to the real Dexie + Yjs +
-// embeddings + audit JSONL surface. The component
-// `apps/web/src/components/davakasasi/DataDeletionRequest.tsx` instantiates
-// this in production; tests can pass a stub `fetchImpl`.
-export {
-  createLiveDeletionContext,
-  liveFindDocsBySubject,
-  liveTombstoneDoc,
-  liveRemoveEmbeddings,
-  liveAppendAuditRow,
-  AUDIT_APPEND_PATH,
-  type CreateLiveDeletionContextOpts,
-} from "./kvkk-deletion-adapter";

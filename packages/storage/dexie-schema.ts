@@ -34,9 +34,9 @@ export const DB_NAME = 'markview-brain-v2';
  *   v2 = add `yjs_snapshot_log` table for persistent snapshot history
  *        (Hephaestus-3, 2026-04-27). The existing `yjs_snapshot` row stays
  *        as the "latest" pointer for fast doc-open hydration.
- *   v3 = add `tombstones` table for KVKK Madde 11 erasure markers
- *        (Hephaestus-3, 2026-04-27). One row per hard-deleted doc; future
- *        "this docId was here" lookups consult the table so the absence
+ *   v3 = add `tombstones` table for hard-delete markers (Hephaestus-3,
+ *        2026-04-27). One row per hard-deleted doc; future "this docId
+ *        was here" lookups consult the table so the absence
  *        is intentional, not a silent 404. The row carries no PII — only
  *        the docId and the unix-ms `deleted_at`.
  */
@@ -67,17 +67,11 @@ export interface YjsSnapshotLogRow {
 }
 
 /**
- * One row per hard-deleted doc — the KVKK Madde 11 erasure marker. The row
- * itself carries NO personal data: the docId is the SPA-local UUID (NOT the
- * subject's TC kimlik), and `deleted_at` is the unix-ms timestamp of the
- * deletion. The forensic link to "which subject's request caused this" lives
- * exclusively in the JSONL audit log via the `args_hash`; the tombstone here
- * is a local "this id is intentionally gone" marker so a future lookup can
- * answer 404-with-reason instead of silent 404.
- *
- * Rows are append-only and never trimmed: a 200-byte row per erasure costs
- * ~20 KB per 100 deletions, so the IDB quota cost is negligible against the
- * legal-record value.
+ * One row per hard-deleted doc — a local "this id is intentionally gone"
+ * marker so future lookups can answer 404-with-reason instead of silent 404.
+ * Carries no PII: the docId is the SPA-local UUID, and `deleted_at` is the
+ * unix-ms timestamp of the deletion. Rows are append-only and never trimmed:
+ * ~200 bytes per erasure means ~20 KB per 100 deletions — trivial IDB cost.
  */
 export interface TombstoneRow {
   /** Same SPA-local UUID as the original `VaultDoc.id`. */
@@ -104,7 +98,7 @@ export class MarkviewDB extends Dexie {
    *  Dexie's typed surface uses a tuple key; we only ever query through
    *  the `docId` index plus the `ts` sort, never via the raw pk type. */
   declare yjs_snapshot_log: EntityTable<YjsSnapshotLogRow, 'docId'>;
-  /** v3 — KVKK Madde 11 erasure markers. One row per hard-deleted docId.
+  /** v3 — hard-delete tombstones. One row per hard-deleted docId.
    *  Pk is `docId` (one tombstone per doc, idempotent overwrites OK). */
   declare tombstones: EntityTable<TombstoneRow, 'docId'>;
 
@@ -167,12 +161,11 @@ export class MarkviewDB extends Dexie {
 
     // ─── v3 schema ──────────────────────────────────────────────────────────
     //
-    // Adds `tombstones`, a flat per-docId marker for KVKK Madde 11 hard
-    // deletion (Hephaestus-3, 2026-04-27). The row is intentionally minimal:
-    // `docId` (pk) + `deleted_at` (indexed for "all deletions in last N
-    // days" forensic sweeps). NO subject PII — that belongs in the audit
-    // log's `args_hash`, not here. Pre-existing tables carry forward
-    // unchanged per Dexie's upgrade contract.
+    // Adds `tombstones`, a flat per-docId marker for hard deletion
+    // (Hephaestus-3, 2026-04-27). Row is minimal: `docId` (pk) +
+    // `deleted_at` (indexed for "all deletions in last N days" sweeps).
+    // Pre-existing tables carry forward unchanged per Dexie's upgrade
+    // contract.
     this.version(3).stores({
       tombstones: 'docId, deleted_at',
     });

@@ -38,8 +38,6 @@
  *     path in registry.ts). A "deny" never produces a side effect.
  */
 
-import { isLockedTool, KVKKLockedError } from "@markview/veil";
-
 const DEFAULT_TTL_MS = 15 * 60 * 1000;
 
 export type ApprovalMode = "auto" | "ask-15m" | "always-ask";
@@ -55,16 +53,7 @@ export interface ApprovalRequest {
   tool: string;
   args: Record<string, unknown>;
   ts: string;
-  /**
-   * Set true when the gate is operating in KVKK profile (DavaKasası). The
-   * SPA inspects this flag and routes the prompt through the specialized
-   * KVKKApprovalModal instead of the standard PermissionModal.
-   */
-  kvkk?: boolean;
 }
-
-// Re-export so callers don't have to know which package owns the symbol.
-export { KVKKLockedError } from "@markview/veil";
 
 /** Minimal interface a WS-like sink must satisfy to surface prompts. */
 export interface ApprovalClient {
@@ -97,19 +86,6 @@ export interface PermissionGateOptions {
   ttlMs?: number;
   /** Per-request timeout; if the UI never replies, the request rejects. */
   requestTimeoutMs?: number;
-  /**
-   * KVKK regulated-domain mode. When true:
-   *   - Tools in the KVKK_PROFILE.lockedTools set throw KVKKLockedError
-   *     (with article citation) before any UI is involved.
-   *   - The 15-minute approval cache is bypassed for ALL approvals — every
-   *     prompt is fresh.
-   *   - The approval_request WS frame carries `kvkk: true`, which tells the
-   *     SPA to render the specialized KVKKApprovalModal (typed-confirmation
-   *     pattern + KVKK Madde 6 / 9–10 citation footer) instead of the
-   *     standard PermissionModal.
-   * Defaults to false. Set true only for the DavaKasası deployment.
-   */
-  kvkkMode?: boolean;
 }
 
 export class PermissionGate {
@@ -123,23 +99,10 @@ export class PermissionGate {
   private clients = new Set<ApprovalClient>();
   private ttlMs: number;
   private requestTimeoutMs: number;
-  /**
-   * Regulated-domain flag. Read by `requestApproval` on each call so a
-   * single PermissionGate instance can serve both the markview and the
-   * davakasasi deployments if the wiring ever shares it (we don't, but the
-   * flag is per-call-readable to keep the door open).
-   */
-  private kvkkMode: boolean;
 
   constructor(opts: PermissionGateOptions = {}) {
     this.ttlMs = opts.ttlMs ?? DEFAULT_TTL_MS;
     this.requestTimeoutMs = opts.requestTimeoutMs ?? 5 * 60 * 1000;
-    this.kvkkMode = opts.kvkkMode ?? false;
-  }
-
-  /** Read-only view of the KVKK flag. Used by tests + the WS handler. */
-  isKVKKMode(): boolean {
-    return this.kvkkMode;
   }
 
   /** Register a connected approval-capable client (the WS for the SPA tab). */
@@ -189,23 +152,10 @@ export class PermissionGate {
     args: Record<string, unknown>,
     opts: { cache?: CachePolicy } = {}
   ): Promise<ApprovalDecision> {
-    // ---- KVKK locked-tool short-circuit ---------------------------------
-    // Under regulated mode, the locked tools throw BEFORE any UI is shown.
-    // The lawyer must not be able to *approve* a Bash call — the modal
-    // never even appears. The error carries an article citation for the
-    // audit row.
-    if (this.kvkkMode && isLockedTool(toolName)) {
-      throw new KVKKLockedError(toolName);
-    }
-
-    // Under KVKK mode the cache is disabled for ALL approvals — every
-    // prompt is fresh, regardless of the per-tool `cache` policy. Outside
-    // KVKK mode the original 15m / never policy applies.
-    const effectiveCache: CachePolicy =
-      this.kvkkMode ? "never" : (opts.cache ?? "15m");
+    const effectiveCache: CachePolicy = opts.cache ?? "15m";
     const key = `${toolName}::${argsHash}`;
 
-    // Cache check (only for 15m policy — KVKK mode forces 'never').
+    // Cache check (only for 15m policy).
     if (effectiveCache === "15m") {
       const cached = this.cache.get(key);
       if (cached && cached.expiresAt > Date.now()) {
@@ -233,7 +183,6 @@ export class PermissionGate {
     const ts = new Date().toISOString();
 
     // Track waiters for this key (so the resolver can wake them too).
-    // Skipped in KVKK mode — there's no cache key to wake them on.
     if (effectiveCache === "15m") {
       this.pending.set(key, []);
     }
@@ -254,15 +203,12 @@ export class PermissionGate {
         timer,
       });
 
-      // KVKK mode tags the WS frame so the SPA renders KVKKApprovalModal
-      // instead of the standard PermissionModal.
       const frame = JSON.stringify({
         type: "approval_request",
         id,
         tool: toolName,
         args,
         ts,
-        ...(this.kvkkMode ? { kvkk: true } : {}),
       });
       for (const client of this.clients) {
         try {

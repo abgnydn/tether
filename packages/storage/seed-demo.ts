@@ -172,7 +172,7 @@ const DEMO: DemoSeed[] = [
     path: "research-vault/resources/concepts/multilingual-e5-small.md",
     front: front("multilingual-e5-small", "concept", ["concept", "embeddings"], "multilingual-e5-small"),
     body:
-      "384-dim dense embedding model from intfloat. Multilingual (100+ languages, including Turkish — relevant for the [[davakasasi]] sibling).\n\n" +
+      "384-dim dense embedding model from intfloat. Multilingual (100+ languages).\n\n" +
       "Quantized to int8 client-side; symmetric per-vector scale = max(|v|)/127.\n\n" +
       "Used everywhere in [[markview-brain]] that needs a vector — [[E29-veil-cohort]] cohort selection, [[cosine-similarity]] search, [[ternary-veil]] tier classifier fallback.",
   },
@@ -220,14 +220,6 @@ const DEMO: DemoSeed[] = [
       "v2 supersedes — see [[markview-brain]] and [[m-001-kickoff]] for the rewrite decision.",
   },
 
-  // ── davakasasi sibling note ─────────────────────────────────────────
-  {
-    path: "projects/davakasasi.md",
-    front: front("DavaKasası — TR sibling", "project", ["project", "legal-tech", "tr"], "davakasasi"),
-    body:
-      "Sibling deployment of [[markview-brain]] for Turkish lawyers. Same engine, different skin: locale locked to `tr`, KVKK profile (per-doc approval, no shell, no session control), .udf ingest for UYAP.\n\n" +
-      "Goes to davakasasi.com.tr. ₺500/ay, Bolu beachhead.",
-  },
 ];
 
 function toIngestResult(seed: DemoSeed): IngestResult {

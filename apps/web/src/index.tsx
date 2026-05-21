@@ -10,7 +10,6 @@ import Sessions from "./routes/Sessions";
 import History from "./routes/History";
 import Temple from "./routes/Temple";
 import Share from "./routes/Share";
-import Davakasasi from "./routes/Davakasasi";
 import Settings from "./routes/Settings";
 import Journey from "./routes/Journey";
 import DevIndex from "./routes/dev/index";
@@ -38,7 +37,6 @@ render(
       <Route path="/history" component={History} />
       <Route path="/temple" component={Temple} />
       <Route path="/share" component={Share} />
-      <Route path="/davakasasi" component={Davakasasi} />
       <Route path="/journey" component={Journey} />
       <Route path="/settings" component={Settings} />
       <Route path="/dev" component={DevIndex} />
