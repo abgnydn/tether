@@ -1,4 +1,4 @@
-name = "tether-brain"
+name = "tether-app"
 compatibility_date = "2026-04-01"
 compatibility_flags = ["nodejs_compat"]
 pages_build_output_dir = "apps/web/dist"
@@ -8,13 +8,12 @@ pages_build_output_dir = "apps/web/dist"
 # The two compute workers (share + yjs) have their own config
 # at `apps/mcp/workers/wrangler.toml` and are deployed separately.
 #
-# Provisioning checklist (one-time):
-#   wrangler pages project create tether-brain --production-branch main
+# Provisioning checklist (one-time, done 2026-05-21):
+#   wrangler pages project create tether-app --production-branch main
 #   wrangler r2 bucket create tether-shares
 #   wrangler r2 bucket create tether-shares-preview
 #   wrangler kv:namespace create SHARE_KV
 #   wrangler kv:namespace create SHARE_KV --preview
-# Then paste the resulting ids into the placeholders below.
 # --------------------------------------------------------------
 
 # Yjs collab signaling — Durable Object. The DO class itself ships
@@ -38,5 +37,5 @@ preview_bucket_name = "tether-shares-preview"
 # create with: wrangler kv:namespace create SHARE_KV --preview
 [[kv_namespaces]]
 binding = "SHARE_KV"
-id = "REPLACE_WITH_SHARE_KV_ID"          # TODO: paste namespace id from `wrangler kv:namespace create SHARE_KV`
-preview_id = "REPLACE_WITH_SHARE_KV_PREVIEW_ID"  # TODO: paste preview id from the --preview variant
+id = "ea9f35e32ba548e6b8578caa5644c753"
+preview_id = "2a011ee67f704a3a980690c8b2ddae8f"
