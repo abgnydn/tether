@@ -735,6 +735,19 @@ startStdioTransport({
 const argv = process.argv.slice(2);
 const wantsWebRTC = argv.includes("--webrtc") || Boolean(process.env.TETHER_WEBRTC_ROOM);
 if (wantsWebRTC) {
+  // @roamhq/wrtc is a NAPI module that uses uv_async_init, which Bun does
+  // not yet support (see oven-sh/bun#18546). The published CLI runs under
+  // Node via npx; for local dev, drop to `npx tsx apps/mcp/src/index.ts
+  // --webrtc ...` when you need the bridge.
+  const isBun = typeof (globalThis as { Bun?: unknown }).Bun !== "undefined";
+  if (isBun) {
+    console.error(
+      "[mcp] FATAL: --webrtc requires Node (not Bun). " +
+        "@roamhq/wrtc panics under Bun's libuv shim. " +
+        "Run with: npx tsx apps/mcp/src/index.ts <vault> --webrtc --room <id>"
+    );
+    process.exit(1);
+  }
   const roomIdx = argv.indexOf("--room");
   const room =
     (roomIdx >= 0 && argv[roomIdx + 1]) ||
