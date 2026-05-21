@@ -26,7 +26,7 @@
 import type { AuditLog } from "./audit.ts";
 import type { PermissionGate, ApprovalMode } from "./permission.ts";
 
-export type Transport = "stdio" | "ws" | "sse-internal";
+export type Transport = "stdio" | "ws" | "sse-internal" | "webrtc";
 
 export interface CallContext {
   transport: Transport;

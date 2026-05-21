@@ -21,6 +21,7 @@ import { ToolRegistry } from "./registry.ts";
 import { AuditLog, defaultAuditPath } from "./audit.ts";
 import { defaultPolicy } from "./path-allowlist.ts";
 import { startStdioTransport } from "./transport-stdio.ts";
+import { startWebRTCTransport } from "./transport-webrtc.ts";
 import { createWsHandler } from "./transport-ws.ts";
 import { PermissionGate } from "./permission.ts";
 import { BrainAgentSupervisor } from "./brain-agent.ts";
@@ -722,6 +723,41 @@ startStdioTransport({
   serverVersion: SERVER_VERSION,
   permissionGate,
 });
+
+// ---------------------------------------------------------------------------
+// WebRTC transport (browser-extension consumption — the Context Bridge)
+// ---------------------------------------------------------------------------
+// Opt-in via `--webrtc --room <id>` (or env TETHER_WEBRTC_ROOM). The browser
+// extension (apps/context-injector) joins the same room via the local
+// signaling server (ws://localhost:4445) and exchanges SDP/ICE to open a
+// P2P data channel. Once open, JSON-RPC frames flow through the same
+// registry dispatcher used by stdio.
+const argv = process.argv.slice(2);
+const wantsWebRTC = argv.includes("--webrtc") || Boolean(process.env.TETHER_WEBRTC_ROOM);
+if (wantsWebRTC) {
+  const roomIdx = argv.indexOf("--room");
+  const room =
+    (roomIdx >= 0 && argv[roomIdx + 1]) ||
+    process.env.TETHER_WEBRTC_ROOM ||
+    "tether-default";
+  const signalingUrl =
+    process.env.TETHER_SIGNALING_URL ?? "ws://localhost:4445";
+  console.error(
+    `[mcp] WebRTC transport: room=${room} signaling=${signalingUrl}`
+  );
+  void startWebRTCTransport({
+    registry,
+    audit,
+    vaultPath: realVaultPath,
+    serverName: SERVER_NAME,
+    serverVersion: SERVER_VERSION,
+    permissionGate,
+    room,
+    signalingUrl,
+  }).catch((err: Error) => {
+    console.error(`[mcp] WebRTC transport failed: ${err.message}`);
+  });
+}
 
 // ---------------------------------------------------------------------------
 // Bun.serve with WS upgrade

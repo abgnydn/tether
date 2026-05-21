@@ -14,15 +14,18 @@
     "uninstall": "bash scripts/uninstall.sh"
   },
   "dependencies": {
+    "@roamhq/wrtc": "^0.10.0",
     "@tether/veil": "workspace:*",
     "aws4fetch": "^1.0.20",
     "gray-matter": "^4.0.3",
     "hono": "^4.6.0",
-    "marked": "^12.0.0"
+    "marked": "^12.0.0",
+    "ws": "^8.18.0"
   },
   "devDependencies": {
     "@cloudflare/workers-types": "^4.20250424.0",
     "@tether/core": "workspace:*",
+    "@types/ws": "^8.5.13",
     "bun-types": "^1.1.42",
     "typescript": "^5.7.2",
     "wrangler": "^3.90.0"

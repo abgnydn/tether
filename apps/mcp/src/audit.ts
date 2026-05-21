@@ -49,7 +49,7 @@ export interface AuditRow {
   decision: "allow" | "deny";
   reason: string | null;
   duration_ms: number;
-  transport: "stdio" | "ws" | "sse-internal";
+  transport: "stdio" | "ws" | "sse-internal" | "webrtc";
   client_id: string;
   approval_id?: string | null;
   /** 'auto' (read), 'ask-15m' (write), 'always-ask' (Bash). */
