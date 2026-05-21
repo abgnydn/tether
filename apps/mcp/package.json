@@ -1,5 +1,5 @@
 {
-  "name": "@markview/mcp",
+  "name": "@tether/mcp",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -14,7 +14,7 @@
     "uninstall": "bash scripts/uninstall.sh"
   },
   "dependencies": {
-    "@markview/veil": "workspace:*",
+    "@tether/veil": "workspace:*",
     "aws4fetch": "^1.0.20",
     "gray-matter": "^4.0.3",
     "hono": "^4.6.0",
@@ -22,7 +22,7 @@
   },
   "devDependencies": {
     "@cloudflare/workers-types": "^4.20250424.0",
-    "@markview/core": "workspace:*",
+    "@tether/core": "workspace:*",
     "bun-types": "^1.1.42",
     "typescript": "^5.7.2",
     "wrangler": "^3.90.0"

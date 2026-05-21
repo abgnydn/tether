@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 
-// markview-brain v2 — multi-workspace registry.
+// tether-brain v2 — multi-workspace registry.
 //
 // Lets the SPA hold N independent vaults side-by-side. "personal" and "work"
 // can each have their own folder on disk + their own Dexie DB. The topbar's
@@ -8,15 +8,15 @@
 // at the bottom of this file (`getWorkspacesManager()`).
 //
 // What lives where:
-//   - Per-workspace docs / embeddings / yjs / edges        → `markview-brain-v2-<id>` Dexie DB
-//   - Workspace registry (id, name, createdAt, lastActive) → `markview-brain-v2-workspaces` Dexie DB
-//   - Per-workspace FSAccess folder handle                 → `markview-brain-v2-fsacc`/handle::<id> in IDB
-//   - Active workspace id (sticky across reloads)          → localStorage `markview.activeWorkspaceId`
+//   - Per-workspace docs / embeddings / yjs / edges        → `tether-brain-v2-<id>` Dexie DB
+//   - Workspace registry (id, name, createdAt, lastActive) → `tether-brain-v2-workspaces` Dexie DB
+//   - Per-workspace FSAccess folder handle                 → `tether-brain-v2-fsacc`/handle::<id> in IDB
+//   - Active workspace id (sticky across reloads)          → localStorage `tether.activeWorkspaceId`
 //
 // Migration: on first `init()` with no rows in the registry, if the legacy
-// single-DB `markview-brain-v2` has any docs, we register it as a workspace
+// single-DB `tether-brain-v2` has any docs, we register it as a workspace
 // `{ id: 'default', name: 'brain' }` so existing users keep their data without
-// touching anything. The legacy `markview-brain-v2-fsacc` `vault-root` handle
+// touching anything. The legacy `tether-brain-v2-fsacc` `vault-root` handle
 // (if present) gets migrated to the new keyed slot for the `default` workspace.
 //
 // MCP integration: PURELY client-side for now. The MCP server reads `~/brain`
@@ -27,7 +27,7 @@ import Dexie, { type EntityTable } from 'dexie';
 import {
   openNamedDB,
   DB_NAME as LEGACY_DB_NAME,
-  type MarkviewDB,
+  type TetherDB,
 } from './dexie-schema';
 import { VaultStore, setVaultStoreResolver } from './vault-store';
 import {
@@ -75,9 +75,9 @@ interface WorkspaceCacheEntry {
 
 // ─── registry DB (separate from per-workspace DBs) ──────────────────────────
 
-const REGISTRY_DB_NAME = 'markview-brain-v2-workspaces';
+const REGISTRY_DB_NAME = 'tether-brain-v2-workspaces';
 const REGISTRY_DB_VERSION = 1;
-const ACTIVE_LS_KEY = 'markview.activeWorkspaceId';
+const ACTIVE_LS_KEY = 'tether.activeWorkspaceId';
 const DEFAULT_WORKSPACE_ID = 'default';
 
 class WorkspacesRegistryDB extends Dexie {
@@ -190,7 +190,7 @@ export class WorkspacesManager {
   }
 
   /**
-   * If the legacy single-DB `markview-brain-v2` has docs (or even just exists
+   * If the legacy single-DB `tether-brain-v2` has docs (or even just exists
    * with a granted FSAccess handle), register it as `id: 'default'` named
    * "brain" so the user doesn't lose their vault on the multi-workspace
    * upgrade.
@@ -526,7 +526,7 @@ export class WorkspacesManager {
       this.cache.set(id, entry);
     }
     if (!entry.store) {
-      const db: MarkviewDB = openNamedDB(dbNameFor(id));
+      const db: TetherDB = openNamedDB(dbNameFor(id));
       entry.store = new VaultStore({ db });
     }
     return entry.store;
@@ -556,7 +556,7 @@ export class WorkspacesManager {
           ? (globalThis as unknown as EventTarget)
           : null;
       target?.dispatchEvent(
-        new CustomEvent('markview:workspace-change', { detail: e }),
+        new CustomEvent('tether:workspace-change', { detail: e }),
       );
     } catch {
       /* ignore — non-DOM env (bun:test) */

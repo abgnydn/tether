@@ -3,9 +3,9 @@
   "compilerOptions": {
     "types": ["bun"],
     "paths": {
-      "@markview/core": ["../core"],
-      "@markview/ingest": ["../ingest"],
-      "@markview/veil": ["../veil"]
+      "@tether/core": ["../core"],
+      "@tether/ingest": ["../ingest"],
+      "@tether/veil": ["../veil"]
     }
   },
   "include": [

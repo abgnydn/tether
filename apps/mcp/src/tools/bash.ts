@@ -7,7 +7,7 @@
  * Returns: { stdout, stderr, exit_code, duration_ms }
  *
  * APPROVAL: always-ask, never-cache. Even if the brain agent calls bash
- * recursively (via mcp__markview-brain__bash → its own MCP), every call
+ * recursively (via mcp__tether-brain__bash → its own MCP), every call
  * surfaces the FULL command in the modal. No truncation. The
  * PermissionGate honours `cache: 'never'` for `always-ask` mode — see
  * registry.ts dispatch path.

@@ -2,14 +2,14 @@
 
 # SPDX-License-Identifier: Apache-2.0
 
-# markview-brain — provision-cf
+# tether-brain — provision-cf
 # Hephaestus-DevOps: collapses the 8-step pre-deploy CF checklist into one command.
 #
 # What this does (idempotent — safe to re-run):
 #   1. Verifies wrangler is on PATH (offers `npm i -g wrangler@latest` install).
 #   2. Verifies `wrangler whoami` returns a logged-in user.
-#   3. Creates Cloudflare Pages project: markview-brain (production-branch main).
-#   4. Creates R2 buckets: markview-shares + markview-shares-preview.
+#   3. Creates Cloudflare Pages project: tether-brain (production-branch main).
+#   4. Creates R2 buckets: tether-shares + tether-shares-preview.
 #   5. Creates KV namespaces: SHARE_KV + SHARE_KV (--preview), captures the 4 IDs.
 #   6. Replaces the REPLACE_WITH_* placeholders in BOTH wrangler.toml files.
 #   7. Shows `git diff --stat` of what was changed.
@@ -39,7 +39,7 @@ for arg in "$@"; do
     --with-secrets)  WITH_SECRETS=1 ;;
     --help|-h)
       cat <<USAGE
-markview-brain provision-cf
+tether-brain provision-cf
 
   --dry-run        mock wrangler, no real CF calls; still rewrites wrangler.toml
                    so you can inspect the diff (revert with the .bak files)
@@ -100,7 +100,7 @@ run_wrangler() {
         return 0 ;;
       "pages project")
         # `pages project create ...`
-        echo "Successfully created the 'markview-brain' project."
+        echo "Successfully created the 'tether-brain' project."
         return 0 ;;
       "r2 bucket")
         echo "Created bucket."
@@ -162,8 +162,8 @@ ok "logged in: $(printf '%s' "$whoami_out" | head -n 1)"
 # ---------------------------------------------------------------------------
 # step 3 — pages project (idempotent)
 # ---------------------------------------------------------------------------
-log "creating Pages project markview-brain..."
-if pages_out=$(run_wrangler pages project create markview-brain --production-branch main 2>&1); then
+log "creating Pages project tether-brain..."
+if pages_out=$(run_wrangler pages project create tether-brain --production-branch main 2>&1); then
   ok "Pages project created."
 else
   case "$pages_out" in
@@ -197,8 +197,8 @@ create_bucket() {
     esac
   fi
 }
-create_bucket "markview-shares"
-create_bucket "markview-shares-preview"
+create_bucket "tether-shares"
+create_bucket "tether-shares-preview"
 
 # ---------------------------------------------------------------------------
 # step 5 — KV namespaces, capture ids
@@ -243,7 +243,7 @@ ensure_kv() {
     *"already exists"*|*"10014"*)
       log "KV namespace already exists — recovering id from list..."
       list_out=$(run_wrangler kv:namespace list 2>&1 || echo "[]")
-      # title looks like markview-brain-SHARE_KV or SHARE_KV_preview depending on ver
+      # title looks like tether-brain-SHARE_KV or SHARE_KV_preview depending on ver
       if [ "$is_preview" -eq 1 ]; then
         title_pat="SHARE_KV.*preview"
       else

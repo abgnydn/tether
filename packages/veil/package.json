@@ -1,5 +1,5 @@
 {
-  "name": "@markview/veil",
+  "name": "@tether/veil",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -8,7 +8,7 @@
   "exports": { ".": "./index.ts" },
   "scripts": { "typecheck": "tsc --noEmit", "test": "bun test" },
   "dependencies": {
-    "@markview/core": "workspace:*",
+    "@tether/core": "workspace:*",
     "jspdf": "^2.5.1"
   },
   "devDependencies": {

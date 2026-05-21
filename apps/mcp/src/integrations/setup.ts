@@ -18,7 +18,7 @@
  *
  *   POST /slack/configure
  *     Body: { xoxc, xoxd }
- *     Writes the validated cookie pair to ~/.markview-brain/integrations.json
+ *     Writes the validated cookie pair to ~/.tether-brain/integrations.json
  *     (chmod 0600), then asks the orchestrator to respawn the slack child so
  *     the new env is picked up. Returns { ok, tool_count, team? }.
  *
@@ -50,7 +50,7 @@
  *     Gmail OAuth tokens revoke when the user revokes app access. This
  *     endpoint surfaces the rot at-rest, before mid-conversation tool
  *     failures.
- *       slack — reads ~/.markview-brain/integrations.json, calls auth.test
+ *       slack — reads ~/.tether-brain/integrations.json, calls auth.test
  *       gmail — reads ~/.gmail-mcp/credentials.json, calls /oauth2/v2/userinfo;
  *               on 401 with refresh_token + client_secret available, mints a
  *               fresh access_token, retries once, persists back chmod 0600.
@@ -64,7 +64,7 @@
  *         next_steps: string[] }
  *
  * Token storage invariant:
- *   - All credentials live ONLY in `~/.markview-brain/integrations.json` (Slack)
+ *   - All credentials live ONLY in `~/.tether-brain/integrations.json` (Slack)
  *     or `~/.gmail-mcp/{gcp-oauth.keys,credentials}.json` (Gmail). Both files
  *     chmod 0600, owner-readable only.
  *   - Tokens NEVER touch the audit log body. Audit rows for these endpoints
@@ -94,7 +94,7 @@ function homeDir(): string {
 }
 
 function slackIntegrationsFile(): string {
-  return path.join(homeDir(), ".markview-brain", "integrations.json");
+  return path.join(homeDir(), ".tether-brain", "integrations.json");
 }
 
 function gmailOAuthKeysFile(): string {
@@ -141,7 +141,7 @@ function isAllowedOrigin(c: Context): boolean {
 
 function denyOrigin(c: Context): Response {
   return c.json(
-    { ok: false, error: "same-origin required (markview MCP is local-only)" },
+    { ok: false, error: "same-origin required (tether MCP is local-only)" },
     403
   );
 }
@@ -595,7 +595,7 @@ export function createSetupRouter(opts: SetupRouterOptions): Hono {
   // ---------------------------------------------------------------------
   // POST /slack/configure
   //
-  // Re-validates the tokens, writes ~/.markview-brain/integrations.json
+  // Re-validates the tokens, writes ~/.tether-brain/integrations.json
   // chmod 0600, then triggers a respawn of the slack child. The orchestrator
   // already inherits process.env at spawn, but we patch process.env here as
   // well so the SlackIntegration's lazy-evaluated env (the child server reads
@@ -660,7 +660,7 @@ export function createSetupRouter(opts: SetupRouterOptions): Hono {
         // partial-success so the wizard can suggest restart.
         return c.json({
           ok: true,
-          warning: `tokens saved, but respawn failed: ${(err as Error).message}. Restart markview-brain to pick them up.`,
+          warning: `tokens saved, but respawn failed: ${(err as Error).message}. Restart tether-brain to pick them up.`,
           tool_count: 0,
           team: test.team,
         });
@@ -859,7 +859,7 @@ export function createSetupRouter(opts: SetupRouterOptions): Hono {
   // still good?" — driven by the per-card "Test connection" button in
   // Settings.
   //
-  // Slack: reads xoxc/xoxd from ~/.markview-brain/integrations.json, calls
+  // Slack: reads xoxc/xoxd from ~/.tether-brain/integrations.json, calls
   // Slack auth.test directly. No respawn — that's the configure endpoint's
   // job.
   //

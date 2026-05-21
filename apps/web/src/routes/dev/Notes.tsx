@@ -20,7 +20,7 @@ import {
   peekSims,
   type SearchSetup,
   type SimsDiag,
-} from "@markview/kernels";
+} from "@tether/kernels";
 
 type BenchResult = {
   nDocs: number;

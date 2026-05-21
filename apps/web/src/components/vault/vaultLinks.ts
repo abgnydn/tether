@@ -5,7 +5,7 @@
 // WGSL force kernel; the modal's "related notes" panel will reuse this once
 // it lands.
 
-import type { VaultDoc } from "@markview/storage";
+import type { VaultDoc } from "@tether/storage";
 
 const WIKILINK = /\[\[([^\]|#]+)(?:[|#][^\]]*)?\]\]/g;
 const MD_LINK = /\[[^\]]*\]\(([^)\s]+)\)/g;

@@ -4,13 +4,13 @@
  * IntegrationOrchestrator — parent class for every external-service MCP wrapper
  * that Iris owns. Spawns each integration as ITS OWN stdio child MCP process,
  * proxies tools/list + tools/call into the child via line-delimited JSON-RPC,
- * and registers the child's tools (with an `<ns>.` prefix) in markview-brain's
+ * and registers the child's tools (with an `<ns>.` prefix) in tether-brain's
  * shared ToolRegistry.
  *
  * Design rules (from `_pantheon/iris.md`):
  *   - Each external service is its OWN stdio MCP process. Auth/refresh logic
  *     stays inside the third-party server. We never merge it in.
- *   - Credentials live in the third-party MCP's config dir. Markview-brain
+ *   - Credentials live in the third-party MCP's config dir. Tether-brain
  *     never reads them.
  *   - Crash-resistant: if Slack child dies, ONLY Slack tools throw
  *     `IntegrationOfflineError`. Gmail keeps running. Auto-respawn with
@@ -96,7 +96,7 @@ export interface IntegrationConfig {
    */
   approvalOverrides?: ToolApprovalOverride[];
   /**
-   * Tool-name remap. Keys are CHILD-side names; values are the markview-brain
+   * Tool-name remap. Keys are CHILD-side names; values are the tether-brain
    * surface name (still prefixed with the namespace at register time). Lets
    * us expose Slack's `conversations_add_message` as `slack.send_message`.
    */
@@ -480,7 +480,7 @@ export abstract class BaseIntegration {
       await this.rpc("initialize", {
         protocolVersion: PROTOCOL_VERSION,
         capabilities: {},
-        clientInfo: { name: "markview-brain-iris", version: "0.1.0" },
+        clientInfo: { name: "tether-brain-iris", version: "0.1.0" },
       });
       // Notify init done — required by MCP spec for some servers.
       this.notify("notifications/initialized", {});
@@ -546,7 +546,7 @@ export abstract class BaseIntegration {
     if (this.orchestrator?.isStopping()) return;
     if (this.respawnAttempts >= RESPAWN_BACKOFFS_MS.length) {
       console.error(
-        `[iris/${this.label}] giving up respawn after ${this.respawnAttempts} attempts. Restart markview-brain to retry.`
+        `[iris/${this.label}] giving up respawn after ${this.respawnAttempts} attempts. Restart tether-brain to retry.`
       );
       return;
     }

@@ -2,7 +2,7 @@
 
 // Journey — `/journey` route. Mounts the standalone 3D narration walkthrough
 // (lives at `public/journey/index.html`, copied verbatim from
-// `~/markview-brain-v2/journey/journey.html`) inside an iframe.
+// `~/tether-brain-v2/journey/journey.html`) inside an iframe.
 //
 // Iframe boundary keeps the journey's own importmap (three@0.160.0 from
 // unpkg) isolated from v2's pinned three@0.171.0, and preserves the

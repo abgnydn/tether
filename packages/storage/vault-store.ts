@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 
-// markview-brain v2 — VaultStore (in-memory + Dexie-backed).
+// tether-brain v2 — VaultStore (in-memory + Dexie-backed).
 //
 // Public surface, per the gift summary:
 //   init() · addDoc(file) · updateDoc(id, content) · removeDoc(id)
@@ -17,7 +17,7 @@
 // TF-IDF index lazily — first search after a write triggers it, so a
 // drag-and-drop of 50 files doesn't rebuild 50 times.
 
-import { getDB, type MarkviewDB } from './dexie-schema';
+import { getDB, type TetherDB } from './dexie-schema';
 import {
   parseFile,
   parseFrontmatter,
@@ -95,14 +95,14 @@ function passesFilter(doc: VaultDoc, f: ListFilter | undefined): boolean {
 
 export interface VaultStoreOptions {
   /** Override DB instance (tests pass a named DB here). */
-  db?: MarkviewDB;
+  db?: TetherDB;
   /** If true, skip the TF-IDF rebuild on init — call `rebuildSearchIndex()`
    *  manually. Default false. */
   deferIndex?: boolean;
 }
 
 export class VaultStore {
-  private db: MarkviewDB;
+  private db: TetherDB;
   private docs: Map<string, VaultDoc> = new Map();
   private listeners: Set<() => void> = new Set();
   private indexDirty = true;
@@ -403,7 +403,7 @@ export function _resetStoreForTests(): void {
  * ──── Solid integration sketch (kept here as a comment, not an export) ────
  *
  *   import { createSignal, onMount, onCleanup } from 'solid-js';
- *   import { getVaultStore } from '@markview/storage';
+ *   import { getVaultStore } from '@tether/storage';
  *
  *   export function useVault() {
  *     const store = getVaultStore();

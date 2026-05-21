@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 
-// markview-brain v2 — embeddings (ingest-time only, CPU/transformers.js).
+// tether-brain v2 — embeddings (ingest-time only, CPU/transformers.js).
 //
 // Forge-stream scope: produce int8-quantized vectors and persist them. The
 // runtime *search* over those vectors is Prometheus's domain (`cosineSim` +

@@ -21,7 +21,7 @@
  * stripped, spaces → dashes.
  *
  * Wikilink-style format note — the gift summary mentions `[[wikilink]]`-style
- * TOC. In MarkView convention `#heading` anchors ARE the wikilink-internal
+ * TOC. In Tether convention `#heading` anchors ARE the wikilink-internal
  * navigation primitive (a `[[slug#section]]` resolves through these slugs),
  * so the inline-link format we emit IS the wikilink-compatible one. Pass
  * `style: "wiki"` to emit a true `[[doc#section]]`-form line list instead;

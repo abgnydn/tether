@@ -1,5 +1,5 @@
 {
-  "name": "@markview/extension",
+  "name": "@tether/extension",
   "version": "0.0.0",
   "private": true,
   "description": "Browser extension surface — deferred to v1.1.",

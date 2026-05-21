@@ -15,7 +15,7 @@
  * always-allow PermissionGate, intercept by:
  *   - injecting `spawnFn` into SessionsSupervisor for the temple half
  *   - registering tools against a temp HOME so the supervisor's
- *     `~/.markview-brain/sessions/<pid>/` writes land in the temp dir
+ *     `~/.tether-brain/sessions/<pid>/` writes land in the temp dir
  *   - letting the bash tool actually run a single trivial `/bin/sh -c
  *     "echo hi"` since the subprocess is sandboxed by the test runner;
  *     the *gate* is what we're checking, not the shell.
@@ -99,7 +99,7 @@ beforeAll(async () => {
   policy = new PathPolicy({
     allow: [
       `${tmpRoot}/**`,
-      `${os.homedir()}/.markview-brain/**`,
+      `${os.homedir()}/.tether-brain/**`,
       `${os.homedir()}/**`,
     ],
     deny: [],
@@ -243,7 +243,7 @@ describe("send_to_session tool", () => {
     // expected path before registerSession runs, so the supervisor's
     // existsSync check trips and it doesn't try mkfifo. Force-clean any
     // stale FIFO/file from a previous run first.
-    const sessionsDir = path.join(os.homedir(), ".markview-brain", "sessions", String(fakePid));
+    const sessionsDir = path.join(os.homedir(), ".tether-brain", "sessions", String(fakePid));
     try {
       fs.rmSync(sessionsDir, { recursive: true, force: true });
     } catch {

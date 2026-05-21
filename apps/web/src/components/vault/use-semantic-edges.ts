@@ -2,8 +2,8 @@
 
 // useSemanticEdges — Solid hook returning a reactive list of soft semantic
 // edges (TF-IDF + embeddings) plus a progress signal. Port of the React
-// `use-semantic-edges.ts` from the OLD MarkView repo, adapted to v2's
-// storage layer (`@markview/storage`) and WebGPU kernel (`@markview/kernels`).
+// `use-semantic-edges.ts` from the OLD Tether repo, adapted to v2's
+// storage layer (`@tether/storage`) and WebGPU kernel (`@tether/kernels`).
 //
 // Two sources, picked by a 'tfidf' | 'embeddings' | 'off' toggle:
 //
@@ -12,9 +12,9 @@
 //
 //   embeddings — multilingual-e5-small via transformers.js. Reuses any
 //                int8-quantized vectors already persisted in Dexie by
-//                `@markview/storage/embedDocs`; computes + persists missing
+//                `@tether/storage/embedDocs`; computes + persists missing
 //                ones (signals progress 0..1 while it does). The pairwise
-//                cosine sweep runs on WebGPU via `@markview/kernels/cosineSim`
+//                cosine sweep runs on WebGPU via `@tether/kernels/cosineSim`
 //                when doc-count > 64; CPU JS for smaller corpora (encoder
 //                submit overhead dominates anything below that).
 //
@@ -36,7 +36,7 @@ import {
   dequantizeInt8,
   EMBEDDING_DEFAULT_MODEL,
   type VaultDoc,
-} from "@markview/storage";
+} from "@tether/storage";
 
 // ─── shapes ────────────────────────────────────────────────────────────────
 
@@ -87,7 +87,7 @@ export interface UseSemanticEdgesResult {
   progress: Accessor<number>;
 }
 
-// ─── stopword + tokenizer (mirrors @markview/storage/tfidf for parity) ─────
+// ─── stopword + tokenizer (mirrors @tether/storage/tfidf for parity) ─────
 
 const STOP = new Set([
   "a","an","and","are","as","at","be","but","by","can","could","did","do","does",
@@ -220,7 +220,7 @@ function _topKCosine(
   return edges;
 }
 
-// ─── embedding edges (cached + computed via @markview/storage) ─────────────
+// ─── embedding edges (cached + computed via @tether/storage) ─────────────
 
 export interface BuildEmbeddingEdgesOptions {
   topK?: number;
@@ -236,7 +236,7 @@ export interface BuildEmbeddingEdgesOptions {
   vectorOverrides?: Map<string, Float32Array>;
 }
 
-/** Build embedding edges, leaning on `@markview/storage`'s int8 store. We
+/** Build embedding edges, leaning on `@tether/storage`'s int8 store. We
  *  call `embedDocs(missing)` to fill in any rows the corpus is missing; then
  *  read the int8 rows back, dequantize, and run a top-K cosine sweep. */
 export async function buildEmbeddingEdges(

@@ -3,7 +3,7 @@
 #
 # bulk-spdx.sh — idempotent SPDX-License-Identifier header tagger.
 #
-# Tags every in-scope source file in the markview-brain repo with the canonical
+# Tags every in-scope source file in the tether-brain repo with the canonical
 # Apache-2.0 SPDX header at the top of the file.
 #
 # Modes:

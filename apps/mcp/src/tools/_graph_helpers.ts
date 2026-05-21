@@ -4,8 +4,8 @@
  * Shared graph primitives for the 5 graph-extra tools (community detection,
  * ego graph, K-hop reachability, shortest path, vault hubs).
  *
- * Ported from `~/Documents/GitHub/markview/apps/mcp/src/index.ts` (the OLD
- * MarkView's `buildVaultAdjacency`, `bfsKHop`, `bfsShortestPath`,
+ * Ported from `~/Documents/GitHub/tether/apps/mcp/src/index.ts` (the OLD
+ * Tether's `buildVaultAdjacency`, `bfsKHop`, `bfsShortestPath`,
  * `inducedEgoGraph`, `labelPropagation`).
  *
  * Two upgrades vs. the OLD impl:
@@ -290,7 +290,7 @@ export function inducedEgoGraph(
 }
 
 /**
- * Label-propagation community detection — the OLD MarkView's chosen
+ * Label-propagation community detection — the OLD Tether's chosen
  * algorithm. Deterministic: iteration order is sorted, ties broken by
  * lexicographic label. Converges when no node changes label or after
  * `maxIterations` sweeps.

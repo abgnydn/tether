@@ -178,7 +178,7 @@ export default function SlackSetupPanel(
         <div class="iris-wiz__step-body">
           <h3 class="iris-wiz__h3">Save & enable Slack tools</h3>
           <p class="iris-wiz__copy">
-            Writing to <code>~/.markview-brain/integrations.json</code>{" "}
+            Writing to <code>~/.tether-brain/integrations.json</code>{" "}
             (<code>chmod 0600</code>) and respawning the slack MCP child.
           </p>
           <ActionRow

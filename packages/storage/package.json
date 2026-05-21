@@ -1,5 +1,5 @@
 {
-  "name": "@markview/storage",
+  "name": "@tether/storage",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -22,9 +22,9 @@
     "test": "bun test --preload fake-indexeddb/auto"
   },
   "dependencies": {
-    "@markview/core": "workspace:*",
-    "@markview/ingest": "workspace:*",
-    "@markview/veil": "workspace:*",
+    "@tether/core": "workspace:*",
+    "@tether/ingest": "workspace:*",
+    "@tether/veil": "workspace:*",
     "dexie": "^4.0.10",
     "yjs": "^13.6.20"
   },

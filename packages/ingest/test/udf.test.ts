@@ -2,7 +2,7 @@
 
 // UYAP .udf parser tests. The .udf format is a ZIP wrapping content.xml whose
 // <content> element holds RTF. We mock JSZip with a synthetic archive that
-// returns a known RTF payload (mirrors the OLD MarkView test fixture: BOLU
+// returns a known RTF payload (mirrors the OLD Tether test fixture: BOLU
 // ADLİYESİ … with \u#### Turkish escapes and \par paragraph breaks).
 
 import { describe, it, expect, mock } from 'bun:test';

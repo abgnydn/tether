@@ -4,12 +4,12 @@
     "outDir": "dist",
     "types": ["vite/client", "@webgpu/types"],
     "paths": {
-      "@markview/core": ["../../packages/core"],
-      "@markview/viewer": ["../../packages/viewer"],
-      "@markview/kernels": ["../../packages/kernels"],
-      "@markview/ingest": ["../../packages/ingest"],
-      "@markview/storage": ["../../packages/storage"],
-      "@markview/veil": ["../../packages/veil"]
+      "@tether/core": ["../../packages/core"],
+      "@tether/viewer": ["../../packages/viewer"],
+      "@tether/kernels": ["../../packages/kernels"],
+      "@tether/ingest": ["../../packages/ingest"],
+      "@tether/storage": ["../../packages/storage"],
+      "@tether/veil": ["../../packages/veil"]
     }
   },
   "include": ["src", "vite.config.ts"],

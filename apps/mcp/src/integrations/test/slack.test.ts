@@ -299,7 +299,7 @@ describe("SlackIntegration", () => {
     child.triggerExit(1);
 
     // Next dispatch must raise IntegrationOfflineError — Slack tools dead, but
-    // markview-brain itself stays up. Other namespaces are unaffected (proven
+    // tether-brain itself stays up. Other namespaces are unaffected (proven
     // separately in gmail.test.ts).
     await expect(
       registry.dispatch(

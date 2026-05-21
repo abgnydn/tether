@@ -35,10 +35,10 @@ function front(
 const DEMO: DemoSeed[] = [
   // ── projects ────────────────────────────────────────────────────────
   {
-    path: "projects/markview-brain.md",
-    front: front("MarkView Brain v2", "project", ["project", "wgsl", "local-first"], "markview-brain"),
+    path: "projects/tether-brain.md",
+    front: front("Tether Brain v2", "project", ["project", "wgsl", "local-first"], "tether-brain"),
     body:
-      "Clean rewrite of MarkView at markview.app — one URL, zero install, vault + chat + temple in one tab.\n\n" +
+      "Clean rewrite of Tether at tether.dev — one URL, zero install, vault + chat + temple in one tab.\n\n" +
       "Built on [[zero-tvm]] for the secret-tier backend, [[ternary-veil]] for privacy routing, and a hand-written WGSL kernel set ported from the OLD repo.\n\n" +
       "See [[E29-veil-cohort]] for the cohort-blender evaluation and [[E30-zero-tvm-bench]] for the engine benchmark.\n\n" +
       "Owner: [[baris]].",
@@ -51,13 +51,13 @@ const DEMO: DemoSeed[] = [
       "157 KB JS bundle vs WebLLM's 5.9 MB. 42.14 tok/s on M2 Pro — 22% behind WebLLM, honest.\n\n" +
       "The point isn't speed. It's auditability — every FLOP the model executes is in a file you can open.\n\n" +
       "See [[wgsl-compute]] for the kernel-set thesis and [[E30-zero-tvm-bench]] for the head-to-head numbers.\n\n" +
-      "Lives at github.com/abgnydn/zero-tvm. Used by [[markview-brain]] as the secret-tier chat backend.",
+      "Lives at github.com/abgnydn/zero-tvm. Used by [[tether-brain]] as the secret-tier chat backend.",
   },
   {
     path: "projects/ternary-veil.md",
     front: front("Ternary Veil", "project", ["project", "privacy", "k-anon", "rust"], "ternary-veil"),
     body:
-      "Privacy layer for [[markview-brain]]: classifies content by sensitivity tier (public / internal / private / secret), routes accordingly.\n\n" +
+      "Privacy layer for [[tether-brain]]: classifies content by sensitivity tier (public / internal / private / secret), routes accordingly.\n\n" +
       "For private content, applies [[k-anon-cohort]] sampling — the real note is hidden in K plausible decoys before any remote LLM call.\n\n" +
       "Phase 8 (k-anon cohort sampler) is the novel contribution — see [[E29-veil-cohort]] for the threat model + caveats and [[E31-cohort-eval]] for empirical numbers.\n\n" +
       "secret-tier content never leaves the machine — routes to a local model only.",
@@ -72,7 +72,7 @@ const DEMO: DemoSeed[] = [
       "Hypothesis: a K-anonymous cohort sampler over a vault's semantic neighbors is enough to make remote LLM calls indistinguishable for the prompt-leakage threat model, with K=8.\n\n" +
       "Method: embed query, take K-1 nearest neighbors via [[cosine-similarity]] over [[multilingual-e5-small]], interleave with the real note, send the cohort.\n\n" +
       "Result: ✓ for the documented threat model. Caveats: streaming side-channels, request-time jitter, pool-range fingerprint. See [[k-anon-cohort]] for the formal write-up.\n\n" +
-      "Used by [[ternary-veil]] in private-tier routing inside [[markview-brain]].",
+      "Used by [[ternary-veil]] in private-tier routing inside [[tether-brain]].",
   },
   {
     path: "research-vault/experiments/E30-zero-tvm-bench.md",
@@ -82,7 +82,7 @@ const DEMO: DemoSeed[] = [
       "Same Phi-3-mini-q4f16_1 weights, same M2 Pro, same prompt, greedy decoding.\n\n" +
       "WebLLM 0.2.80: 51.5 tok/s decode. [[zero-tvm]]: 42.14 tok/s decode. 22% gap.\n\n" +
       "Wins for [[zero-tvm]]: 8.4× fewer kernels (10 vs 85), 4.2× fewer WGSL lines (3,078 vs 12,962), 38× smaller JS bundle (157 KB vs 5.9 MB), no compiler.\n\n" +
-      "Conclusion: ship as the secret-tier chat backend in [[markview-brain]] when auditability > raw decode speed.",
+      "Conclusion: ship as the secret-tier chat backend in [[tether-brain]] when auditability > raw decode speed.",
   },
   {
     path: "research-vault/experiments/E31-cohort-eval.md",
@@ -99,7 +99,7 @@ const DEMO: DemoSeed[] = [
     path: "people/baris.md",
     front: front("Baris Gunaydin", "person", ["person", "self"], "baris", "private"),
     body:
-      "Solo researcher. Builds [[markview-brain]], [[zero-tvm]], [[ternary-veil]].\n\n" +
+      "Solo researcher. Builds [[tether-brain]], [[zero-tvm]], [[ternary-veil]].\n\n" +
       "Located in Bangkok (Asia/Bangkok, UTC+7).\n\n" +
       "Working through the kernel-set thesis — that hand-written WGSL beats compiler-emitted at smart inflection points.",
   },
@@ -107,11 +107,11 @@ const DEMO: DemoSeed[] = [
   // ── meetings ────────────────────────────────────────────────────────
   {
     path: "meetings/001-kickoff.md",
-    front: front("Kickoff — markview-brain v2", "meeting", ["meeting"], "m-001-kickoff"),
+    front: front("Kickoff — tether-brain v2", "meeting", ["meeting"], "m-001-kickoff"),
     body:
       "_2026-04-25._\n\n" +
-      "Decision: rewrite MarkView v1 onto Solid + Vite + Bun + Cloudflare. Drop Next.js, drop Tauri, drop Electron Bridge.\n\n" +
-      "Architecture: [[markview-brain]] is one URL, zero install, vault as primary surface, chat as side panel, [[ternary-veil]] gating remote calls.\n\n" +
+      "Decision: rewrite Tether v1 onto Solid + Vite + Bun + Cloudflare. Drop Next.js, drop Tauri, drop Electron Bridge.\n\n" +
+      "Architecture: [[tether-brain]] is one URL, zero install, vault as primary surface, chat as side panel, [[ternary-veil]] gating remote calls.\n\n" +
       "Demo backend for secret tier: [[zero-tvm]].\n\n" +
       "Attendees: [[baris]].",
   },
@@ -121,7 +121,7 @@ const DEMO: DemoSeed[] = [
     body:
       "_2026-04-26._\n\n" +
       "Athena ran spawn 2 with kernel benches as primary routes — wrong. Refired spawn 3 anchored to the product surface (vault + chat + topbar). Kernel benches demoted to /dev/*.\n\n" +
-      "Outcome: [[markview-brain]] is now a real product, not a benchmark gallery. Audit confirmed by clicking through localhost:5173 as a user.\n\n" +
+      "Outcome: [[tether-brain]] is now a real product, not a benchmark gallery. Audit confirmed by clicking through localhost:5173 as a user.\n\n" +
       "Lesson canonized in the Athena pantheon file.",
   },
 
@@ -130,7 +130,7 @@ const DEMO: DemoSeed[] = [
     path: "daily/2026-04-26.md",
     front: front("2026-04-26", "daily", ["daily"], "d-2026-04-26", "private"),
     body:
-      "Spawn 3 lands. Audit confirmed. [[markview-brain]] is real.\n\n" +
+      "Spawn 3 lands. Audit confirmed. [[tether-brain]] is real.\n\n" +
       "Open: pick the next round. Comms ([[iris]]?), or the brain agent's first real chat through [[ternary-veil]].\n\n" +
       "See [[m-002-spawn3]] for the meeting notes.",
   },
@@ -158,7 +158,7 @@ const DEMO: DemoSeed[] = [
     path: "research-vault/resources/concepts/cosine-similarity.md",
     front: front("Cosine similarity", "concept", ["concept", "kernels"], "cosine-similarity"),
     body:
-      "Dot product over L2-normalized vectors. Dominant similarity primitive for vault search in [[markview-brain]] over [[multilingual-e5-small]] embeddings.\n\n" +
+      "Dot product over L2-normalized vectors. Dominant similarity primitive for vault search in [[tether-brain]] over [[multilingual-e5-small]] embeddings.\n\n" +
       "Implemented as a hand-written WGSL kernel — see [[wgsl-compute]] for the thesis.",
   },
   {
@@ -166,7 +166,7 @@ const DEMO: DemoSeed[] = [
     front: front("Bitonic top-K", "concept", ["concept", "kernels"], "bitonic-sort"),
     body:
       "Data-parallel partial sort. Workgroup-shared memory variant: 1024 elements per workgroup, sorted descending in 10 stages × ~10 sub-stages.\n\n" +
-      "Used as the second kernel in [[markview-brain]]'s search chain after [[cosine-similarity]] — pulls top-K from N=1M sims in <1 ms on M-class GPU.",
+      "Used as the second kernel in [[tether-brain]]'s search chain after [[cosine-similarity]] — pulls top-K from N=1M sims in <1 ms on M-class GPU.",
   },
   {
     path: "research-vault/resources/concepts/multilingual-e5-small.md",
@@ -174,7 +174,7 @@ const DEMO: DemoSeed[] = [
     body:
       "384-dim dense embedding model from intfloat. Multilingual (100+ languages).\n\n" +
       "Quantized to int8 client-side; symmetric per-vector scale = max(|v|)/127.\n\n" +
-      "Used everywhere in [[markview-brain]] that needs a vector — [[E29-veil-cohort]] cohort selection, [[cosine-similarity]] search, [[ternary-veil]] tier classifier fallback.",
+      "Used everywhere in [[tether-brain]] that needs a vector — [[E29-veil-cohort]] cohort selection, [[cosine-similarity]] search, [[ternary-veil]] tier classifier fallback.",
   },
 
   // ── resources/tools ─────────────────────────────────────────────────
@@ -183,7 +183,7 @@ const DEMO: DemoSeed[] = [
     front: front("three.js", "note", ["tool", "graphics"], "three-js"),
     body:
       "WebGL/WebGPU 3D rendering library. v0.171+ has the WebGPURenderer at `three/webgpu` (top-level subpath).\n\n" +
-      "Used in [[markview-brain]]'s vault orbit and the [[temple]] embodied chat.\n\n" +
+      "Used in [[tether-brain]]'s vault orbit and the [[temple]] embodied chat.\n\n" +
       "Caveat: TSL `storage()` direct-binding to InstancedMesh transform attribute is fragile across encoder boundaries on M-class. Falls back to a 2-deep ring of MAP_READ staging buffers (1–2 frame stale, invisible at 60 Hz).",
   },
 
@@ -199,7 +199,7 @@ const DEMO: DemoSeed[] = [
     front: front("WebGPU notes", "note", ["research", "wgsl"], "research-webgpu"),
     body:
       "Running notes on WebGPU's shader-i8 feature, atomicAdd<f32> gap, dispatchWorkgroupsIndirect, etc.\n\n" +
-      "Feeds [[wgsl-compute]] and [[markview-brain]]'s kernel set.",
+      "Feeds [[wgsl-compute]] and [[tether-brain]]'s kernel set.",
   },
 
   // ── inbox ───────────────────────────────────────────────────────────
@@ -208,16 +208,16 @@ const DEMO: DemoSeed[] = [
     front: front("Pasted from Slack", "note", ["inbox"], "inbox-slack-26"),
     body:
       "Snippet pasted from a chat — \"have you tried Solid signals at 60Hz vs React reconciler? curious about the live-pulse story.\"\n\n" +
-      "→ relevant to [[markview-brain]]'s side-panel design choice.",
+      "→ relevant to [[tether-brain]]'s side-panel design choice.",
   },
 
   // ── archives ────────────────────────────────────────────────────────
   {
-    path: "archives/old-markview-spec.md",
-    front: front("MarkView v1 — original spec (archived)", "note", ["archive"], "old-markview-spec"),
+    path: "archives/old-tether-spec.md",
+    front: front("Tether v1 — original spec (archived)", "note", ["archive"], "old-tether-spec"),
     body:
       "Pre-rewrite design doc. Kept for forensic recovery.\n\n" +
-      "v2 supersedes — see [[markview-brain]] and [[m-001-kickoff]] for the rewrite decision.",
+      "v2 supersedes — see [[tether-brain]] and [[m-001-kickoff]] for the rewrite decision.",
   },
 
 ];

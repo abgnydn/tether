@@ -179,7 +179,7 @@ export default function SystemHealthBanner() {
                   // eslint-disable-next-line no-console
                   console.warn(
                     "[system-health] audit settings UI not yet implemented; " +
-                      "see ~/.markview-brain/audit.log.jsonl directly",
+                      "see ~/.tether-brain/audit.log.jsonl directly",
                   );
                 }}
               >

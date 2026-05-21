@@ -7,7 +7,7 @@
 // `csv.ts` so the SPA's note viewer renders them consistently.
 //
 // Library: SheetJS's `xlsx` package on npm. We import the namespace with
-// `read`/`utils`, mirroring the old MarkView wiring. The package name is
+// `read`/`utils`, mirroring the old Tether wiring. The package name is
 // literally `xlsx` (not `@sheetjs/sheetjs` — that's the paid tarball channel).
 //
 // We use `sheet_to_json` with `header:1` to get a `string[][]` — a simple,

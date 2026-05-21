@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 
-// @markview/ingest — heavy file-format parsers for the vault.
+// @tether/ingest — heavy file-format parsers for the vault.
 //
 // Each parser converts a browser `File` into an `IngestResult` (markdown body
 // + title + kind). Parsers run entirely in the user's browser; no upload, no
@@ -8,7 +8,7 @@
 // back as `kind:'txt'` with a `[corrupt or unsupported file: <name>]` body
 // and a console.warn breadcrumb.
 //
-// The dispatcher in `@markview/storage/ingest` delegates to these by extension.
+// The dispatcher in `@tether/storage/ingest` delegates to these by extension.
 
 export { parseDocx } from './docx';
 export { parsePdf } from './pdf';

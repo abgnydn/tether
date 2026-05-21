@@ -2,18 +2,18 @@
 
 # SPDX-License-Identifier: Apache-2.0
 
-# markview-brain — /setup
+# tether-brain — /setup
 # Hestia: lights the hearth on macOS + Linux.
 #
-# Install path: ~/.markview-brain/  (NEVER ~/Documents/ — macOS Sonoma+ TCC
+# Install path: ~/.tether-brain/  (NEVER ~/Documents/ — macOS Sonoma+ TCC
 # silently kills subprocesses spawned with cwd or binary path under there).
 #
 # Usage:
-#   curl markview.app/setup | bash                    # install
-#   curl markview.app/setup | bash -s -- --uninstall  # rollback
-#   curl markview.app/setup | bash -s -- --dry-run    # preview, write nothing
+#   curl tether.dev/setup | bash                    # install
+#   curl tether.dev/setup | bash -s -- --uninstall  # rollback
+#   curl tether.dev/setup | bash -s -- --dry-run    # preview, write nothing
 #
-# Every file we create is printed below + written to ~/.markview-brain/setup.log.
+# Every file we create is printed below + written to ~/.tether-brain/setup.log.
 
 set -eu
 
@@ -28,7 +28,7 @@ for arg in "$@"; do
     --uninstall)  UNINSTALL=1 ;;
     --help|-h)
       cat <<USAGE
-markview-brain setup
+tether-brain setup
 
   --dry-run     show what WOULD be installed; write nothing
   --uninstall   remove the service + binary; preserve audit.log
@@ -49,27 +49,27 @@ if [ "$UNINSTALL" -eq 1 ]; then
   # inline minimal fallback
   case "$(uname -s)" in
     Darwin)
-      launchctl bootout "gui/$(id -u)" "$HOME/Library/LaunchAgents/com.markview.brain.plist" 2>/dev/null || true
-      rm -f "$HOME/Library/LaunchAgents/com.markview.brain.plist"
+      launchctl bootout "gui/$(id -u)" "$HOME/Library/LaunchAgents/com.tether.brain.plist" 2>/dev/null || true
+      rm -f "$HOME/Library/LaunchAgents/com.tether.brain.plist"
       ;;
     Linux)
-      systemctl --user disable --now markview-brain.service 2>/dev/null || true
-      rm -f "$HOME/.config/systemd/user/markview-brain.service"
+      systemctl --user disable --now tether-brain.service 2>/dev/null || true
+      rm -f "$HOME/.config/systemd/user/tether-brain.service"
       ;;
   esac
-  rm -rf "$HOME/.markview-brain/bin"
-  printf '\n hearth banked. audit log preserved at ~/.markview-brain/audit.log.\n'
+  rm -rf "$HOME/.tether-brain/bin"
+  printf '\n hearth banked. audit log preserved at ~/.tether-brain/audit.log.\n'
   exit 0
 fi
 
 # ---------------------------------------------------------------------------
 # helpers
 # ---------------------------------------------------------------------------
-INSTALL_ROOT="$HOME/.markview-brain"
+INSTALL_ROOT="$HOME/.tether-brain"
 BIN_DIR="$INSTALL_ROOT/bin"
 LOG_DIR="$INSTALL_ROOT/logs"
 SETUP_LOG="$INSTALL_ROOT/setup.log"
-BIN_PATH="$BIN_DIR/markview-brain"
+BIN_PATH="$BIN_DIR/tether-brain"
 
 # Refuse to install under ~/Documents/ even if a misconfigured HOME points there.
 case "$INSTALL_ROOT" in
@@ -141,14 +141,14 @@ SCRIPT_DIR="$(cd "$(dirname "$0")" 2>/dev/null && pwd || echo "")"
 REPO_ROOT=""
 if [ -n "$SCRIPT_DIR" ] && [ -f "$SCRIPT_DIR/../src/index.ts" ]; then
   REPO_ROOT="$(cd "$SCRIPT_DIR/../../.." && pwd)"
-elif [ -d "$HOME/markview-brain-v2/scaffold" ]; then
-  REPO_ROOT="$HOME/markview-brain-v2/scaffold"
+elif [ -d "$HOME/tether-brain-v2/scaffold" ]; then
+  REPO_ROOT="$HOME/tether-brain-v2/scaffold"
 fi
 
 if [ -z "$REPO_ROOT" ]; then
-  note "repo not found locally; would fetch standalone tarball from markview.app"
+  note "repo not found locally; would fetch standalone tarball from tether.dev"
   if [ "$DRY_RUN" -eq 0 ]; then
-    echo "build: cannot locate repo. clone https://github.com/markview/brain into ~/markview-brain-v2/scaffold and re-run." >&2
+    echo "build: cannot locate repo. clone https://github.com/tether-brain into ~/tether-brain-v2/scaffold and re-run." >&2
     exit 1
   fi
 fi
@@ -168,14 +168,14 @@ log_event "built $BIN_PATH"
 # ---------------------------------------------------------------------------
 case "$PLATFORM" in
   macos)
-    PLIST_DST="$HOME/Library/LaunchAgents/com.markview.brain.plist"
+    PLIST_DST="$HOME/Library/LaunchAgents/com.tether.brain.plist"
     note "writing launchd plist: $PLIST_DST"
     PLIST_BODY=$(cat <<PLIST
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
   <dict>
-    <key>Label</key>            <string>com.markview.brain</string>
+    <key>Label</key>            <string>com.tether.brain</string>
     <key>ProgramArguments</key>
     <array>
       <string>$BIN_PATH</string>
@@ -207,11 +207,11 @@ PLIST
     log_event "wrote $PLIST_DST"
     ;;
   linux)
-    UNIT_DST="$HOME/.config/systemd/user/markview-brain.service"
+    UNIT_DST="$HOME/.config/systemd/user/tether-brain.service"
     note "writing systemd unit: $UNIT_DST"
     UNIT_BODY=$(cat <<UNIT
 [Unit]
-Description=markview-brain MCP server
+Description=tether-brain MCP server
 After=network.target
 
 [Service]
@@ -246,12 +246,12 @@ case "$PLATFORM" in
     note "loading launchd agent (gui/$(id -u))"
     do_or_say "launchctl bootout 'gui/$(id -u)' '$PLIST_DST' 2>/dev/null || true"
     do_or_say "launchctl bootstrap 'gui/$(id -u)' '$PLIST_DST'"
-    do_or_say "launchctl enable 'gui/$(id -u)/com.markview.brain' 2>/dev/null || true"
+    do_or_say "launchctl enable 'gui/$(id -u)/com.tether.brain' 2>/dev/null || true"
     ;;
   linux)
     note "enabling systemd-user unit"
     do_or_say "systemctl --user daemon-reload"
-    do_or_say "systemctl --user enable --now markview-brain.service"
+    do_or_say "systemctl --user enable --now tether-brain.service"
     ;;
 esac
 log_event "service-loaded"
@@ -282,7 +282,7 @@ fi
 # ---------------------------------------------------------------------------
 cat <<DONE
 
- hearth lit. brain.markview.app/health is up. talk to me at markview.app.
+ hearth lit. brain.tether.dev/health is up. talk to me at tether.dev.
 
   install root : $INSTALL_ROOT
   binary       : $BIN_PATH
@@ -293,5 +293,5 @@ $(case "$PLATFORM" in
   audit log    : $INSTALL_ROOT/audit.log
   setup log    : $SETUP_LOG
 
-  uninstall:  curl markview.app/setup | bash -s -- --uninstall
+  uninstall:  curl tether.dev/setup | bash -s -- --uninstall
 DONE

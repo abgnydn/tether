@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 /**
- * Append-only JSONL audit log at `~/.markview-brain/audit.log.jsonl`.
+ * Append-only JSONL audit log at `~/.tether-brain/audit.log.jsonl`.
  *
  * Durability model (Spawn 7):
  *   - Each `audit.append(row)` writes the row to an in-memory ring buffer
@@ -878,11 +878,11 @@ function readMaxBytesEnv(): number {
 /**
  * Default audit-log path. Honours `MARKVIEW_AUDIT_LOG_PATH` env override so
  * tests can point at a temp dir; otherwise lands at the canonical
- * `~/.markview-brain/audit.log.jsonl`.
+ * `~/.tether-brain/audit.log.jsonl`.
  */
 export function defaultAuditPath(): string {
   return (
     process.env.MARKVIEW_AUDIT_LOG_PATH ??
-    path.join(os.homedir(), ".markview-brain", "audit.log.jsonl")
+    path.join(os.homedir(), ".tether-brain", "audit.log.jsonl")
   );
 }

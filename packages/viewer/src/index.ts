@@ -1,21 +1,21 @@
 // SPDX-License-Identifier: Apache-2.0
 
-// @markview/viewer — framework-free markdown viewer custom element.
+// @tether/viewer — framework-free markdown viewer custom element.
 //
-// Importing this module *registers* `<markview-doc>` on the global custom
+// Importing this module *registers* `<tether-doc>` on the global custom
 // element registry as a side-effect (idempotent — safe to import many times).
 // It also re-exports the class for advanced consumers that want to subclass
 // or call methods imperatively.
 //
-//   <script type="module" src="./markview-doc.js"></script>
-//   <markview-doc src="/notes/hello.md" theme="dark" base="/n"></markview-doc>
+//   <script type="module" src="./tether-doc.js"></script>
+//   <tether-doc src="/notes/hello.md" theme="dark" base="/n"></tether-doc>
 
-import { MarkviewDoc, registerMarkviewDoc } from "./markview-doc.js";
+import { TetherDoc, registerTetherDoc } from "./tether-doc.js";
 
 // Side-effect: register on import.
-registerMarkviewDoc();
+registerTetherDoc();
 
-export { MarkviewDoc, registerMarkviewDoc };
+export { TetherDoc, registerTetherDoc };
 export {
   parseFrontmatter,
   renderMarkdown,

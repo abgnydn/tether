@@ -4,7 +4,7 @@
  * get_communities — cluster vault docs into communities by label propagation
  * over the (undirected) link graph.
  *
- * Algorithm choice: label propagation, matching the OLD MarkView impl. It's
+ * Algorithm choice: label propagation, matching the OLD Tether impl. It's
  * deterministic (sorted iteration, lex-tie-break) and O(V·E) per sweep —
  * cheap at vault scale. Connected-components is a strict subset of what LP
  * produces; LP also splits weakly connected hubs that share dense

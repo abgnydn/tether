@@ -172,7 +172,7 @@ export default function Landing() {
         <A href="/vault">/vault</A>
         <A href="/chat">/chat</A>
         <A href="/temple">/temple</A>
-        <span class="atlas-foot-mark">markview · 2026</span>
+        <span class="atlas-foot-mark">tether · 2026</span>
       </footer>
     </div>
   );

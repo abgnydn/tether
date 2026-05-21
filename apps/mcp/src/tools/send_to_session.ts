@@ -6,7 +6,7 @@
  * Args: { pid, message }
  *
  * Mechanism:
- *   1. Look up the meta we stored at `~/.markview-brain/sessions/<pid>/meta.json`.
+ *   1. Look up the meta we stored at `~/.tether-brain/sessions/<pid>/meta.json`.
  *   2. Open the FIFO at `meta.fifo_path` for write, push `message + "\n"`.
  *      The session wrapper polls or reads that FIFO and forwards into the
  *      running Claude.

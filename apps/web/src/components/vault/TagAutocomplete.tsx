@@ -49,7 +49,7 @@ function getAllTags(vault: UseVault): string[] {
   return Array.from(set).sort();
 }
 
-// Tag-character predicate. Same charset as the OLD MarkView spec: letters,
+// Tag-character predicate. Same charset as the OLD Tether spec: letters,
 // digits, dash, underscore, slash, dot. Specifically excludes whitespace and
 // commas so frontmatter list parsing isn't confused.
 const TAG_CHAR = /[A-Za-z0-9_\-./]/;

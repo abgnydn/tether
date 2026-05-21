@@ -105,7 +105,7 @@ beforeAll(async () => {
   tmpAudit = path.join(tmpVault, "audit.log");
   auditLog = new AuditLog(tmpAudit);
   policy = new PathPolicy({
-    allow: [`${tmpVault}/**`, `${os.homedir()}/.markview-brain/**`],
+    allow: [`${tmpVault}/**`, `${os.homedir()}/.tether-brain/**`],
     deny: [],
   });
 });

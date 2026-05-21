@@ -34,13 +34,13 @@ trap 'rm -rf "$TMPDIR_T"' EXIT
 
 # Sample deployment list — 2 prod successes (id A latest, id B prior), 1 preview.
 DEP_LIST_TWO_PROD='[
-  {"id":"AAA-aaaa-aaaa","environment":"production","created_on":"2026-04-27T10:00:00Z","url":"https://aaa.markview-app.pages.dev","latest_stage":{"status":"success"}},
-  {"id":"BBB-bbbb-bbbb","environment":"production","created_on":"2026-04-26T10:00:00Z","url":"https://bbb.markview-app.pages.dev","latest_stage":{"status":"success"}},
-  {"id":"PRE-preview","environment":"preview","created_on":"2026-04-26T11:00:00Z","url":"https://pre.markview-app.pages.dev","latest_stage":{"status":"success"}}
+  {"id":"AAA-aaaa-aaaa","environment":"production","created_on":"2026-04-27T10:00:00Z","url":"https://aaa.tether-app.pages.dev","latest_stage":{"status":"success"}},
+  {"id":"BBB-bbbb-bbbb","environment":"production","created_on":"2026-04-26T10:00:00Z","url":"https://bbb.tether-app.pages.dev","latest_stage":{"status":"success"}},
+  {"id":"PRE-preview","environment":"preview","created_on":"2026-04-26T11:00:00Z","url":"https://pre.tether-app.pages.dev","latest_stage":{"status":"success"}}
 ]'
 
 DEP_LIST_ONE_PROD='[
-  {"id":"AAA-aaaa-aaaa","environment":"production","created_on":"2026-04-27T10:00:00Z","url":"https://aaa.markview-app.pages.dev","latest_stage":{"status":"success"}}
+  {"id":"AAA-aaaa-aaaa","environment":"production","created_on":"2026-04-27T10:00:00Z","url":"https://aaa.tether-app.pages.dev","latest_stage":{"status":"success"}}
 ]'
 
 # ---------------------------------------------------------------------------
@@ -100,7 +100,7 @@ fi
 
 # Smoke GET — emit a <title> if smoke is supposed to pass, otherwise empty.
 if [ "${CURL_SMOKE_OK:-1}" = "1" ]; then
-  echo "<html><head><title>markview</title></head><body></body></html>"
+  echo "<html><head><title>tether</title></head><body></body></html>"
   exit 0
 else
   echo "broken page no title here"
@@ -122,7 +122,7 @@ test_missing_wrangler() {
   WRANGLER_BIN="/path/to/nowhere/wrangler-does-not-exist" \
   JQ_BIN="$(command -v jq)" \
   CURL_BIN="$(make_fake_curl)" \
-    bash "$ROLLBACK" markview-app --dry-run > "$TMPDIR_T/spec1.log" 2>&1
+    bash "$ROLLBACK" tether-app --dry-run > "$TMPDIR_T/spec1.log" 2>&1
   rc=$?
   if [ "$rc" -eq 1 ] && grep -q "wrangler not found" "$TMPDIR_T/spec1.log"; then
     pass "spec 1: bails on missing wrangler (exit 1, helpful message)"
@@ -140,7 +140,7 @@ test_dry_run() {
   WRANGLER_BIN="$(make_fake_wrangler "$DEP_LIST_TWO_PROD")" \
   JQ_BIN="$(command -v jq)" \
   CURL_BIN="$(make_fake_curl)" \
-    bash "$ROLLBACK" markview-app --dry-run > "$TMPDIR_T/spec2.log" 2>&1
+    bash "$ROLLBACK" tether-app --dry-run > "$TMPDIR_T/spec2.log" 2>&1
   rc=$?
   if [ "$rc" -ne 0 ]; then
     fail "spec 2: --dry-run should exit 0, got rc=$rc"
@@ -177,7 +177,7 @@ test_picks_index_1() {
   CURL_SMOKE_OK=1 \
   CLOUDFLARE_API_TOKEN=fake-token \
   CLOUDFLARE_ACCOUNT_ID=fake-account \
-    bash "$ROLLBACK" markview-app < <(echo "rollback") > "$TMPDIR_T/spec3.log" 2>&1
+    bash "$ROLLBACK" tether-app < <(echo "rollback") > "$TMPDIR_T/spec3.log" 2>&1
   rc=$?
   if [ "$rc" -ne 0 ]; then
     fail "spec 3: index-1 pick should succeed, rc=$rc"
@@ -205,7 +205,7 @@ test_picks_to_id() {
   CURL_SMOKE_OK=1 \
   CLOUDFLARE_API_TOKEN=fake-token \
   CLOUDFLARE_ACCOUNT_ID=fake-account \
-    bash "$ROLLBACK" markview-app --to BBB-bbbb-bbbb < <(echo "rollback") > "$TMPDIR_T/spec4.log" 2>&1
+    bash "$ROLLBACK" tether-app --to BBB-bbbb-bbbb < <(echo "rollback") > "$TMPDIR_T/spec4.log" 2>&1
   rc=$?
   if [ "$rc" -ne 0 ]; then
     fail "spec 4: --to BBB should succeed, rc=$rc"
@@ -230,7 +230,7 @@ test_picks_to_unknown_id() {
   CURL_BIN="$(make_fake_curl)" \
   CLOUDFLARE_API_TOKEN=fake-token \
   CLOUDFLARE_ACCOUNT_ID=fake-account \
-    bash "$ROLLBACK" markview-app --to ZZZ-not-real --dry-run > "$TMPDIR_T/spec4b.log" 2>&1
+    bash "$ROLLBACK" tether-app --to ZZZ-not-real --dry-run > "$TMPDIR_T/spec4b.log" 2>&1
   rc=$?
   if [ "$rc" -eq 1 ] && grep -q "not found" "$TMPDIR_T/spec4b.log"; then
     pass "spec 4b: --to <unknown id> bails with 'not found'"
@@ -250,7 +250,7 @@ test_abort_on_wrong_confirm() {
   CURL_BIN="$(make_fake_curl)" \
   CLOUDFLARE_API_TOKEN=fake-token \
   CLOUDFLARE_ACCOUNT_ID=fake-account \
-    bash "$ROLLBACK" markview-app < <(echo "yes") > "$TMPDIR_T/spec5.log" 2>&1
+    bash "$ROLLBACK" tether-app < <(echo "yes") > "$TMPDIR_T/spec5.log" 2>&1
   rc=$?
   if [ "$rc" -ne 1 ]; then
     fail "spec 5: wrong confirm should exit 1, got rc=$rc"
@@ -282,7 +282,7 @@ test_exit_2_on_smoke_fail() {
   CURL_SMOKE_OK=0 \
   CLOUDFLARE_API_TOKEN=fake-token \
   CLOUDFLARE_ACCOUNT_ID=fake-account \
-    bash "$ROLLBACK" markview-app < <(echo "rollback") > "$TMPDIR_T/spec6.log" 2>&1
+    bash "$ROLLBACK" tether-app < <(echo "rollback") > "$TMPDIR_T/spec6.log" 2>&1
   rc=$?
   if [ "$rc" -eq 2 ] && grep -q "smoke failed" "$TMPDIR_T/spec6.log"; then
     pass "spec 6: exit 2 when smoke fails post-rollback"
@@ -302,7 +302,7 @@ test_no_prior() {
   CURL_BIN="$(make_fake_curl)" \
   CLOUDFLARE_API_TOKEN=fake-token \
   CLOUDFLARE_ACCOUNT_ID=fake-account \
-    bash "$ROLLBACK" markview-app --dry-run > "$TMPDIR_T/spec7.log" 2>&1
+    bash "$ROLLBACK" tether-app --dry-run > "$TMPDIR_T/spec7.log" 2>&1
   rc=$?
   if [ "$rc" -eq 1 ] && grep -q "no prior deployment" "$TMPDIR_T/spec7.log"; then
     pass "spec 7: exit 1 + 'no prior deployment' when only one prod exists"

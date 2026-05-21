@@ -2,7 +2,7 @@
 
 # SPDX-License-Identifier: Apache-2.0
 
-# markview-brain — rollback-pages
+# tether-brain — rollback-pages
 # Hephaestus-DevOps: roll back a Cloudflare Pages production deployment.
 #
 # What this does:
@@ -28,7 +28,7 @@
 # Usage:
 #   bash apps/mcp/scripts/rollback-pages.sh <project> [--to <id>] [--dry-run]
 #
-#   project:    markview-app
+#   project:    tether-app
 #   --to:       roll back to a specific deployment id (must already exist)
 #   --dry-run:  print what would happen, do not call the rollback API
 #
@@ -57,7 +57,7 @@ usage() {
   cat <<USAGE
 Usage: rollback-pages.sh <project> [--to <deployment-id>] [--dry-run]
 
-  project:    markview-app
+  project:    tether-app
   --to <id>:  specific deployment id; otherwise rolls back to PREVIOUS active
   --dry-run:  print what would happen, exit 0
 
@@ -105,9 +105,9 @@ if [ -z "$PROJECT" ]; then
 fi
 
 case "$PROJECT" in
-  markview-app)  PROD_URL="https://markview.app" ;;
+  tether-app)  PROD_URL="https://tether.dev" ;;
   *)
-    echo "error: unknown project \"$PROJECT\" (expected markview-app)" >&2
+    echo "error: unknown project \"$PROJECT\" (expected tether-app)" >&2
     exit 1 ;;
 esac
 

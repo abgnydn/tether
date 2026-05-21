@@ -1,21 +1,21 @@
-# markview-brain — systemd-user unit template (Linux).
+# tether-brain — systemd-user unit template (Linux).
 #
-# CRITICAL: ExecStart and WorkingDirectory both point at ~/.markview-brain/,
+# CRITICAL: ExecStart and WorkingDirectory both point at ~/.tether-brain/,
 # never under ~/Documents/. setup.sh expands `%h` (systemd's home macro) is
 # fine but for portability with non-systemd systemctl-user we write absolute
 # paths at install time. The template below uses %h so it can be copied verbatim.
 
 [Unit]
-Description=markview-brain MCP server
+Description=tether-brain MCP server
 After=network.target
 
 [Service]
-ExecStart=%h/.markview-brain/bin/markview-brain
-WorkingDirectory=%h/.markview-brain
+ExecStart=%h/.tether-brain/bin/tether-brain
+WorkingDirectory=%h/.tether-brain
 Restart=on-failure
 RestartSec=3
-StandardOutput=append:%h/.markview-brain/logs/server.log
-StandardError=append:%h/.markview-brain/logs/server.err
+StandardOutput=append:%h/.tether-brain/logs/server.log
+StandardError=append:%h/.tether-brain/logs/server.err
 Environment=HOME=%h
 Environment=PATH=%h/.bun/bin:/usr/local/bin:/usr/bin:/bin
 

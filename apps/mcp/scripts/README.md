@@ -6,7 +6,7 @@ Three installers + one provisioner + one ops tool. Different concerns, different
 
 | script                | who runs it      | when                                | what it touches                          |
 |-----------------------|------------------|-------------------------------------|------------------------------------------|
-| `setup.sh`            | end user         | one-time, after install             | local laptop: launchd/systemd, ~/.markview-brain |
+| `setup.sh`            | end user         | one-time, after install             | local laptop: launchd/systemd, ~/.tether-brain |
 | `provision-cf.sh`     | repo maintainer  | one-time, before first CF deploy    | Cloudflare account: Pages + R2 + KV; rewrites both `wrangler.toml` files |
 | `rollback-pages.sh`   | repo maintainer  | when a prod deploy breaks the site  | Cloudflare Pages: promotes a prior deployment to active |
 | `uninstall.sh`        | end user         | rollback of `setup.sh`              | local laptop only                        |
@@ -17,7 +17,7 @@ Three installers + one provisioner + one ops tool. Different concerns, different
 ## Recommended order (fresh repo, fresh CF account)
 
 ```bash
-cd ~/markview-brain-v2/scaffold
+cd ~/tether-brain-v2/scaffold
 
 # 1. local: get the MCP daemon running so chat works
 bun install
@@ -41,8 +41,8 @@ Collapses the 8-step pre-deploy checklist into one command. Order:
 
 1. Verify `wrangler` is on PATH; offer `npm i -g wrangler@latest`.
 2. Verify `wrangler whoami` (else: print `wrangler login` instruction, exit 1).
-3. `wrangler pages project create markview-brain --production-branch main` (idempotent).
-4. `wrangler r2 bucket create markview-shares` + `markview-shares-preview` (idempotent).
+3. `wrangler pages project create tether-brain --production-branch main` (idempotent).
+4. `wrangler r2 bucket create tether-shares` + `tether-shares-preview` (idempotent).
 5. `wrangler kv:namespace create SHARE_KV` (+ `--preview`); parse the 4 IDs.
 6. Replace the `REPLACE_WITH_SHARE_KV_ID` and `REPLACE_WITH_SHARE_KV_PREVIEW_ID` placeholders in BOTH `wrangler.toml` files (root + `apps/mcp/workers/`). Backups go to `*.bak` next to each.
 7. Show `git diff --stat` of the toml changes.
@@ -89,20 +89,20 @@ Cloudflare resources (Pages project, R2 buckets, KV namespaces) are NOT torn dow
 
 ### When to use
 
-- A `deploy-prod.yml` run shipped a broken build to `markview.app` and the smoke step missed it (or the smoke is `<title>`-shallow).
+- A `deploy-prod.yml` run shipped a broken build to `tether.dev` and the smoke step missed it (or the smoke is `<title>`-shallow).
 - You need a known-good URL live in under a minute while you fix forward.
 
 ### How
 
 ```bash
 # default: roll back to the deployment immediately before the current active
-bun run rollback:pages markview-app
+bun run rollback:pages tether-app
 
 # explicit target
-bun run rollback:pages markview-app --to <deployment-id>
+bun run rollback:pages tether-app --to <deployment-id>
 
 # show what would happen, exit 0 without acting
-bun run rollback:pages markview-app --dry-run
+bun run rollback:pages tether-app --dry-run
 ```
 
 You'll see:
@@ -122,7 +122,7 @@ Type `rollback` exactly. Anything else aborts (exit 1).
 2. Filters to production + `latest_stage.status == "success"`, sorted desc by `created_on`.
 3. Picks the previous deployment (index 1) — or whichever id you passed via `--to`.
 4. Calls the Cloudflare API directly: `POST /accounts/:account_id/pages/projects/:project/deployments/:deployment/rollback` (wrangler 4.x has no rollback verb — verified against 4.84.1).
-5. Smoke-tests the prod URL (`https://markview.app`) by curling for `<title>`.
+5. Smoke-tests the prod URL (`https://tether.dev`) by curling for `<title>`.
 
 ### Required env
 
@@ -143,7 +143,7 @@ Type `rollback` exactly. Anything else aborts (exit 1).
 
 ### What it does NOT
 
-- **No R2 rollback.** Shared docs in `markview-shares` are user data; a code rollback never touches them. If you corrupted shared content, that's a separate restore (R2 lifecycle / manual delete).
+- **No R2 rollback.** Shared docs in `tether-shares` are user data; a code rollback never touches them. If you corrupted shared content, that's a separate restore (R2 lifecycle / manual delete).
 - **No KV rollback.** `SHARE_KV` entries pin shareable links; rolling them back would orphan live URLs.
 - **No Worker rollback.** `share` and `yjs` are deployed by `deploy-workers.yml`. Use `wrangler rollback` for those (different surface, different tool).
 - **No batch / "rollback both projects" mode.** One project per invocation by design — if you really mean both, run it twice. No batch destroyer.

@@ -1,27 +1,27 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
-  markview-brain — launchd template (macOS).
+  tether-brain — launchd template (macOS).
 
   CRITICAL: WorkingDirectory and ProgramArguments BOTH point at
-  ~/.markview-brain/, never under ~/Documents/. macOS Sonoma+ TCC silently
+  ~/.tether-brain/, never under ~/Documents/. macOS Sonoma+ TCC silently
   kills subprocesses with cwd or binary path under ~/Documents/.
 
   setup.sh expands the literal token `__HOME__` in this template to the user's
-  home dir before writing to ~/Library/LaunchAgents/com.markview.brain.plist.
+  home dir before writing to ~/Library/LaunchAgents/com.tether.brain.plist.
 -->
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
   <dict>
     <key>Label</key>
-    <string>com.markview.brain</string>
+    <string>com.tether.brain</string>
 
     <key>ProgramArguments</key>
     <array>
-      <string>__HOME__/.markview-brain/bin/markview-brain</string>
+      <string>__HOME__/.tether-brain/bin/tether-brain</string>
     </array>
 
     <key>WorkingDirectory</key>
-    <string>__HOME__/.markview-brain</string>
+    <string>__HOME__/.tether-brain</string>
 
     <key>RunAtLoad</key>
     <true/>
@@ -33,10 +33,10 @@
     </dict>
 
     <key>StandardOutPath</key>
-    <string>__HOME__/.markview-brain/logs/server.log</string>
+    <string>__HOME__/.tether-brain/logs/server.log</string>
 
     <key>StandardErrorPath</key>
-    <string>__HOME__/.markview-brain/logs/server.err</string>
+    <string>__HOME__/.tether-brain/logs/server.err</string>
 
     <key>ProcessType</key>
     <string>Background</string>

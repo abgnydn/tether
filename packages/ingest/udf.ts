@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 // UYAP `.udf` → markdown. Ported verbatim (with comments preserved) from the
-// old MarkView impl at `apps/web/src/components/vault/vault-ingest.ts`. This
+// old Tether impl at `apps/web/src/components/vault/vault-ingest.ts`. This
 // is the format used by Turkish courts (UYAP system) and is the on-ramp for
 // DavaKasası users.
 //

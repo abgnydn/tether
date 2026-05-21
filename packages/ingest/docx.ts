@@ -2,7 +2,7 @@
 
 // docx → markdown via `mammoth`.
 //
-// Old MarkView used `mammoth.extractRawText` (plain text). That collapses
+// Old Tether used `mammoth.extractRawText` (plain text). That collapses
 // headings, bold/italic, and tables into a flat paragraph stream, which loses
 // structure that the orbit + 3D viewer want for navigation. v2 upgrades to
 // `mammoth.convertToHtml` and then runs a deliberate small HTML→markdown step

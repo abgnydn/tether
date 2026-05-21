@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 
-// /history — past chat turns surfaced from `~/.markview-brain/audit.log`,
+// /history — past chat turns surfaced from `~/.tether-brain/audit.log`,
 // filtered by `tool=brain_chat`. All UI lives in <ChatHistory />.
 import ChatHistory from "../components/ChatHistory";
 

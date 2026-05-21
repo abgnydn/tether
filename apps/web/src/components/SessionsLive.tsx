@@ -196,12 +196,12 @@ export default function SessionsLive() {
           </span>
           <span>
             {!mcpUp()
-              ? "this page is being served from a remote origin where the MCP server doesn't run. sessions are local-only — open markview at localhost (or run /setup on your machine) to see your fleet."
+              ? "this page is being served from a remote origin where the MCP server doesn't run. sessions are local-only — open tether at localhost (or run /setup on your machine) to see your fleet."
               : unreachable()
                 ? "the brain can't see any Claude Code sessions until claudectl is on PATH. sessions are background Claude Code processes (one per project) — claudectl is the small shim that lets the brain enumerate them."
                 : `couldn't reach ${ENDPOINT} — is the local MCP server running on :5417?`}
           </span>
-          <pre class="fleet__error-cmd">curl markview.app/setup | bash</pre>
+          <pre class="fleet__error-cmd">curl tether.dev/setup | bash</pre>
           <Show when={mcpUp()}>
             <button type="button" class="fleet__retry" onClick={() => void refetch()}>
               Retry

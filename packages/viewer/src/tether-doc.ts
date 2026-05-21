@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: Apache-2.0
 
-// markview-doc.ts — the <markview-doc> custom element.
+// tether-doc.ts — the <tether-doc> custom element.
 //
-// Framework-free. No React, no Solid, no Lit. Just `class MarkviewDoc
+// Framework-free. No React, no Solid, no Lit. Just `class TetherDoc
 // extends HTMLElement`. The whole pitch of this package is portability:
 // drop the bundle in any page with one <script> tag and you've got a
 // rich markdown viewer with frontmatter chips, wikilinks, math, mermaid,
@@ -37,7 +37,7 @@ type Theme = "dark" | "light";
 // matches the Veil tier ladder (public / internal / private / secret).
 const SENSITIVITY_VALUES = new Set(["public", "internal", "private", "secret"]);
 
-export class MarkviewDoc extends HTMLElement {
+export class TetherDoc extends HTMLElement {
   static get observedAttributes(): string[] {
     return ["src", "theme", "base", "light-dom"];
   }
@@ -494,8 +494,8 @@ function loadClassicScript(url: string): Promise<void> {
 
 // ─── Auto-register on import (idempotent) ─────────────────────────────────
 
-export function registerMarkviewDoc(): void {
+export function registerTetherDoc(): void {
   if (typeof customElements === "undefined") return;
-  if (customElements.get("markview-doc")) return;
-  customElements.define("markview-doc", MarkviewDoc);
+  if (customElements.get("tether-doc")) return;
+  customElements.define("tether-doc", TetherDoc);
 }

@@ -14,7 +14,7 @@
 
 import { createMemo } from "solid-js";
 import type { Accessor } from "solid-js";
-import type { VaultDoc } from "@markview/storage";
+import type { VaultDoc } from "@tether/storage";
 import { buildEdges } from "./vaultLinks";
 import type { SemanticEdge } from "./use-semantic-edges";
 

@@ -16,7 +16,7 @@
 
 import * as THREE from "three";
 import { TINT_HEX } from "./nodes";
-import type { VaultDoc } from "@markview/storage";
+import type { VaultDoc } from "@tether/storage";
 
 const PARTICLE_COUNT = 100;
 const TUBE_REBUILD_INTERVAL_SEC = 0.05;

@@ -3,7 +3,7 @@
 /**
  * Shared markdown helpers used by the read-and-navigate tools.
  *
- * Ported from `~/Documents/GitHub/markview/apps/mcp/src/index.ts` with
+ * Ported from `~/Documents/GitHub/tether/apps/mcp/src/index.ts` with
  * minimal behaviour changes:
  *   - YAML frontmatter parsing now uses `gray-matter` (handles arrays + nesting,
  *     not just flat key/value).

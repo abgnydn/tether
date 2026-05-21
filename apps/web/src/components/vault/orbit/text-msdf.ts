@@ -37,7 +37,7 @@ import * as THREE from "three";
 // with troika; we don't override it.
 import { Text } from "troika-three-text";
 import { TINT_HEX } from "./nodes";
-import type { VaultDoc } from "@markview/storage";
+import type { VaultDoc } from "@tether/storage";
 
 export interface TextLayerNode {
   id: string;

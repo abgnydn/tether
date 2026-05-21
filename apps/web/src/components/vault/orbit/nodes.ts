@@ -32,7 +32,7 @@
 
 import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
-import type { VaultDoc } from "@markview/storage";
+import type { VaultDoc } from "@tether/storage";
 import {
   setupForceLayout,
   stepForceLayout,
@@ -41,7 +41,7 @@ import {
   FORCE_CONSTANTS,
   type ForceEdge,
   type ForceLayoutSetup,
-} from "@markview/kernels";
+} from "@tether/kernels";
 
 export const TINT_HEX: Record<VaultDoc["tint"], string> = {
   cyan: "#67e8f9",

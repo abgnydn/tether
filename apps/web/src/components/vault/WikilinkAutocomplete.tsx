@@ -15,7 +15,7 @@
 // followed by a zero-width marker span, then read `getBoundingClientRect()` on
 // the span. That rect (plus a tiny offset) is the absolute popover anchor.
 // This is the same approach popularized by `textarea-caret-position` and used
-// by Slack/Linear/the OLD MarkView's earlier autocomplete pass.
+// by Slack/Linear/the OLD Tether's earlier autocomplete pass.
 
 import {
   createSignal,
@@ -25,7 +25,7 @@ import {
   Show,
   For,
 } from "solid-js";
-import type { VaultDoc } from "@markview/storage";
+import type { VaultDoc } from "@tether/storage";
 import type { UseVault } from "./useVault";
 import { computeCaretXY, type CaretXY } from "./caret-mirror";
 

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 /**
- * markview-brain — YjsSignalRoom Durable Object
+ * tether-brain — YjsSignalRoom Durable Object
  * --------------------------------------------------------------
  * y-webrtc compatible signaling relay. One DO instance per room.
  *

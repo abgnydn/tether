@@ -120,7 +120,7 @@ export default function AuditLog(props: AuditLogProps = {}) {
   const onExport = () => {
     const a = document.createElement("a");
     a.href = `/api/audit/export`;
-    a.download = "markview-audit.jsonl";
+    a.download = "tether-audit.jsonl";
     document.body.appendChild(a);
     a.click();
     a.remove();

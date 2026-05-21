@@ -25,7 +25,7 @@
 
 import { onCleanup, onMount, createSignal, Show } from "solid-js";
 import * as THREE from "three";
-import { createDevice } from "@markview/kernels";
+import { createDevice } from "@tether/kernels";
 // Relative import into the kernels package — packages/kernels/index.ts is owned by
 // Athena and will get the forceLayout re-exports added in a follow-up pass. Until then,
 // we reach into the package's source file directly so the page is self-sufficient.

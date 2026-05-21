@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 
-// markview-brain v2 — Dexie database wrapper.
+// tether-brain v2 — Dexie database wrapper.
 //
 // One DB, nine tables (v2). The base table list is fixed by Daedalus's
 // storage-layout block in `architecture/SYSTEM.md`:
@@ -26,7 +26,7 @@ import type {
 } from './schema';
 
 /** Keep this name stable — changing it orphans every existing user's vault. */
-export const DB_NAME = 'markview-brain-v2';
+export const DB_NAME = 'tether-brain-v2';
 
 /**
  * Bump on schema change.
@@ -85,7 +85,7 @@ export interface TombstoneRow {
  * makes `db.docs.put({...})` reject rows missing the primary key at compile
  * time, and `db.docs.get(id)` returns `Row | undefined` without a cast.
  */
-export class MarkviewDB extends Dexie {
+export class TetherDB extends Dexie {
   declare docs: EntityTable<VaultDoc, 'id'>;
   declare embeddings_int8: EntityTable<VaultEmbedding, 'id'>;
   declare tfidf_postings: EntityTable<TfidfPosting, 'id'>;
@@ -174,14 +174,14 @@ export class MarkviewDB extends Dexie {
 
 // ─── module-level singleton ─────────────────────────────────────────────────
 //
-// We own this rather than letting callers `new MarkviewDB()` themselves —
+// We own this rather than letting callers `new TetherDB()` themselves —
 // every component in the SPA must hit the same IDB connection or Dexie's
 // liveQuery / observable hooks split-brain on cross-tab updates.
 
-let _db: MarkviewDB | null = null;
+let _db: TetherDB | null = null;
 
-export function getDB(): MarkviewDB {
-  if (!_db) _db = new MarkviewDB();
+export function getDB(): TetherDB {
+  if (!_db) _db = new TetherDB();
   return _db;
 }
 
@@ -194,6 +194,6 @@ export function _resetDBForTests(): void {
 
 /** Open a named DB — escape hatch for tests and for the future multi-vault
  *  feature. Production code should always use `getDB()`. */
-export function openNamedDB(name: string): MarkviewDB {
-  return new MarkviewDB(name);
+export function openNamedDB(name: string): TetherDB {
+  return new TetherDB(name);
 }

@@ -178,7 +178,7 @@ hr { border: none; border-top: 1px solid var(--border); margin: 2em 0; }
   border-bottom: 1px dashed var(--border-strong);
   cursor: help;
 }
-.markview-footer {
+.tether-footer {
   margin-top: 4rem;
   padding-top: 1.2rem;
   border-top: 1px solid var(--border);
@@ -186,7 +186,7 @@ hr { border: none; border-top: 1px solid var(--border); margin: 2em 0; }
   color: var(--text-muted);
   font-size: 0.85em;
 }
-.markview-footer a { color: var(--text-muted); border-bottom: 1px dashed var(--border-strong); }
+.tether-footer a { color: var(--text-muted); border-bottom: 1px dashed var(--border-strong); }
 .theme-toggle {
   position: fixed;
   top: 1rem;
@@ -273,7 +273,7 @@ export function hasMathBlock(body: string): boolean {
 export function renderStandaloneHtml(rawMarkdown: string, opts: RenderOptions): string {
   const theme: RenderTheme = opts.theme ?? "dark";
   const title = opts.title;
-  const desc = opts.description ?? `${title} — rendered by markview.app`;
+  const desc = opts.description ?? `${title} — rendered by tether.dev`;
   const resolveWikilink = opts.resolveWikilink ?? (() => ({ resolved: false }));
   const rewritten = rewriteWikilinks(rawMarkdown, resolveWikilink);
   const hasMermaid = hasMermaidBlock(rawMarkdown);
@@ -299,9 +299,9 @@ export function renderStandaloneHtml(rawMarkdown: string, opts: RenderOptions): 
 <meta property="og:title" content="${escapeAttr(title)}"/>
 <meta property="og:description" content="${escapeAttr(desc)}"/>
 <meta property="og:type" content="article"/>
-<meta property="og:site_name" content="markview.app"/>
+<meta property="og:site_name" content="tether.dev"/>
 <meta name="twitter:card" content="summary_large_image"/>
-<meta name="generator" content="markview-brain render_document"/>
+<meta name="generator" content="tether-brain render_document"/>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin/>
 ${hasMath ? '<link rel="preload" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/fonts/KaTeX_Main-Regular.woff2" as="font" type="font/woff2" crossorigin/>' : ""}
 ${hasMath ? '<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"/>' : ""}
@@ -319,7 +319,7 @@ ${hasMath ? '<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.1
 <button class="theme-toggle" type="button" id="mv-theme-toggle" aria-label="toggle theme">${initialTheme === "dark" ? "☀ light" : "☾ dark"}</button>
 <main>
 <article id="mv-content"></article>
-${omitFooter ? "" : `<footer class="markview-footer">Rendered by <a href="https://markview.app" target="_blank" rel="noopener">markview.app</a> — local-first.</footer>`}
+${omitFooter ? "" : `<footer class="tether-footer">Rendered by <a href="https://tether.dev" target="_blank" rel="noopener">tether.dev</a> — local-first.</footer>`}
 </main>
 
 <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
@@ -407,7 +407,7 @@ ${hasMath ? '<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/
         }
       }
     } catch (e) {
-      console.warn("[markview] shiki failed to load; using plain code blocks", e);
+      console.warn("[tether] shiki failed to load; using plain code blocks", e);
     }
   })();
 </script>

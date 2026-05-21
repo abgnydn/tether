@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: Apache-2.0
 
-// markview-brain v2 — File System Access handle persistence.
+// tether-brain v2 — File System Access handle persistence.
 //
-// Goal: the SPA at markview.app remembers which folder on disk the user
+// Goal: the SPA at tether.dev remembers which folder on disk the user
 // granted as their vault, *across Chrome restarts*. The handle itself
 // (`FileSystemDirectoryHandle`) is structured-cloneable since Chrome 86, so
 // we stash it directly in IDB. The catch is that **structured-clone preserves
@@ -16,7 +16,7 @@
 // FSAccess handles in some Chrome builds. A plain `IDBObjectStore.put()` is
 // the documented happy path.
 
-const FS_DB_NAME = 'markview-brain-v2-fsacc';
+const FS_DB_NAME = 'tether-brain-v2-fsacc';
 const FS_DB_VERSION = 1;
 const FS_STORE = 'handles';
 
@@ -149,7 +149,7 @@ export async function requestVaultDir(
   const handle = await w.showDirectoryPicker({
     mode: opts.mode ?? 'readwrite',
     startIn: opts.startIn ?? 'documents',
-    id: 'markview-vault',
+    id: 'tether-vault',
   });
   await idbPut(VAULT_KEY, handle);
   return handle;

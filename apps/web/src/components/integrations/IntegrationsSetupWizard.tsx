@@ -28,7 +28,7 @@ import SlackSetupPanel from "./SlackSetupPanel";
 import GmailSetupPanel from "./GmailSetupPanel";
 import "./IntegrationsSetupWizard.css";
 
-const PROGRESS_KEY = "markview:setup-progress";
+const PROGRESS_KEY = "tether:setup-progress";
 
 export type Flow = "slack" | "gmail";
 
@@ -128,7 +128,7 @@ export default function IntegrationsSetupWizard(
               </h2>
               <p class="iris-wiz__lede">
                 Tokens stay on your machine — written to{" "}
-                <code>~/.markview-brain/integrations.json</code> with{" "}
+                <code>~/.tether-brain/integrations.json</code> with{" "}
                 <code>chmod 0600</code>. Never to the cloud, never to
                 localStorage.
               </p>

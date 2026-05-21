@@ -18,9 +18,9 @@
 // `default`, which the server treats as "use $MARKVIEW_VAULT_PATH or
 // ~/brain". That mirrors the single-workspace behaviour and never throws.
 
-import { getWorkspacesManager } from "@markview/storage";
+import { getWorkspacesManager } from "@tether/storage";
 
-const ACTIVE_WORKSPACE_LS_KEY = "markview.activeWorkspaceId";
+const ACTIVE_WORKSPACE_LS_KEY = "tether.activeWorkspaceId";
 
 /**
  * Returns true when the SPA is running on an origin that has the local MCP

@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 
-// markview-brain v2 WGSL kernels.
+// tether-brain v2 WGSL kernels.
 // Per Prometheus's MIGRATION.md, build order: cosineSim → topK → forceLayoutStep → tfidfSpMV → kHopBFS.
 
 // Kernel 1 — cosineSim (1M × 384 int8 cosine similarity)

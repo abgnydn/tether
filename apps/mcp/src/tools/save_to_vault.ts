@@ -32,7 +32,7 @@
  *   created:      today (YYYY-MM-DD)
  *   source:       optional `url` arg, preserved verbatim
  *   captured:     ISO timestamp at write time
- *   tool:         "markview-brain"
+ *   tool:         "tether-brain"
  *   ```
  */
 import * as fs from "node:fs";
@@ -163,7 +163,7 @@ export function register(registry: ToolRegistry, opts: { vaultPath: string; poli
       fmLines.push(`created: ${date}`);
       if (url) fmLines.push(`source: "${url}"`);
       fmLines.push(`captured: "${new Date().toISOString()}"`);
-      fmLines.push(`tool: "markview-brain"`);
+      fmLines.push(`tool: "tether-brain"`);
       fmLines.push("---", "");
 
       // If the body already has its own H1 or frontmatter, don't double-add.

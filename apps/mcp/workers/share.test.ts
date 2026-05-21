@@ -42,7 +42,7 @@ describe("share worker", () => {
   it("renders an existing doc with frontmatter title", async () => {
     const md = `---\ntitle: Hello World\ndescription: A friendly greeting.\n---\n\n# Heading inside\n\nBody copy here.`;
     const env = envWith({ "test-id": md });
-    const res = await worker.fetch(new Request("https://markview.app/share/test-id"), env);
+    const res = await worker.fetch(new Request("https://tether.dev/share/test-id"), env);
     expect(res.status).toBe(200);
     const html = await res.text();
     expect(html).toContain("<title>Hello World</title>");
@@ -56,7 +56,7 @@ describe("share worker", () => {
   it("falls back to first H1 when frontmatter has no title", async () => {
     const md = `# My Note\n\njust a paragraph`;
     const env = envWith({ "abc": md });
-    const res = await worker.fetch(new Request("https://markview.app/share/abc"), env);
+    const res = await worker.fetch(new Request("https://tether.dev/share/abc"), env);
     expect(res.status).toBe(200);
     const html = await res.text();
     expect(html).toContain("<title>My Note</title>");
@@ -66,7 +66,7 @@ describe("share worker", () => {
   it("probes the .md fallback key", async () => {
     const md = `# Suffix Probe\n\nfound via .md`;
     const env = envWith({ "doc1.md": md });
-    const res = await worker.fetch(new Request("https://markview.app/share/doc1"), env);
+    const res = await worker.fetch(new Request("https://tether.dev/share/doc1"), env);
     expect(res.status).toBe(200);
     const html = await res.text();
     expect(html).toContain("Suffix Probe");
@@ -74,7 +74,7 @@ describe("share worker", () => {
 
   it("returns 404 for a missing id", async () => {
     const env = envWith({});
-    const res = await worker.fetch(new Request("https://markview.app/share/nope"), env);
+    const res = await worker.fetch(new Request("https://tether.dev/share/nope"), env);
     expect(res.status).toBe(404);
     const html = await res.text();
     expect(html).toContain("revoked");
@@ -83,7 +83,7 @@ describe("share worker", () => {
   it("rejects non-GET methods", async () => {
     const env = envWith({ "id": "# x" });
     const res = await worker.fetch(
-      new Request("https://markview.app/share/id", { method: "POST" }),
+      new Request("https://tether.dev/share/id", { method: "POST" }),
       env,
     );
     expect(res.status).toBe(405);
@@ -91,7 +91,7 @@ describe("share worker", () => {
 
   it("rejects malformed share paths", async () => {
     const env = envWith({});
-    const res = await worker.fetch(new Request("https://markview.app/share/"), env);
+    const res = await worker.fetch(new Request("https://tether.dev/share/"), env);
     expect(res.status).toBe(404);
   });
 });

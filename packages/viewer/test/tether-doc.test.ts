@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 
-// markview-doc.test.ts — unit tests for the <markview-doc> custom element.
+// tether-doc.test.ts — unit tests for the <tether-doc> custom element.
 //
 // The pure markdown helpers (parseFrontmatter, renderMarkdown, slugify) need
 // no DOM and run as plain JS. The DOM-dependent specs (custom-element lifecycle,
@@ -12,14 +12,14 @@ import { describe, expect, test, beforeAll } from "bun:test";
 // ── DOM bootstrap (happy-dom) ────────────────────────────────────────────────
 // We install happy-dom into the bun:test process before importing the
 // element module, because importing it will attempt to call
-// `customElements.define("markview-doc", ...)` at module-eval time.
+// `customElements.define("tether-doc", ...)` at module-eval time.
 beforeAll(() => {
   // Idempotent — only install once.
 });
 
 import { Window } from "happy-dom";
 
-const win = new Window({ url: "https://markview.test" });
+const win = new Window({ url: "https://tether.test" });
 // Splat happy-dom's globals into the bun process so the element module can
 // see `HTMLElement`, `customElements`, `document`, `window`, etc.
 const g = globalThis as Record<string, unknown>;
@@ -33,16 +33,16 @@ g["fetch"] = ((() => Promise.resolve(new Response("not-mocked", { status: 404 })
 
 // Now safe to import the element module.
 const mod = await import("../src/index.js");
-const { MarkviewDoc } = mod;
+const { TetherDoc } = mod;
 const { renderMarkdown, parseFrontmatter, slugify } = mod;
 
 // Tiny utility: render an element into the DOM and wait one microtask for the
 // async `connectedCallback` chain to flush.
-async function mount(html: string): Promise<InstanceType<typeof MarkviewDoc>> {
+async function mount(html: string): Promise<InstanceType<typeof TetherDoc>> {
   const root = win.document.createElement("div");
   root.innerHTML = html;
   win.document.body.appendChild(root);
-  const el = root.firstElementChild as unknown as InstanceType<typeof MarkviewDoc>;
+  const el = root.firstElementChild as unknown as InstanceType<typeof TetherDoc>;
   // connectedCallback is sync but render is async — flush a few microtasks.
   for (let i = 0; i < 5; i++) await Promise.resolve();
   return el;
@@ -129,13 +129,13 @@ describe("slugify", () => {
 
 // ─── DOM-dependent specs (happy-dom) ────────────────────────────────────────
 
-describe("<markview-doc> custom element", () => {
-  test("registers as `markview-doc` on import", () => {
-    expect(win.customElements.get("markview-doc")).toBeDefined();
+describe("<tether-doc> custom element", () => {
+  test("registers as `tether-doc` on import", () => {
+    expect(win.customElements.get("tether-doc")).toBeDefined();
   });
 
   test("renders inline markdown from textContent into shadow root", async () => {
-    const el = await mount("<markview-doc># Hello\n\nWorld</markview-doc>");
+    const el = await mount("<tether-doc># Hello\n\nWorld</tether-doc>");
     const sr = el.shadowRoot;
     expect(sr).toBeTruthy();
     const html = sr!.querySelector(".mv-root")?.innerHTML ?? "";
@@ -150,7 +150,7 @@ sensitivity: private
 tags: [veil, brain]
 ---
 body text`;
-    const el = await mount(`<markview-doc>${md}</markview-doc>`);
+    const el = await mount(`<tether-doc>${md}</tether-doc>`);
     const sr = el.shadowRoot!;
     const front = sr.querySelector(".mv-front");
     expect(front).toBeTruthy();
@@ -164,9 +164,9 @@ body text`;
   });
 
   test("theme attribute controls :host theme tier (dark default, light explicit)", async () => {
-    const elDark = await mount("<markview-doc theme=\"dark\"># t</markview-doc>");
+    const elDark = await mount("<tether-doc theme=\"dark\"># t</tether-doc>");
     expect(elDark.getAttribute("theme")).toBe("dark");
-    const elLight = await mount("<markview-doc theme=\"light\"># t</markview-doc>");
+    const elLight = await mount("<tether-doc theme=\"light\"># t</tether-doc>");
     expect(elLight.getAttribute("theme")).toBe("light");
     // Style tag is present in shadow root with both themes' CSS variables.
     const css = elLight.shadowRoot!.querySelector("style")?.textContent ?? "";
@@ -175,7 +175,7 @@ body text`;
   });
 
   test("base attribute drives wikilink href rewrite", async () => {
-    const el = await mount('<markview-doc base="/n">go to [[My Note]] now</markview-doc>');
+    const el = await mount('<tether-doc base="/n">go to [[My Note]] now</tether-doc>');
     const sr = el.shadowRoot!;
     const a = sr.querySelector("a.wikilink");
     expect(a).toBeTruthy();
@@ -184,7 +184,7 @@ body text`;
   });
 
   test("missing base → wikilink renders as inert span (draft click-safe)", async () => {
-    const el = await mount("<markview-doc>see [[Draft Idea]]</markview-doc>");
+    const el = await mount("<tether-doc>see [[Draft Idea]]</tether-doc>");
     const sr = el.shadowRoot!;
     expect(sr.querySelector("a.wikilink")).toBeNull();
     const inert = sr.querySelector(".wikilink-inert");
@@ -194,7 +194,7 @@ body text`;
 
   test("mermaid block becomes a placeholder div for lazy enrichment", async () => {
     const md = "```mermaid\ngraph TD; A-->B\n```\n";
-    const el = await mount(`<markview-doc>${md}</markview-doc>`);
+    const el = await mount(`<tether-doc>${md}</tether-doc>`);
     const sr = el.shadowRoot!;
     const mer = sr.querySelector(".mv-mermaid");
     expect(mer).toBeTruthy();
@@ -203,7 +203,7 @@ body text`;
   });
 
   test("light-dom escape hatch renders into the element itself, no shadow root", async () => {
-    const el = await mount('<markview-doc light-dom="true"># light</markview-doc>');
+    const el = await mount('<tether-doc light-dom="true"># light</tether-doc>');
     expect(el.shadowRoot).toBeNull();
     const root = el.querySelector(".mv-root");
     expect(root).toBeTruthy();
@@ -211,7 +211,7 @@ body text`;
   });
 
   test("setContent() imperatively updates the rendered HTML", async () => {
-    const el = await mount("<markview-doc># initial</markview-doc>");
+    const el = await mount("<tether-doc># initial</tether-doc>");
     await el.setContent("# replaced");
     const sr = el.shadowRoot!;
     expect(sr.querySelector(".mv-root")!.innerHTML).toContain("<h1>replaced</h1>");

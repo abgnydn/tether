@@ -3,7 +3,7 @@
 /**
  * Glob-based path allowlist enforcement.
  *
- * Default allow list: `${VAULT_PATH}/**` and `~/.markview-brain/**`.
+ * Default allow list: `${VAULT_PATH}/**` and `~/.tether-brain/**`.
  * Default deny list: `${VAULT_PATH}/.git/**`, `${VAULT_PATH}/sensitivity-S3/**`.
  *
  * Resolution rules (per MCP_SERVER.md §3.2):
@@ -86,7 +86,7 @@ export class PathPolicy {
 export function defaultPolicy(vaultRoot: string): PathPolicy {
   const home = os.homedir();
   return new PathPolicy({
-    allow: [`${vaultRoot}/**`, `${home}/.markview-brain/**`],
+    allow: [`${vaultRoot}/**`, `${home}/.tether-brain/**`],
     deny: [`${vaultRoot}/.git/**`, `${vaultRoot}/sensitivity-S3/**`],
   });
 }

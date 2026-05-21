@@ -35,7 +35,7 @@ let originalEnvVault: string | undefined;
 let tmpDir: string;
 
 beforeEach(() => {
-  tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "markview-wsmw-"));
+  tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "tether-wsmw-"));
   originalHome = process.env.HOME;
   process.env.HOME = tmpDir;
   originalEnvVault = process.env.MARKVIEW_VAULT_PATH;

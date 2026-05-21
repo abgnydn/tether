@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: Apache-2.0
 #
-# CodeQL — GitHub-hosted SAST for markview-brain v2.
+# CodeQL — GitHub-hosted SAST for tether-brain v2.
 #
 # Free for public repos. Catches SQL injection, XSS, command injection, and
 # ~150 other CWE patterns across our JS/TS surface (apps/web, apps/mcp,

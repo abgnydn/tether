@@ -507,7 +507,7 @@ function statusBadge(s) {
 function renderReport(phases, totalMs) {
   const lines = [];
   if (CI) {
-    lines.push("markview-brain smoke");
+    lines.push("tether-brain smoke");
     lines.push("--------------------");
     for (const ph of phases) {
       lines.push(`${ph.name.padEnd(36, " ")} ${statusBadge(ph.status)} ${fmtSecs(ph.ms).padStart(5, " ")}`);
@@ -539,7 +539,7 @@ function renderReport(phases, totalMs) {
     };
 
     lines.push(top);
-    lines.push(rowAnsi(`${ANSI.bold}markview-brain smoke${ANSI.reset}`));
+    lines.push(rowAnsi(`${ANSI.bold}tether-brain smoke${ANSI.reset}`));
     lines.push(sep);
     for (const ph of phases) {
       const badge = statusBadge(ph.status);

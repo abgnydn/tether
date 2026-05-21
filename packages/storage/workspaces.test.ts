@@ -7,7 +7,7 @@
 // Each spec uses a unique registry DB name + a fresh manager so concurrent
 // runs (and inter-spec leakage in fake-indexeddb's shared state) don't
 // cross-contaminate. We bypass `migrateLegacyIfPresent` by giving each test
-// a unique registry — the legacy DB at the global `markview-brain-v2` name
+// a unique registry — the legacy DB at the global `tether-brain-v2` name
 // only gets touched when an empty registry inits, so once a test calls
 // `manager.create()` first, the migration probe's no-op-on-empty path runs
 // and we control all state.
@@ -60,7 +60,7 @@ const memLS = new MemLocalStorage();
 let counter = 0;
 function uniqueRegistryName(): string {
   counter += 1;
-  return `markview-brain-v2-workspaces-test-${Date.now()}-${counter}`;
+  return `tether-brain-v2-workspaces-test-${Date.now()}-${counter}`;
 }
 
 // Wipe cross-test pollution before every spec. fake-indexeddb persists IDB
@@ -69,7 +69,7 @@ function uniqueRegistryName(): string {
 // `default` workspace on a registry the spec believes is pristine. Deleting
 // the legacy Dexie DB + the FSAccess DB before each test guarantees the
 // migration probe sees a true empty slate.
-const LEGACY_FSACC_DB_NAME = 'markview-brain-v2-fsacc';
+const LEGACY_FSACC_DB_NAME = 'tether-brain-v2-fsacc';
 
 async function wipeLegacyDBs(): Promise<void> {
   // Drop the singleton + any cached resolver state first so a stale Dexie

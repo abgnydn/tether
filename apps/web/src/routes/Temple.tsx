@@ -68,7 +68,7 @@ export default function Temple() {
             <p>
               MCP is not reachable on this origin (<code>{
                 typeof window !== "undefined" ? window.location.host : "?"
-              }</code>). To open the temple, run markview-brain locally:
+              }</code>). To open the temple, run tether-brain locally:
             </p>
             <pre
               style={{
@@ -81,7 +81,7 @@ export default function Temple() {
                 "font-size": "13px",
                 "white-space": "pre-wrap",
               }}
-            >{`cd ~/markview-brain-v2/scaffold
+            >{`cd ~/tether-brain-v2/scaffold
 bun run dev:mcp     # MCP server on :5417
 bun run dev         # SPA on :5173
 # then open http://localhost:5173/temple`}</pre>

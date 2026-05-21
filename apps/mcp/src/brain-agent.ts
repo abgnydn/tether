@@ -64,7 +64,7 @@ export type AgentEvent =
  * only — they cannot influence the turn.
  */
 export interface ToolUsePulse {
-  /** Tool name (e.g. `mcp__markview-brain__search_docs`). */
+  /** Tool name (e.g. `mcp__tether-brain__search_docs`). */
   tool: string;
   /** Best-effort doc ids extracted from the tool's args. Empty when the tool
    *  doesn't reference docs (e.g. `Bash`, `list_documents`). */
@@ -124,7 +124,7 @@ export interface BrainAgentOptions {
   spawnFn?: typeof spawn;
 }
 
-const DEFAULT_ALLOWED_TOOLS = "Read,Edit,Write,Bash,Glob,Grep,mcp__markview-brain__*";
+const DEFAULT_ALLOWED_TOOLS = "Read,Edit,Write,Bash,Glob,Grep,mcp__tether-brain__*";
 
 // ---------------------------------------------------------------------------
 // Stream-json message shapes (subset we actually consume)
@@ -755,14 +755,14 @@ export class BrainAgentSupervisor {
     if (this.shuttingDown) return;
 
     const persona = await loadPersona(this.personaPath).catch(() => "(persona missing — please recreate)");
-    const systemAppend = `You are the user's persistent brain agent (markview-brain v2).
+    const systemAppend = `You are the user's persistent brain agent (tether-brain v2).
 
 You read and write notes in the brain-vault at ${path.dirname(this.personaPath).replace(os.homedir(), "~")}/...
 Your live persona is loaded fresh into every user turn — see the first content
 block. You may edit ${this.personaPath.replace(os.homedir(), "~")} with the Edit tool;
 the next turn will pick up the change.
 
-You have the full markview-brain MCP toolbelt available as mcp__markview-brain__*
+You have the full tether-brain MCP toolbelt available as mcp__tether-brain__*
 (read tools today, write/session/temple/Bash in upcoming spawns). Recursion is
 allowed — you can call your own MCP.
 
@@ -771,15 +771,15 @@ SSE pipe converts assistant text + tool_use events into UI tokens for the user.
 
 ${persona}`;
 
-    // Strip MARKVIEW_BRAIN_ROLE from the child env. The supervisor sets this
+    // Strip TETHER_BRAIN_ROLE from the child env. The supervisor sets this
     // to "supervisor" via launchd; the spawned `claude -p` will load the
-    // markview-brain MCP via its own config, and that stdio-loaded MCP must
+    // tether-brain MCP via its own config, and that stdio-loaded MCP must
     // boot WITHOUT the supervisor flag — otherwise the child MCP also spawns
     // its own brain-agent and the chain forks unbounded. The IS_SUPERVISOR
     // gate in index.ts is the primary defense; this is belt-and-suspenders
     // against accidental env inheritance.
     const childEnv: NodeJS.ProcessEnv = { ...process.env };
-    delete childEnv.MARKVIEW_BRAIN_ROLE;
+    delete childEnv.TETHER_BRAIN_ROLE;
 
     const proc = this.spawnFn(
       this.claudeBin,

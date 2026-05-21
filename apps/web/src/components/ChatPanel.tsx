@@ -6,7 +6,7 @@
 // a tool call needs approval.
 
 import { For, Show, createMemo, createSignal, onCleanup, onMount } from "solid-js";
-import { routeMessage, type Tier } from "@markview/veil";
+import { routeMessage, type Tier } from "@tether/veil";
 import PermissionModal, { type PermissionRequest } from "./PermissionModal";
 import SlackThreadCard from "./comms/SlackThreadCard";
 import EmailPreviewCard from "./comms/EmailPreviewCard";
@@ -220,10 +220,10 @@ export default function ChatPanel() {
     setPermission(null);
     pending?.resolve(decision);
     // Wire to MCP server WS — caller layer plugs this in. Hook is the global
-    // window.__markviewMcp?.respondPermission for now.
+    // window.__tetherMcp?.respondPermission for now.
     const mcp = (globalThis as unknown as {
-      __markviewMcp?: { respondPermission?: (id: string, d: string) => void };
-    }).__markviewMcp;
+      __tetherMcp?: { respondPermission?: (id: string, d: string) => void };
+    }).__tetherMcp;
     mcp?.respondPermission?.(id, decision);
   };
 
@@ -532,7 +532,7 @@ export default function ChatPanel() {
                   <div class="mv-chat__empty-eyebrow">brain offline</div>
                   <div class="mv-chat__empty-line">
                     Brain not running locally — run{" "}
-                    <code>curl markview.app/setup | bash</code>
+                    <code>curl tether.dev/setup | bash</code>
                   </div>
                   <button
                     type="button"

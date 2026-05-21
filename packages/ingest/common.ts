@@ -9,13 +9,13 @@
 //     console.warn breadcrumb that surfaces in DevTools.
 //   - Warn (not throw) on >10 MB inputs so the SPA can still attempt the parse.
 //
-// `IngestResult` mirrors the shape in @markview/storage's schema. We declare it
+// `IngestResult` mirrors the shape in @tether/storage's schema. We declare it
 // locally rather than import from storage to keep the dependency graph one-way
 // (storage imports ingest, never the reverse). Storage's schema.ts owns the
 // canonical version; if it ever drifts, this declaration is the second source
 // of truth — keep the two in sync by hand.
 
-/** Mirror of @markview/storage's `VaultFrontmatter` — non-md ingests always
+/** Mirror of @tether/storage's `VaultFrontmatter` — non-md ingests always
  *  yield `{}` for this, so the loose shape is enough. */
 export type IngestFrontmatter = Record<string, unknown>;
 
@@ -59,7 +59,7 @@ export function wrapWithTitle(title: string, body: string): string {
 }
 
 /** Build an IngestResult representing a failed parse. The dispatcher in
- *  @markview/storage relies on parsers never throwing — bad files come back as
+ *  @tether/storage relies on parsers never throwing — bad files come back as
  *  txt with a clear corruption marker so the SPA can still surface them. */
 export function corruptResult(name: string, reason: string): IngestResult {
   console.warn(`[ingest] '${name}' failed to parse:`, reason);
@@ -72,7 +72,7 @@ export function corruptResult(name: string, reason: string): IngestResult {
 }
 
 /** Collapse blank-line runs and trim trailing whitespace per line. Same shape
- *  as `asParagraphs` in @markview/storage's ingest.ts — kept private to each
+ *  as `asParagraphs` in @tether/storage's ingest.ts — kept private to each
  *  package so neither has to import the other for one helper. */
 export function asParagraphs(raw: string): string {
   return raw

@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 
-// useVault — Solid hook over @markview/storage's VaultStore.
+// useVault — Solid hook over @tether/storage's VaultStore.
 //
 // Returns reactive accessors driven by the store's subscribe() callback. The
 // store itself stays UI-agnostic; this hook is the Solid translation of the
@@ -30,7 +30,7 @@ import {
   reconnectVaultDir,
   type VaultDoc,
   type VaultDirHandle,
-} from "@markview/storage";
+} from "@tether/storage";
 
 export interface IngestReport {
   ingested: number;
@@ -200,7 +200,7 @@ export function useVault(opts: UseVaultOptions = {}) {
     try {
       const handle = await requestVaultDir();
       setVaultDir(handle);
-      // TODO(storage): once `@markview/storage` exposes a "scan and ingest a
+      // TODO(storage): once `@tether/storage` exposes a "scan and ingest a
       // FSAccess directory" helper, fan out from here. For v1 we just
       // remember the handle so writes can land back to disk later.
       showToast(`Vault folder set: ${handle.name}`);

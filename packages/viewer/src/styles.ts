@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 
-// styles.ts — Shadow-DOM CSS for <markview-doc>.
+// styles.ts — Shadow-DOM CSS for <tether-doc>.
 //
 // Returns a single <style> string for injection into the open shadow root.
 // Uses CSS variables under the `--mv-*` namespace, but every var has a
@@ -8,35 +8,35 @@
 // page that has zero design tokens.
 //
 // Light theme is exposed via `:host([theme="light"])` so consumers can flip it
-// declaratively (`<markview-doc theme="light">`). Auto-detect via
+// declaratively (`<tether-doc theme="light">`). Auto-detect via
 // `prefers-color-scheme` lives inside the element class, not here, because
 // shadow CSS @media queries can't read host attributes back-and-forth.
 //
-// CSS is stored pre-minified to keep dist/markview-doc.js under the 50 KB
+// CSS is stored pre-minified to keep dist/tether-doc.js under the 50 KB
 // budget. The structure: `:host` (dark default), `:host([theme="light"])`
 // (light overrides), then the `.mv-root` typography + element selectors.
 
 const CSS =
   ':host{display:block;' +
-  '--mv-bg:var(--markview-bg,#0b0c10);--mv-fg:var(--markview-fg,#e4e4e7);--mv-fg-dim:var(--markview-fg-dim,#a1a1aa);' +
-  '--mv-accent:var(--markview-accent,#a78bfa);--mv-accent-2:var(--markview-accent-2,#67e8f9);' +
-  '--mv-border:var(--markview-border,rgba(167,139,250,.22));' +
-  '--mv-code-bg:var(--markview-code-bg,#16181d);--mv-code-fg:var(--markview-code-fg,#e4e4e7);' +
-  '--mv-quote-fg:var(--markview-quote-fg,#c4b5fd);--mv-link:var(--markview-link,#67e8f9);' +
-  '--mv-wikilink-bg:var(--markview-wikilink-bg,rgba(167,139,250,.14));' +
-  '--mv-wikilink-fg:var(--markview-wikilink-fg,#c4b5fd);' +
+  '--mv-bg:var(--tether-bg,#0b0c10);--mv-fg:var(--tether-fg,#e4e4e7);--mv-fg-dim:var(--tether-fg-dim,#a1a1aa);' +
+  '--mv-accent:var(--tether-accent,#a78bfa);--mv-accent-2:var(--tether-accent-2,#67e8f9);' +
+  '--mv-border:var(--tether-border,rgba(167,139,250,.22));' +
+  '--mv-code-bg:var(--tether-code-bg,#16181d);--mv-code-fg:var(--tether-code-fg,#e4e4e7);' +
+  '--mv-quote-fg:var(--tether-quote-fg,#c4b5fd);--mv-link:var(--tether-link,#67e8f9);' +
+  '--mv-wikilink-bg:var(--tether-wikilink-bg,rgba(167,139,250,.14));' +
+  '--mv-wikilink-fg:var(--tether-wikilink-fg,#c4b5fd);' +
   '--mv-chip-bg:rgba(167,139,250,.12);--mv-chip-border:rgba(167,139,250,.30);' +
-  "--mv-font:var(--markview-font,-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Roboto,sans-serif);" +
-  "--mv-mono:var(--markview-mono,ui-monospace,SFMono-Regular,Menlo,Monaco,'Cascadia Mono',monospace);" +
+  "--mv-font:var(--tether-font,-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Roboto,sans-serif);" +
+  "--mv-mono:var(--tether-mono,ui-monospace,SFMono-Regular,Menlo,Monaco,'Cascadia Mono',monospace);" +
   'font-family:var(--mv-font);color:var(--mv-fg);background:transparent;line-height:1.65}' +
   ':host([theme="light"]){' +
-  '--mv-bg:var(--markview-bg,#fff);--mv-fg:var(--markview-fg,#18181b);--mv-fg-dim:var(--markview-fg-dim,#52525b);' +
-  '--mv-accent:var(--markview-accent,#7c3aed);--mv-accent-2:var(--markview-accent-2,#06b6d4);' +
-  '--mv-border:var(--markview-border,rgba(124,58,237,.18));' +
-  '--mv-code-bg:var(--markview-code-bg,#f4f4f5);--mv-code-fg:var(--markview-code-fg,#18181b);' +
-  '--mv-quote-fg:var(--markview-quote-fg,#6d28d9);--mv-link:var(--markview-link,#0891b2);' +
-  '--mv-wikilink-bg:var(--markview-wikilink-bg,rgba(124,58,237,.10));' +
-  '--mv-wikilink-fg:var(--markview-wikilink-fg,#6d28d9);' +
+  '--mv-bg:var(--tether-bg,#fff);--mv-fg:var(--tether-fg,#18181b);--mv-fg-dim:var(--tether-fg-dim,#52525b);' +
+  '--mv-accent:var(--tether-accent,#7c3aed);--mv-accent-2:var(--tether-accent-2,#06b6d4);' +
+  '--mv-border:var(--tether-border,rgba(124,58,237,.18));' +
+  '--mv-code-bg:var(--tether-code-bg,#f4f4f5);--mv-code-fg:var(--tether-code-fg,#18181b);' +
+  '--mv-quote-fg:var(--tether-quote-fg,#6d28d9);--mv-link:var(--tether-link,#0891b2);' +
+  '--mv-wikilink-bg:var(--tether-wikilink-bg,rgba(124,58,237,.10));' +
+  '--mv-wikilink-fg:var(--tether-wikilink-fg,#6d28d9);' +
   '--mv-chip-bg:rgba(124,58,237,.08);--mv-chip-border:rgba(124,58,237,.22)}' +
   ':host([hidden]){display:none}' +
   '.mv-root{font-family:var(--mv-font);color:var(--mv-fg);font-size:15px}' +

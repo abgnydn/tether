@@ -27,7 +27,7 @@ let tmpDir: string;
 let logPath: string;
 
 beforeEach(() => {
-  tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "markview-audit-health-"));
+  tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "tether-audit-health-"));
   logPath = path.join(tmpDir, "audit.log.jsonl");
 });
 

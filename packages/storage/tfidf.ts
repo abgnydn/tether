@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 
-// markview-brain v2 — CPU TF-IDF index (v1 fallback search).
+// tether-brain v2 — CPU TF-IDF index (v1 fallback search).
 //
 // Used until Prometheus's WGSL `tfidfSpMV` kernel ships. Persists vocab + raw
 // postings into Dexie so a page reload can search without re-tokenizing the
@@ -16,7 +16,7 @@ import type { TfidfPosting, TfidfVocab, VaultDoc } from './schema';
 // Minimal English stopword set, mirroring the old impl. Turkish stopwords are
 // omitted on purpose — tokens like "ve" or "bir" survive but get aggressively
 // punished by IDF in a Turkish-heavy corpus, so the impact is small. A full
-// multilingual list lives in the future `@markview/ingest` lang module.
+// multilingual list lives in the future `@tether/ingest` lang module.
 const STOP = new Set([
   'a','an','and','are','as','at','be','but','by','can','could','did','do','does',
   'for','from','had','has','have','he','her','him','his','how','i','if','in','is',

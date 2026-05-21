@@ -7,7 +7,7 @@
 // opens the markdown modal.
 //
 // Drag-drop wraps the whole experience: any file dropped anywhere on the
-// page goes through `parseFiles()` from @markview/storage and lands in the
+// page goes through `parseFiles()` from @tether/storage and lands in the
 // orbit + Dexie.
 //
 // Empty state: an FSAccess "pick a folder" CTA + drop hint. Once the user
@@ -15,7 +15,7 @@
 // must come from a click handler.
 
 import { Show, createSignal, createMemo, onCleanup, onMount } from "solid-js";
-import { isIngestable, INGEST_ACCEPT, seedDemo, type VaultDoc } from "@markview/storage";
+import { isIngestable, INGEST_ACCEPT, seedDemo, type VaultDoc } from "@tether/storage";
 import { VaultOrbit } from "./VaultOrbit";
 import { VaultModal } from "./VaultModal";
 import { VaultTopbar, type VaultStats } from "./VaultTopbar";

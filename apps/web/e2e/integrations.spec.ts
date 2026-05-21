@@ -37,7 +37,7 @@ test.describe("Iris integrations wizard — happy paths", () => {
     // Reset wizard progress so each test starts at step 1.
     await page.addInitScript(() => {
       try {
-        localStorage.removeItem("markview:setup-progress");
+        localStorage.removeItem("tether:setup-progress");
       } catch {
         /* ignore */
       }
@@ -152,7 +152,7 @@ test.describe("Iris integrations wizard — happy paths", () => {
             contentType: "application/json",
             body: JSON.stringify({
               state: "complete",
-              email: "iris@markview.app",
+              email: "iris@tether.dev",
             }),
           });
         }
@@ -221,7 +221,7 @@ const STATUS_CONFIGURED = {
   gmail: {
     configured: true,
     tool_count: 10,
-    email: "iris@markview.app",
+    email: "iris@tether.dev",
   },
   next_steps: [],
 };
@@ -276,7 +276,7 @@ test.describe("Iris test-connection — happy paths", () => {
           contentType: "application/json",
           body: JSON.stringify({
             ok: true,
-            email: "iris@markview.app",
+            email: "iris@tether.dev",
           }),
         });
       }
@@ -294,6 +294,6 @@ test.describe("Iris test-connection — happy paths", () => {
     ).toBeVisible({ timeout: 5_000 });
     await expect(
       page.getByTestId("iris-test-connection-ok-gmail")
-    ).toContainText(/iris@markview\.app/);
+    ).toContainText(/iris@tether\.app/);
   });
 });

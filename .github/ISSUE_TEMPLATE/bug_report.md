@@ -27,7 +27,7 @@ labels: ["bug", "triage"]
 
 ## Environment
 
-- markview-brain version / commit:
+- tether-brain version / commit:
 - OS + version: <!-- macOS 14.5 / Ubuntu 24.04 / Windows 11 23H2 -->
 - Browser + version: <!-- Chrome 132 / Safari TP 192 / Firefox Nightly -->
 - Bun version (`bun --version`): <!-- if dev/build issue -->

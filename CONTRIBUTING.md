@@ -1,6 +1,6 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 
-# Contributing to markview-brain
+# Contributing to tether-brain
 
 Thanks for showing up. Keep PRs small and the diff focused — easier review, faster merge.
 

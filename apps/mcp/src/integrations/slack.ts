@@ -2,7 +2,7 @@
 
 /**
  * SlackIntegration — wraps `korotovsky/slack-mcp-server` as a child stdio MCP
- * process under the markview-brain umbrella.
+ * process under the tether-brain umbrella.
  *
  * MANUAL SETUP (one-time, before this integration works):
  *   1. Choose an auth mode in korotovsky's docs:
@@ -19,10 +19,10 @@
  *      download:
  *           npx -y korotovsky/slack-mcp-server --help
  *   3. (Optional) If you've installed the binary yourself (e.g. via `bun add
- *      -g`), point markview-brain at it:
+ *      -g`), point tether-brain at it:
  *           export SLACK_MCP_PATH="/abs/path/to/slack-mcp-server"
  *      Otherwise we shell out to `npx -y korotovsky/slack-mcp-server`.
- *   4. Boot markview-brain — Slack tools appear under `slack.*` once the
+ *   4. Boot tether-brain — Slack tools appear under `slack.*` once the
  *      child process completes its handshake (~1–3s).
  *
  * Veil sensitivity defaults (per `_pantheon/iris.md` Rules):

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 // Workspace registry sync — pushes the SPA's WorkspacesManager state to the
-// MCP server's `~/.markview-brain/workspaces.json` so the server can resolve
+// MCP server's `~/.tether-brain/workspaces.json` so the server can resolve
 // `X-Workspace-Id` headers to the right vaultPath.
 //
 // One subscription per process: registered on first call to
@@ -13,7 +13,7 @@
 // The next mutation retries automatically. On first mount we ALSO push once
 // so the server learns the registry without waiting for a user action.
 
-import { getWorkspacesManager } from "@markview/storage";
+import { getWorkspacesManager } from "@tether/storage";
 import { isMcpReachable } from "./api";
 
 let started = false;

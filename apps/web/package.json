@@ -1,5 +1,5 @@
 {
-  "name": "@markview/web",
+  "name": "@tether/web",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -25,12 +25,12 @@
     "yjs": "^13.6.20"
   },
   "devDependencies": {
-    "@markview/core": "workspace:*",
-    "@markview/ingest": "workspace:*",
-    "@markview/kernels": "workspace:*",
-    "@markview/storage": "workspace:*",
-    "@markview/veil": "workspace:*",
-    "@markview/viewer": "workspace:*",
+    "@tether/core": "workspace:*",
+    "@tether/ingest": "workspace:*",
+    "@tether/kernels": "workspace:*",
+    "@tether/storage": "workspace:*",
+    "@tether/veil": "workspace:*",
+    "@tether/viewer": "workspace:*",
     "@playwright/test": "^1.49.0",
     "@types/jspdf": "^2.0.0",
     "@types/three": "^0.171.0",

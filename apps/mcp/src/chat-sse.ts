@@ -34,8 +34,8 @@ import type { Context } from "hono";
 import type { BrainAgentSupervisor, AgentEvent } from "./brain-agent.ts";
 import type { AuditLog } from "./audit.ts";
 import { truncateForAudit } from "./audit.ts";
-import { routeMessage, VeilRoutingError } from "@markview/veil";
-import type { Ctx as VeilCtx, Msg as VeilMsg } from "@markview/veil";
+import { routeMessage, VeilRoutingError } from "@tether/veil";
+import type { Ctx as VeilCtx, Msg as VeilMsg } from "@tether/veil";
 
 export interface ChatSseOptions {
   supervisor: BrainAgentSupervisor;

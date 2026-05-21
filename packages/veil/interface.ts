@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: Apache-2.0
 
-// Veil — pluggable backend interface (markview-brain v2)
+// Veil — pluggable backend interface (tether-brain v2)
 //
 // One TypeScript surface, every adapter implements it. The router programs
-// against this and only this. See ~/markview-brain-v2/veil/VEIL.md §1 for the
+// against this and only this. See ~/tether-brain-v2/veil/VEIL.md §1 for the
 // canonical spec; this file is the code mirror of that contract.
 //
 // Hard invariants (enforced in adapter constructors / router, NOT at call sites):

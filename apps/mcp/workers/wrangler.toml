@@ -1,4 +1,4 @@
-# markview-brain — Cloudflare Workers config
+# tether-brain — Cloudflare Workers config
 # --------------------------------------------------------------
 # This file is intentionally separate from the scaffold-root
 # `wrangler.toml`. The root config drives Pages (the SPA build).
@@ -17,22 +17,22 @@
 # ---------------------------------------------------------------
 # Provisioning checklist (one-time, before first deploy):
 #
-#   wrangler r2 bucket create markview-shares
-#   wrangler r2 bucket create markview-shares-preview
+#   wrangler r2 bucket create tether-shares
+#   wrangler r2 bucket create tether-shares-preview
 #   wrangler kv:namespace create SHARE_KV          # → copy id below
 #   wrangler kv:namespace create SHARE_KV --preview # → copy preview_id below
 #
 # Then replace the two `id =` lines marked TODO and commit.
 # ---------------------------------------------------------------
 
-name = "markview-share"  # default; overridden by [env.*] below
+name = "tether-share"  # default; overridden by [env.*] below
 compatibility_date = "2026-04-01"
 compatibility_flags = ["nodejs_compat"]
 account_id = "41e136d9f4de064bed69b0e1c07ba984"
 
 # ---------------- share worker ----------------
 [env.share]
-name = "markview-share"
+name = "tether-share"
 main = "share.ts"
 # Custom domains aren't in this account yet; use workers.dev for the
 # preview deploy. Re-enable routes once zones are transferred / DNS is wired.
@@ -45,7 +45,7 @@ preview_id = "2a011ee67f704a3a980690c8b2ddae8f"
 
 # ---------------- yjs signaling worker ----------------
 [env.yjs]
-name = "markview-yjs"
+name = "tether-yjs"
 main = "yjs-room.ts"
 # Custom domains aren't in this account; using workers.dev for preview.
 workers_dev = true

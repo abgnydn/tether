@@ -2,7 +2,7 @@
 
 # SPDX-License-Identifier: Apache-2.0
 
-# markview-brain — /uninstall
+# tether-brain — /uninstall
 # Hestia: bank the hearth. Default keeps the audit log; --purge removes it.
 
 set -eu
@@ -15,7 +15,7 @@ for arg in "$@"; do
     -y|--yes)               ASSUME_YES=1 ;;
     --help|-h)
       cat <<USAGE
-markview-brain uninstall
+tether-brain uninstall
 
   (default)        unload service, remove binary; KEEP audit.log + config
   --purge          also delete the audit log
@@ -25,12 +25,12 @@ USAGE
   esac
 done
 
-INSTALL_ROOT="$HOME/.markview-brain"
+INSTALL_ROOT="$HOME/.tether-brain"
 BIN_DIR="$INSTALL_ROOT/bin"
 
 case "$(uname -s)" in
   Darwin)
-    PLIST="$HOME/Library/LaunchAgents/com.markview.brain.plist"
+    PLIST="$HOME/Library/LaunchAgents/com.tether.brain.plist"
     if [ -f "$PLIST" ]; then
       launchctl bootout "gui/$(id -u)" "$PLIST" 2>/dev/null || true
       rm -f "$PLIST"
@@ -38,9 +38,9 @@ case "$(uname -s)" in
     fi
     ;;
   Linux)
-    UNIT="$HOME/.config/systemd/user/markview-brain.service"
+    UNIT="$HOME/.config/systemd/user/tether-brain.service"
     if [ -f "$UNIT" ]; then
-      systemctl --user disable --now markview-brain.service 2>/dev/null || true
+      systemctl --user disable --now tether-brain.service 2>/dev/null || true
       systemctl --user daemon-reload 2>/dev/null || true
       rm -f "$UNIT"
       printf ' disabled systemd unit: %s\n' "$UNIT"

@@ -95,7 +95,7 @@ describe("BrainAgentSupervisor", () => {
     // Instead we use waitForAlive which only checks the `alive` flag.
     let spawnedProc: FakeProc | null = null;
     const sup = new BrainAgentSupervisor({
-      personaPath: "/tmp/markview-brain-test-persona.md",
+      personaPath: "/tmp/tether-brain-test-persona.md",
       cwd: "/tmp",
       spawnFn: (() => {
         spawnedProc = makeFakeProc({
@@ -132,7 +132,7 @@ describe("BrainAgentSupervisor", () => {
     // (This test exercises only the agent — the SSE-tier badge is in
     // chat-sse.ts. Here we assert the supervisor's own event order.)
     const sup = new BrainAgentSupervisor({
-      personaPath: "/tmp/markview-brain-test-persona.md",
+      personaPath: "/tmp/tether-brain-test-persona.md",
       cwd: "/tmp",
       spawnFn: (() =>
         makeFakeProc({
@@ -199,7 +199,7 @@ describe("BrainAgentSupervisor", () => {
 
   it("propagates a final error event when the result is_error", async () => {
     const sup = new BrainAgentSupervisor({
-      personaPath: "/tmp/markview-brain-test-persona.md",
+      personaPath: "/tmp/tether-brain-test-persona.md",
       cwd: "/tmp",
       spawnFn: (() =>
         makeFakeProc({

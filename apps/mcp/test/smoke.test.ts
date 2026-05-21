@@ -15,7 +15,7 @@ import * as os from "node:os";
 const VAULT_PATH = process.env.VAULT_PATH ?? path.join(os.homedir(), "brain");
 const PORT = 5418; // distinct from dev :5417 so smoke runs alongside dev
 // v2 durable JSONL — Spawn 7 renamed `audit.log` → `audit.log.jsonl`.
-const AUDIT_PATH = path.join(os.homedir(), ".markview-brain", "audit.log.jsonl");
+const AUDIT_PATH = path.join(os.homedir(), ".tether-brain", "audit.log.jsonl");
 
 let server: { kill: () => void } | null = null;
 
@@ -64,7 +64,7 @@ describe("mcp smoke", () => {
     const r = await fetch(`http://localhost:${PORT}/health`);
     const body = (await r.json()) as { ok: boolean; tools: number };
     expect(body.ok).toBe(true);
-    // OLD MarkView surface = 24: 13 read + 6 write + 5 analyze/export (this
+    // OLD Tether surface = 24: 13 read + 6 write + 5 analyze/export (this
     // stream brings the count from 19 → 24). The current `index.ts` also
     // registers 7 sessions/temple/Bash tools owned by a parallel stream, so
     // total surface is ≥ 24.

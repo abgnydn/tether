@@ -2,7 +2,7 @@
 
 // csv → markdown table.
 //
-// Hand-rolled parser. The OLD MarkView shipped a fenced-csv codeblock; v2
+// Hand-rolled parser. The OLD Tether shipped a fenced-csv codeblock; v2
 // upgrades to a real GFM pipe-table so the orbit's note viewer renders rows
 // without a separate codeblock-to-table step.
 //

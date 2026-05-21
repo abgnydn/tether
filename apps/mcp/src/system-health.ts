@@ -464,7 +464,7 @@ export async function probeEmbeddingModelLoaded(): Promise<HealthCheck> {
 // ---------------------------------------------------------------------------
 // Probes 7 + 8 — integrations_slack / integrations_gmail
 //
-// Reads `~/.markview-brain/integrations.json`. Three states per integration:
+// Reads `~/.tether-brain/integrations.json`. Three states per integration:
 //   - 'none' — not configured
 //   - 'ok'   — configured AND last successful call <24h ago
 //   - 'warn' — configured but stale (>=24h) or last error
@@ -475,7 +475,7 @@ export async function probeEmbeddingModelLoaded(): Promise<HealthCheck> {
 
 const INTEGRATIONS_FILE = path.join(
   os.homedir(),
-  ".markview-brain",
+  ".tether-brain",
   "integrations.json",
 );
 
@@ -655,7 +655,7 @@ export function createSystemHealthRouter(opts: SystemHealthOptions): Hono {
   app.get("/", async (c) => {
     if (!isAllowedOrigin(c)) {
       return c.json(
-        { error: "same-origin required (markview MCP is local-only)" },
+        { error: "same-origin required (tether MCP is local-only)" },
         403,
       );
     }

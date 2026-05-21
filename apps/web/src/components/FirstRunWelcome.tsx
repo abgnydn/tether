@@ -10,11 +10,11 @@
 // Skip via `?skip-welcome=1`. Shows once per browser profile.
 
 import { Show, createSignal, onMount } from "solid-js";
-import { requestVaultDir } from "@markview/storage";
+import { requestVaultDir } from "@tether/storage";
 
-const FLAG_KEY = "markview.firstRunCompleted";
-const SETUP_LINE_MAC_LINUX = "curl markview.app/setup | bash";
-const SETUP_LINE_WINDOWS = "irm markview.app/setup.ps1 | iex";
+const FLAG_KEY = "tether.firstRunCompleted";
+const SETUP_LINE_MAC_LINUX = "curl tether.dev/setup | bash";
+const SETUP_LINE_WINDOWS = "irm tether.dev/setup.ps1 | iex";
 
 function detectShellLine(): string {
   if (typeof navigator === "undefined") return SETUP_LINE_MAC_LINUX;
@@ -137,9 +137,9 @@ export default function FirstRunWelcome(props: FirstRunWelcomeProps = {}) {
                 </button>
               </div>
               <p class="hestia-welcome__hint">
-                Installs to <code>~/.markview-brain/</code>. Uninstall any time:
+                Installs to <code>~/.tether-brain/</code>. Uninstall any time:
                 <br />
-                <code>curl markview.app/setup | bash -s -- --uninstall</code>
+                <code>curl tether.dev/setup | bash -s -- --uninstall</code>
               </p>
               <div class="hestia-welcome__row">
                 <button

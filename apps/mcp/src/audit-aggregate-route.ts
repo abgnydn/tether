@@ -65,7 +65,7 @@ function isAllowedOrigin(c: Context): boolean {
 
 function denyOrigin(c: Context): Response {
   return c.json(
-    { ok: false, error: "same-origin required (markview MCP is local-only)" },
+    { ok: false, error: "same-origin required (tether MCP is local-only)" },
     403,
   );
 }

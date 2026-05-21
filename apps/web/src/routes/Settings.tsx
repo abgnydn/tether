@@ -24,7 +24,7 @@ import {
   reconnectVaultDir,
   requestVaultDir,
   revokeVaultDir,
-} from "@markview/storage";
+} from "@tether/storage";
 import AuditLog from "../components/AuditLog";
 import IntegrationsSetupWizard, {
   type Flow as CommsFlow,
@@ -42,7 +42,7 @@ const Placeholder: Component = () => (
 
 const ZeroTVMCard = lazy<Component>(async () => {
   try {
-    const mod = (await import("@markview/veil")) as Record<string, unknown>;
+    const mod = (await import("@tether/veil")) as Record<string, unknown>;
     const ctor = (mod.ZeroTVMCard ?? mod.default) as Component | undefined;
     if (typeof ctor === "function") {
       return { default: ctor };
@@ -115,7 +115,7 @@ function SetupLine() {
       ? (navigator.userAgent || "").toLowerCase()
       : "";
   const isWin = ua.includes("windows");
-  return isWin ? "irm markview.app/setup.ps1 | iex" : "curl markview.app/setup | bash";
+  return isWin ? "irm tether.dev/setup.ps1 | iex" : "curl tether.dev/setup | bash";
 }
 
 export default function Settings() {
@@ -301,7 +301,7 @@ export default function Settings() {
         <section class="hestia-settings__panel" role="tabpanel" data-testid="comms-tab-panel">
           <p class="hestia-settings__copy">
             plug in slack and gmail. tokens stay on your machine —{" "}
-            <code>~/.markview-brain/integrations.json</code> chmod 0600,
+            <code>~/.tether-brain/integrations.json</code> chmod 0600,
             never to localStorage, never to the cloud.
           </p>
           <div class="iris-comms-cards">
@@ -411,33 +411,33 @@ export default function Settings() {
           <p class="hestia-settings__copy">
             One line installs the local server so the brain auto-starts at login.
             <br />
-            installs to <code>~/.markview-brain/</code> — never under <code>~/Documents/</code>.
+            installs to <code>~/.tether-brain/</code> — never under <code>~/Documents/</code>.
           </p>
           <pre class="hestia-settings__cmd"><code>{SetupLine()}</code></pre>
           <p class="hestia-settings__copy">
             uninstall (keeps your audit log):
           </p>
           <pre class="hestia-settings__cmd">
-            <code>curl markview.app/setup | bash -s -- --uninstall</code>
+            <code>curl tether.dev/setup | bash -s -- --uninstall</code>
           </pre>
           <p class="hestia-settings__hint">
             paths it touches:
           </p>
           <ul class="hestia-settings__paths">
             <li>
-              <code>~/.markview-brain/bin/markview-brain</code> — the binary
+              <code>~/.tether-brain/bin/tether-brain</code> — the binary
             </li>
             <li>
-              <code>~/Library/LaunchAgents/com.markview.brain.plist</code> — macOS auto-start
+              <code>~/Library/LaunchAgents/com.tether.brain.plist</code> — macOS auto-start
             </li>
             <li>
-              <code>~/.config/systemd/user/markview-brain.service</code> — Linux auto-start
+              <code>~/.config/systemd/user/tether-brain.service</code> — Linux auto-start
             </li>
             <li>
-              <code>~/.markview-brain/audit.log</code> — every read/write/send
+              <code>~/.tether-brain/audit.log</code> — every read/write/send
             </li>
             <li>
-              <code>~/.markview-brain/setup.log</code> — what the installer did
+              <code>~/.tether-brain/setup.log</code> — what the installer did
             </li>
           </ul>
         </section>

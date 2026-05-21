@@ -42,7 +42,7 @@ case "\$1 \${2:-}" in
     echo "You are logged in as test@example.com"
     exit 0 ;;
   "pages project")
-    echo "Successfully created the 'markview-brain' project."
+    echo "Successfully created the 'tether-brain' project."
     exit 0 ;;
   "r2 bucket")
     echo "Created bucket \$3"

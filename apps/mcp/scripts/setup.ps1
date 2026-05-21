@@ -1,10 +1,10 @@
-# markview-brain - /setup (Windows / pwsh)
+# tether-brain - /setup (Windows / pwsh)
 # Hestia: hearth on Windows. Scheduled Task at logon, binary under
-# %USERPROFILE%\.markview-brain\ (never under Documents).
+# %USERPROFILE%\.tether-brain\ (never under Documents).
 #
-#   irm markview.app/setup.ps1 | iex
-#   irm markview.app/setup.ps1 | iex -- -Uninstall
-#   irm markview.app/setup.ps1 | iex -- -DryRun
+#   irm tether.dev/setup.ps1 | iex
+#   irm tether.dev/setup.ps1 | iex -- -Uninstall
+#   irm tether.dev/setup.ps1 | iex -- -DryRun
 
 param(
   [switch]$Uninstall,
@@ -13,11 +13,11 @@ param(
 
 $ErrorActionPreference = 'Stop'
 
-$InstallRoot = Join-Path $env:USERPROFILE '.markview-brain'
+$InstallRoot = Join-Path $env:USERPROFILE '.tether-brain'
 $BinDir      = Join-Path $InstallRoot 'bin'
 $LogDir      = Join-Path $InstallRoot 'logs'
-$BinPath     = Join-Path $BinDir 'markview-brain.exe'
-$TaskName    = 'markview-brain'
+$BinPath     = Join-Path $BinDir 'tether-brain.exe'
+$TaskName    = 'tether-brain'
 $SetupLog    = Join-Path $InstallRoot 'setup.log'
 
 function Note($msg) { Write-Host " $msg" }
@@ -84,8 +84,8 @@ $scriptDir = if ($PSScriptRoot) { $PSScriptRoot } else { (Get-Location).Path }
 $candidate = Join-Path $scriptDir '..\src\index.ts'
 if (Test-Path $candidate) {
   $repoRoot = (Resolve-Path (Join-Path $scriptDir '..\..\..')).Path
-} elseif (Test-Path (Join-Path $env:USERPROFILE 'markview-brain-v2\scaffold')) {
-  $repoRoot = Join-Path $env:USERPROFILE 'markview-brain-v2\scaffold'
+} elseif (Test-Path (Join-Path $env:USERPROFILE 'tether-brain-v2\scaffold')) {
+  $repoRoot = Join-Path $env:USERPROFILE 'tether-brain-v2\scaffold'
 }
 
 if ($repoRoot) {
@@ -97,7 +97,7 @@ if ($repoRoot) {
   }
   LogEvent "built $BinPath"
 } else {
-  Note "repo not found locally; would fetch standalone exe from markview.app"
+  Note "repo not found locally; would fetch standalone exe from tether.dev"
 }
 
 # 4. register Scheduled Task at logon
@@ -129,7 +129,7 @@ if (-not $DryRun) {
 
 # 6. final hearth message
 Write-Host ""
-Write-Host " hearth lit. brain.markview.app/health is up. talk to me at markview.app."
+Write-Host " hearth lit. brain.tether.dev/health is up. talk to me at tether.dev."
 Write-Host ""
 Write-Host "  install root : $InstallRoot"
 Write-Host "  binary       : $BinPath"
@@ -137,4 +137,4 @@ Write-Host "  task         : $TaskName  (Task Scheduler -> at logon)"
 Write-Host "  audit log    : $InstallRoot\audit.log"
 Write-Host "  setup log    : $SetupLog"
 Write-Host ""
-Write-Host "  uninstall:  irm markview.app/setup.ps1 | iex -- -Uninstall"
+Write-Host "  uninstall:  irm tether.dev/setup.ps1 | iex -- -Uninstall"

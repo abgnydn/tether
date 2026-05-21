@@ -12,12 +12,12 @@
  *     live.
  *   - `summon_temple` is idempotent — we need to know whether the relay
  *     and the loop are already up. PID files at
- *     `~/.markview-brain/run/temple-{relay,loop}.pid` are the source of
+ *     `~/.tether-brain/run/temple-{relay,loop}.pid` are the source of
  *     truth so a server restart doesn't double-spawn.
  *   - On clean shutdown the supervisor SIGTERMs every PID it owns; on a
  *     crash the PID files survive and the next boot reattaches.
  *
- * Layout under ~/.markview-brain/:
+ * Layout under ~/.tether-brain/:
  *   sessions/<pid>/
  *     meta.json         { cwd, initialPrompt, started_at, fifo_path }
  *     <pid>.fifo        named-pipe for send_to_session writes
@@ -38,7 +38,7 @@ import * as path from "node:path";
 import * as os from "node:os";
 
 const HOME = os.homedir();
-const STATE_ROOT = path.join(HOME, ".markview-brain");
+const STATE_ROOT = path.join(HOME, ".tether-brain");
 const SESSIONS_DIR = path.join(STATE_ROOT, "sessions");
 const RUN_DIR = path.join(STATE_ROOT, "run");
 const LOGS_DIR = path.join(STATE_ROOT, "logs");

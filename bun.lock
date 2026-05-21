@@ -3,7 +3,7 @@
   "configVersion": 1,
   "workspaces": {
     "": {
-      "name": "markview-brain-v2",
+      "name": "tether-brain-v2",
       "devDependencies": {
         "@eslint/js": "^9.17.0",
         "@typescript-eslint/eslint-plugin": "^8.18.0",
@@ -15,14 +15,14 @@
       },
     },
     "apps/extension": {
-      "name": "@markview/extension",
+      "name": "@tether/extension",
       "version": "0.0.0",
     },
     "apps/mcp": {
-      "name": "@markview/mcp",
+      "name": "@tether/mcp",
       "version": "0.0.0",
       "dependencies": {
-        "@markview/veil": "workspace:*",
+        "@tether/veil": "workspace:*",
         "aws4fetch": "^1.0.20",
         "gray-matter": "^4.0.3",
         "hono": "^4.6.0",
@@ -30,14 +30,14 @@
       },
       "devDependencies": {
         "@cloudflare/workers-types": "^4.20250424.0",
-        "@markview/core": "workspace:*",
+        "@tether/core": "workspace:*",
         "bun-types": "^1.1.42",
         "typescript": "^5.7.2",
         "wrangler": "^3.90.0",
       },
     },
     "apps/web": {
-      "name": "@markview/web",
+      "name": "@tether/web",
       "version": "0.0.0",
       "dependencies": {
         "@huggingface/transformers": "^3.0.0",
@@ -52,12 +52,12 @@
         "yjs": "^13.6.20",
       },
       "devDependencies": {
-        "@markview/core": "workspace:*",
-        "@markview/ingest": "workspace:*",
-        "@markview/kernels": "workspace:*",
-        "@markview/storage": "workspace:*",
-        "@markview/veil": "workspace:*",
-        "@markview/viewer": "workspace:*",
+        "@tether/core": "workspace:*",
+        "@tether/ingest": "workspace:*",
+        "@tether/kernels": "workspace:*",
+        "@tether/storage": "workspace:*",
+        "@tether/veil": "workspace:*",
+        "@tether/viewer": "workspace:*",
         "@playwright/test": "^1.49.0",
         "@types/jspdf": "^2.0.0",
         "@types/three": "^0.171.0",
@@ -68,17 +68,17 @@
       },
     },
     "packages/core": {
-      "name": "@markview/core",
+      "name": "@tether/core",
       "version": "0.0.0",
       "devDependencies": {
         "typescript": "^5.7.2",
       },
     },
     "packages/ingest": {
-      "name": "@markview/ingest",
+      "name": "@tether/ingest",
       "version": "0.0.0",
       "dependencies": {
-        "@markview/core": "workspace:*",
+        "@tether/core": "workspace:*",
         "jszip": "^3.10.1",
         "mammoth": "^1.12.0",
         "pdfjs-dist": "^5.4.296",
@@ -90,7 +90,7 @@
       },
     },
     "packages/kernels": {
-      "name": "@markview/kernels",
+      "name": "@tether/kernels",
       "version": "0.0.0",
       "devDependencies": {
         "@webgpu/types": "^0.1.51",
@@ -98,12 +98,12 @@
       },
     },
     "packages/storage": {
-      "name": "@markview/storage",
+      "name": "@tether/storage",
       "version": "0.0.0",
       "dependencies": {
-        "@markview/core": "workspace:*",
-        "@markview/ingest": "workspace:*",
-        "@markview/veil": "workspace:*",
+        "@tether/core": "workspace:*",
+        "@tether/ingest": "workspace:*",
+        "@tether/veil": "workspace:*",
         "dexie": "^4.0.10",
         "yjs": "^13.6.20",
       },
@@ -115,10 +115,10 @@
       },
     },
     "packages/veil": {
-      "name": "@markview/veil",
+      "name": "@tether/veil",
       "version": "0.0.0",
       "dependencies": {
-        "@markview/core": "workspace:*",
+        "@tether/core": "workspace:*",
         "jspdf": "^2.5.1",
       },
       "devDependencies": {
@@ -127,10 +127,10 @@
       },
     },
     "packages/viewer": {
-      "name": "@markview/viewer",
+      "name": "@tether/viewer",
       "version": "0.1.0",
       "dependencies": {
-        "@markview/core": "workspace:*",
+        "@tether/core": "workspace:*",
         "marked": "^12.0.0",
       },
       "devDependencies": {
@@ -352,23 +352,23 @@
 
     "@jridgewell/trace-mapping": ["@jridgewell/trace-mapping@0.3.9", "", { "dependencies": { "@jridgewell/resolve-uri": "^3.0.3", "@jridgewell/sourcemap-codec": "^1.4.10" } }, "sha512-3Belt6tdc8bPgAtbcmdtNJlirVoTmEb5e2gC94PnkwEW9jI6CAHUeoG85tjWP5WquqfavoMtMwiG4P926ZKKuQ=="],
 
-    "@markview/core": ["@markview/core@workspace:packages/core"],
+    "@tether/core": ["@tether/core@workspace:packages/core"],
 
-    "@markview/extension": ["@markview/extension@workspace:apps/extension"],
+    "@tether/extension": ["@tether/extension@workspace:apps/extension"],
 
-    "@markview/ingest": ["@markview/ingest@workspace:packages/ingest"],
+    "@tether/ingest": ["@tether/ingest@workspace:packages/ingest"],
 
-    "@markview/kernels": ["@markview/kernels@workspace:packages/kernels"],
+    "@tether/kernels": ["@tether/kernels@workspace:packages/kernels"],
 
-    "@markview/mcp": ["@markview/mcp@workspace:apps/mcp"],
+    "@tether/mcp": ["@tether/mcp@workspace:apps/mcp"],
 
-    "@markview/storage": ["@markview/storage@workspace:packages/storage"],
+    "@tether/storage": ["@tether/storage@workspace:packages/storage"],
 
-    "@markview/veil": ["@markview/veil@workspace:packages/veil"],
+    "@tether/veil": ["@tether/veil@workspace:packages/veil"],
 
-    "@markview/viewer": ["@markview/viewer@workspace:packages/viewer"],
+    "@tether/viewer": ["@tether/viewer@workspace:packages/viewer"],
 
-    "@markview/web": ["@markview/web@workspace:apps/web"],
+    "@tether/web": ["@tether/web@workspace:apps/web"],
 
     "@mlc-ai/web-llm": ["@mlc-ai/web-llm@0.2.82", "", { "dependencies": { "loglevel": "^1.9.1" } }, "sha512-ONhW+28PPVSUI1m0RkJcm7suwc47b65i5b/rTEIADq5I22p1+9uf/CBbDPRkkjj1WJB9s8oFp0ywAW0NY1G6fg=="],
 

@@ -168,7 +168,7 @@ export default function GmailSetupPanel(
 
       <Show when={props.step === 3}>
         <div class="iris-wiz__step-body">
-          <h3 class="iris-wiz__h3">Authorize markview-brain to read your mail</h3>
+          <h3 class="iris-wiz__h3">Authorize tether-brain to read your mail</h3>
           <p class="iris-wiz__copy">
             We start the local Gmail-MCP auth and open Google's consent screen.
             Credentials land at <code>~/.gmail-mcp/credentials.json</code>{" "}

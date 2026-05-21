@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 
-// markview-brain v2 Veil — privacy layer (sensitivity routing + cohort blending + adapters).
+// tether-brain v2 Veil — privacy layer (sensitivity routing + cohort blending + adapters).
 // Per Talos's VEIL.md spec; canonized 2026-04-26 in _pantheon/talos.md.
 
 // Interface + tier algebra + errors

@@ -15,7 +15,7 @@ import {
   buildEmbeddingEdges,
   toEdgeContract,
 } from './use-semantic-edges';
-import type { VaultDoc } from '@markview/storage';
+import type { VaultDoc } from '@tether/storage';
 
 function mkDoc(id: string, title: string, content: string): VaultDoc {
   return {

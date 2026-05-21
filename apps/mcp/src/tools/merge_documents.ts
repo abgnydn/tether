@@ -20,7 +20,7 @@
  * merge rules are clearest for two — N>2 falls back to "first wins,
  * tags unioned, sensitivity escalated to the max").
  *
- * Source files go to `~/.markview-brain/trash/` with the same `.meta.json`
+ * Source files go to `~/.tether-brain/trash/` with the same `.meta.json`
  * sidecar that `delete_document` writes — same recovery surface.
  */
 import * as fs from "node:fs";

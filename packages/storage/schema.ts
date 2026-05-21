@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 
-// markview-brain v2 — storage schema (Hephaestus / forge-stream).
+// tether-brain v2 — storage schema (Hephaestus / forge-stream).
 //
 // Pure-type module. No runtime dependencies — Solid components, the Dexie DB,
 // the Yjs binding, and the WGSL search kernels (Prometheus's stream) all import
@@ -38,7 +38,7 @@ export interface VaultFrontmatter {
     | 'daily'
     | 'person'
     | 'note'
-    // Brain Hub-specific values that flow in from old markview imports.
+    // Brain Hub-specific values that flow in from old tether imports.
     | 'claude-session'
     | 'agent';
   tags?: string[];

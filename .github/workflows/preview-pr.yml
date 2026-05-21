@@ -2,7 +2,7 @@
 #
 # Preview deploys for pull requests.
 #
-# Single project: markview-app.
+# Single project: tether-app.
 #
 # Required secrets (same as deploy-prod.yml):
 #   - CLOUDFLARE_API_TOKEN
@@ -20,7 +20,7 @@ concurrency:
 
 jobs:
   preview:
-    name: deploy preview → markview-app
+    name: deploy preview → tether-app
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
@@ -45,7 +45,7 @@ jobs:
         run: bun run build
 
       - name: Build webcomponent dist (for bundle budget)
-        run: bun --filter @markview/viewer build
+        run: bun --filter @tether/viewer build
 
       # Advisory only — exit 0 always so a 1-byte drift never blocks a PR.
       # Enforcement happens in deploy-prod.yml (without --report-only) so the
@@ -54,13 +54,13 @@ jobs:
         run: bun run scripts/check-bundle-size.mjs --report-only > bundle-report.md
         continue-on-error: true
 
-      - name: Deploy preview to Cloudflare Pages (markview-app)
+      - name: Deploy preview to Cloudflare Pages (tether-app)
         id: deploy
         uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy apps/web/dist --project-name=markview-app --branch=${{ github.head_ref }}
+          command: pages deploy apps/web/dist --project-name=tether-app --branch=${{ github.head_ref }}
 
       - name: Comment preview URL on PR
         uses: actions/github-script@v7
@@ -68,11 +68,11 @@ jobs:
           DEPLOY_URL: ${{ steps.deploy.outputs.deployment-url }}
         with:
           script: |
-            const marker = '<!-- markview-preview-url -->';
+            const marker = '<!-- tether-preview-url -->';
             const url = process.env.DEPLOY_URL || '(deploy URL not captured)';
             const body = [
               marker,
-              '**Preview deploy ready** (markview-app)',
+              '**Preview deploy ready** (tether-app)',
               '',
               `- URL: ${url}`,
               `- Branch: \`${context.payload.pull_request.head.ref}\``,
@@ -109,7 +109,7 @@ jobs:
         with:
           script: |
             const fs = require('fs');
-            const marker = '<!-- markview-bundle-sizes -->';
+            const marker = '<!-- tether-bundle-sizes -->';
             let report = '';
             try {
               report = fs.readFileSync('bundle-report.md', 'utf8');

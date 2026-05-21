@@ -1,9 +1,9 @@
 # SPDX-License-Identifier: Apache-2.0
 #
-# Cloudflare Workers deploy for markview-brain v2.
+# Cloudflare Workers deploy for tether-brain v2.
 #
 # Two jobs ship two Workers from `apps/mcp/workers/`:
-#   - share  → share.markview.app  (read-only /share/:id renderer, R2 + KV)
+#   - share  → share.tether.dev  (read-only /share/:id renderer, R2 + KV)
 #   - yjs    → yjs signaling Durable Object (no public HTTP surface)
 #
 # Required GitHub secrets:
@@ -61,7 +61,7 @@ jobs:
         run: bun install --frozen-lockfile
 
       - name: Typecheck workers
-        run: bun --filter "@markview/mcp" typecheck
+        run: bun --filter "@tether/mcp" typecheck
 
       - name: Test share worker
         run: bun test apps/mcp/workers/share.test.ts
@@ -78,10 +78,10 @@ jobs:
       # (route regex only matches /share/:id, everything else returns 404).
       # We assert the origin is reachable AND not 5xx — a 404 at "/" is
       # the expected healthy response, a 5xx means the Worker crashed.
-      - name: Smoke test share.markview.app
+      - name: Smoke test share.tether.dev
         run: |
-          code=$(curl -fsS -o /dev/null -w "%{http_code}" --max-time 10 "https://share.markview.app/" || echo "000")
-          echo "share.markview.app/ → HTTP $code"
+          code=$(curl -fsS -o /dev/null -w "%{http_code}" --max-time 10 "https://share.tether.dev/" || echo "000")
+          echo "share.tether.dev/ → HTTP $code"
           if [[ "$code" =~ ^5 ]] || [[ "$code" == "000" ]]; then
             echo "::error::share Worker returned $code — deploy is unhealthy"
             exit 1

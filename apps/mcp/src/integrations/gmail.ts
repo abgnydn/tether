@@ -2,14 +2,14 @@
 
 /**
  * GmailIntegration — wraps `GongRzhe/Gmail-MCP-Server` as a child stdio MCP
- * process under the markview-brain umbrella.
+ * process under the tether-brain umbrella.
  *
  * MANUAL SETUP (one-time, before this integration works):
  *   1. Create a Google Cloud project and enable the Gmail API.
  *   2. Configure OAuth consent + create a Desktop OAuth client. Download
  *      the JSON to:
  *           ~/.gmail-mcp/gcp-oauth.keys.json
- *      (Gmail-MCP-Server's standard path. Markview-brain never reads this
+ *      (Gmail-MCP-Server's standard path. Tether-brain never reads this
  *      file. The child server reads it, runs the OAuth flow on first launch,
  *      and writes a refresh token to `~/.gmail-mcp/credentials.json`.)
  *   3. Run the OAuth flow ONCE so credentials.json exists:
@@ -19,10 +19,10 @@
  *   4. (Optional) If you want a different binary path, set:
  *           export GMAIL_MCP_PATH="/abs/path/to/gmail-mcp-server"
  *      Otherwise we shell out to `npx -y @gongrzhe/server-gmail-autoauth-mcp`.
- *   5. Boot markview-brain — Gmail tools appear under `mail.*` once the
+ *   5. Boot tether-brain — Gmail tools appear under `mail.*` once the
  *      child completes its handshake (~1–3s).
  *
- * Credentials never touch markview-brain. They live in `~/.gmail-mcp/`.
+ * Credentials never touch tether-brain. They live in `~/.gmail-mcp/`.
  *
  * Veil sensitivity defaults:
  *   - Inbox messages → `private` (force cohort-blend before any remote LLM).

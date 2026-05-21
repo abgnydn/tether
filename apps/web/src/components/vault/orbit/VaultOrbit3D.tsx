@@ -18,7 +18,7 @@
 
 import { onCleanup, onMount, createEffect, createSignal, Show } from "solid-js";
 import * as THREE from "three";
-import type { VaultDoc } from "@markview/storage";
+import type { VaultDoc } from "@tether/storage";
 import { buildEdges } from "../vaultLinks";
 import { createOrbitScene, disposeOrbitScene } from "./scene";
 import { CameraRig } from "./camera-rig";

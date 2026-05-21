@@ -127,7 +127,7 @@ beforeAll(async () => {
   tmpAudit = path.join(tmpVault, "audit.log");
   auditLog = new AuditLog(tmpAudit);
   policy = new PathPolicy({
-    allow: [`${tmpVault}/**`, `${os.homedir()}/.markview-brain/**`],
+    allow: [`${tmpVault}/**`, `${os.homedir()}/.tether-brain/**`],
     deny: [],
   });
 });
@@ -227,7 +227,7 @@ describe("analyze_reading_level", () => {
       [
         "# Topic",
         "",
-        "Markview brain stores notes in markdown files. Markdown supports headings, links, and code.",
+        "Tether brain stores notes in markdown files. Markdown supports headings, links, and code.",
         "Word frequency reveals what topics a document leans on.",
       ].join("\n")
     );
@@ -253,7 +253,7 @@ describe("analyze_reading_level", () => {
     expect(Array.isArray(body.wordFrequency)).toBe(true);
     expect(body.wordFrequency.length).toBeGreaterThan(0);
     expect(typeof body.level).toBe("string");
-    // markdown / markview are both seeded and non-stopword.
+    // markdown / tether are both seeded and non-stopword.
     const words = body.wordFrequency.map((e) => e.word);
     expect(words).toContain("markdown");
   });
@@ -484,15 +484,15 @@ describe("share_document", () => {
       docPathHash: string;
     }>(res);
     expect(body.id).toMatch(/^[A-Za-z0-9]{12}$/);
-    expect(body.url).toBe(`https://markview.app/share/${body.id}`);
-    expect(body.bucket).toBe("markview-shares");
+    expect(body.url).toBe(`https://tether.dev/share/${body.id}`);
+    expect(body.bucket).toBe("tether-shares");
     expect(body.docPathHash).toMatch(/^sha256:/);
     expect(body.bytes).toBeGreaterThan(0);
 
     expect(r2Captures.length).toBe(1);
     const cap = r2Captures[0]!;
     expect(cap.method).toBe("PUT");
-    expect(cap.url).toContain("markview-shares");
+    expect(cap.url).toContain("tether-shares");
     expect(cap.url).toContain(body.id);
     // aws4fetch sets Authorization with sigv4 HMAC.
     const authHeader = cap.headers["authorization"] ?? "";

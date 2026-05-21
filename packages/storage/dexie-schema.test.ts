@@ -24,7 +24,7 @@ afterEach(() => {
   _resetDBForTests();
 });
 
-describe('MarkviewDB current schema', () => {
+describe('TetherDB current schema', () => {
   it('exposes the canonical 10 tables (v1 8 + yjs_snapshot_log + tombstones)', () => {
     const db = openNamedDB(`${DB_NAME}-test-tables-${Date.now()}`);
     const names = db.tables.map((t) => t.name).sort();
@@ -198,12 +198,12 @@ describe('MarkviewDB current schema', () => {
 //      confirm the trim keeps exactly LOG_LIMIT rows, with the oldest by
 //      `ts` being the ones removed.
 
-describe('MarkviewDB v1 → current migration', () => {
+describe('TetherDB v1 → current migration', () => {
   it('migrates a v1 DB forward without losing pre-existing data', async () => {
     const dbName = `${DB_NAME}-migration-${Date.now()}`;
 
     // 1. Seed a v1 DB with the v1 schema only — declare it inline so we
-    //    don't need a frozen-in-time copy of MarkviewDB.
+    //    don't need a frozen-in-time copy of TetherDB.
     const v1 = new Dexie(dbName);
     v1.version(1).stores({
       docs:
@@ -233,7 +233,7 @@ describe('MarkviewDB v1 → current migration', () => {
     });
     v1.close();
 
-    // 2. Reopen the SAME db name via the current MarkviewDB schema.
+    // 2. Reopen the SAME db name via the current TetherDB schema.
     const v2 = openNamedDB(dbName);
     await v2.open();
     expect(v2.verno).toBe(DB_VERSION);

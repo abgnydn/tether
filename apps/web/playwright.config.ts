@@ -1,6 +1,6 @@
 import { defineConfig, devices } from "@playwright/test";
 
-// Playwright config for markview-brain v2 e2e tests.
+// Playwright config for tether-brain v2 e2e tests.
 // All tests need a real WebGPU adapter — they exercise the WGSL kernels.
 // Chromium 121+ ships WebGPU enabled by default; we pass --enable-unsafe-webgpu
 // as a belt-and-suspenders for older binaries.

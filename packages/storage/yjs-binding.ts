@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 
-// markview-brain v2 — Yjs binding (lazy per-doc CRDT).
+// tether-brain v2 — Yjs binding (lazy per-doc CRDT).
 //
 // Design rule from the gift summary: "Yjs Docs are LAZY — only build a Y.Doc
 // when the user actually edits a doc. Store snapshots on idle." Implementation:

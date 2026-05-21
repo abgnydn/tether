@@ -14,7 +14,7 @@ import { test, expect, type Page } from "@playwright/test";
 //
 // The seed comes from the empty-state "Try with demo data" CTA, which loads
 // the 20-doc connected demo set with real frontmatter (tags include "private",
-// titles include "MarkView Brain v2"). This avoids any test-only fixture file.
+// titles include "Tether Brain v2"). This avoids any test-only fixture file.
 
 const ROUTE = "/";
 
@@ -38,8 +38,8 @@ async function openModalInEditMode(page: Page) {
   await page.goto(ROUTE);
 
   // Wait for the vault experience to render. If the vault still has docs from
-  // a previous run, that's fine — we just need >= 1 doc with `markview-brain`
-  // somewhere in it (the demo seed includes "MarkView Brain v2").
+  // a previous run, that's fine — we just need >= 1 doc with `tether-brain`
+  // somewhere in it (the demo seed includes "Tether Brain v2").
   await expect(page.getByTestId("vault-experience")).toBeVisible({ timeout: 10_000 });
 
   // If the empty-state CTA is showing, click "try demo data".
@@ -87,7 +87,7 @@ test.describe("modal editor — autocompletes + history", () => {
     const textarea = await openModalInEditMode(page);
 
     // Place caret at end and type `[[mark` — the demo seed includes
-    // "MarkView Brain v2", which should appear in the dropdown.
+    // "Tether Brain v2", which should appear in the dropdown.
     await textarea.click();
     await textarea.press("End");
     await textarea.type("\n\n[[mark");
@@ -96,7 +96,7 @@ test.describe("modal editor — autocompletes + history", () => {
     await expect(popover).toBeVisible({ timeout: 3000 });
 
     // At least one match item should be visible — the demo seed has multiple
-    // titles containing "mark" (MarkView Brain v2, others).
+    // titles containing "mark" (Tether Brain v2, others).
     const items = popover.locator(".mv-ac-item:not(.mv-ac-item--empty):not(.mv-ac-item--create)");
     expect(await items.count()).toBeGreaterThan(0);
 

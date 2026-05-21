@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 // cosineSim WGSL kernel — TypeScript dispatch wrapper.
-// Bench harness for the markview-brain v2 first kernel port.
+// Bench harness for the tether-brain v2 first kernel port.
 // Lowest-risk-first per Prometheus's MIGRATION.md.
 
 import shaderSrc from "./cosineSim.wgsl?raw";

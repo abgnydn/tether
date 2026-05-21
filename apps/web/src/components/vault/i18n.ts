@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 // Tiny en/tr locale dict for VaultExperience. Keys mirror the originals from
-// `~/Documents/GitHub/markview/apps/web/src/i18n/` so a future merge is a
+// `~/Documents/GitHub/tether/apps/web/src/i18n/` so a future merge is a
 // straight key move, not a rename.
 //
 // Default locale is `en`. DavaKasası locks `tr` via `forceLocale` on the
@@ -62,7 +62,7 @@ const STRINGS: Bundle = {
     search_placeholder: "search the vault…",
 
     // topbar
-    topbar_title: "markview",
+    topbar_title: "tether",
     topbar_count_one: "1 note",
     topbar_count_many: "{n} notes",
     topbar_new: "+ new",
@@ -100,7 +100,7 @@ const STRINGS: Bundle = {
 
     search_placeholder: "kasada ara…",
 
-    topbar_title: "markview",
+    topbar_title: "tether",
     topbar_count_one: "1 belge",
     topbar_count_many: "{n} belge",
     topbar_new: "+ yeni",

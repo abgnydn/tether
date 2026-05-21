@@ -23,7 +23,7 @@ import {
 import {
   getWorkspacesManager,
   type Workspace,
-} from "@markview/storage";
+} from "@tether/storage";
 import WorkspaceCreateModal from "./WorkspaceCreateModal";
 
 export interface WorkspaceSwitcherProps {

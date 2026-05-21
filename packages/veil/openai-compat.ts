@@ -5,7 +5,7 @@
 // Talks to anything that exposes the OpenAI `/v1` surface: Ollama, LM Studio,
 // llamafile-server, llama.cpp's `server`, vLLM, plus any future OAI-compat
 // daemon. One adapter, ~80% of the local-server landscape (see
-// ~/markview-brain-v2/research/veil-backends.md).
+// ~/tether-brain-v2/research/veil-backends.md).
 //
 // Hard invariant note: the user runs the daemon on their own machine, so we
 // classify this as `runsLocally: true` and accept all four tiers including

@@ -7,7 +7,7 @@
  *
  * Behaviour:
  *   1. Resolve path. Refuse if missing or outside the allowlist.
- *   2. Move the file into `~/.markview-brain/trash/<ts>-<flat>.md` and write
+ *   2. Move the file into `~/.tether-brain/trash/<ts>-<flat>.md` and write
  *      a sibling `<...>.meta.json` with the original path + timestamp +
  *      content hash. Recoverable for 30 days (cleanup is the user's job
  *      for now — we keep them indefinitely until v2.1 lands a janitor).
@@ -48,7 +48,7 @@ export function register(registry: ToolRegistry, opts: { vaultPath: string; poli
       },
       required: ["path"],
     },
-    "Soft-delete a markdown document by moving it to ~/.markview-brain/trash/. Recoverable for 30 days. Returns a list of dangling references in OTHER docs (does not auto-edit them).",
+    "Soft-delete a markdown document by moving it to ~/.tether-brain/trash/. Recoverable for 30 days. Returns a list of dangling references in OTHER docs (does not auto-edit them).",
     async (args) => {
       const filePath = String(args.path);
 

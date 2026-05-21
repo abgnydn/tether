@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 /**
- * markview-brain MCP server entry — Hono on Bun + dual transport.
+ * tether-brain MCP server entry — Hono on Bun + dual transport.
  *
  * Layout:
  *   - HTTP   on :5417/health  (probe)
@@ -97,18 +97,18 @@ import {
   readPersistedIntegrations,
 } from "./integrations/setup.ts";
 
-const SERVER_NAME = "markview-brain";
+const SERVER_NAME = "tether-brain";
 const SERVER_VERSION = "0.1.0";
 const PORT = Number(process.env.PORT ?? 5417);
 
 // Only the launchd-managed supervisor instance should spawn the brain-agent
 // `claude -p` subprocess, the Iris stdio MCP children, and the Bun HTTP/WS
 // listener. When this same module is loaded as a stdio MCP child by a
-// different `claude` process, MARKVIEW_BRAIN_ROLE is unset → we register
+// different `claude` process, TETHER_BRAIN_ROLE is unset → we register
 // tools and serve stdio JSON-RPC only. Without this gate, every spawned
-// `claude -p` recursively re-loads markview-brain via its own MCP config and
+// `claude -p` recursively re-loads tether-brain via its own MCP config and
 // triggers another brain-agent spawn → unbounded fork chain.
-const IS_SUPERVISOR = process.env.MARKVIEW_BRAIN_ROLE === "supervisor";
+const IS_SUPERVISOR = process.env.TETHER_BRAIN_ROLE === "supervisor";
 
 // ---------------------------------------------------------------------------
 // Vault path resolution
@@ -175,7 +175,7 @@ registerAuditSearch(registry, { audit });
 // the same filters as audit_search, defaults to redacting secret-tier bodies
 // (with an env-token unredact path), and audits its own export. Approval:
 // 'auto' (read-only by default; the file destination writes under
-// ~/.markview-brain/exports/ with chmod 0600 and is path-traversal guarded).
+// ~/.tether-brain/exports/ with chmod 0600 and is path-traversal guarded).
 // Tier: 'internal' — the act of exporting is metadata; rows it returns may
 // be private/secret but the act itself is not Veil-sensitive.
 registerAuditExport(registry, { audit });
@@ -194,7 +194,7 @@ registerDeleteDocument(registry, toolOpts);
 registerMergeDocuments(registry, toolOpts);
 registerSaveToVault(registry, toolOpts);
 
-// Analyze + export side — 5 tools that complete the OLD MarkView surface:
+// Analyze + export side — 5 tools that complete the OLD Tether surface:
 //   - analyze_reading_level  : auto      (read-only Flesch-Kincaid)
 //   - generate_toc           : auto      (handler self-prompts on inline mode)
 //   - render_document        : auto      (compute-only by default)
@@ -266,7 +266,7 @@ registerBash(registry, toolOpts);
 // ---------------------------------------------------------------------------
 // Iris — IntegrationOrchestrator (Slack, Gmail). Each integration spawns its
 // OWN stdio MCP child. Children that fail their handshake stay offline (the
-// orchestrator schedules backoff respawns); markview-brain itself stays up.
+// orchestrator schedules backoff respawns); tether-brain itself stays up.
 // Manual setup required ONCE before tools appear:
 //   - Slack:   export SLACK_MCP_XOXC_TOKEN + SLACK_MCP_XOXD_TOKEN  (stealth)
 //              or                SLACK_MCP_XOXP_TOKEN              (user OAuth)
@@ -279,7 +279,7 @@ const enableSlack = process.env.IRIS_DISABLE_SLACK !== "1";
 const enableGmail = process.env.IRIS_DISABLE_GMAIL !== "1";
 
 // Iris setup wizard — pull persisted Slack tokens from
-// ~/.markview-brain/integrations.json into process.env BEFORE constructing
+// ~/.tether-brain/integrations.json into process.env BEFORE constructing
 // the SlackIntegration. The integration reads SLACK_MCP_XOXC_TOKEN /
 // SLACK_MCP_XOXD_TOKEN from process.env at child-spawn time; setting them
 // here lets the user configure once via the wizard and have it stick across
@@ -312,7 +312,7 @@ if (IS_SUPERVISOR) {
 const app = new Hono();
 
 // Workspace middleware — resolves `X-Workspace-Id` header, looks up the
-// vaultPath via ~/.markview-brain/workspaces.json, and binds both into a
+// vaultPath via ~/.tether-brain/workspaces.json, and binds both into a
 // per-request AsyncLocalStorage scope so tool dispatch reads the per-request
 // vaultPath via the Proxy on `toolOpts`. Mounted on `/api/*` so the chat-SSE,
 // audit, sessions, last-message, and integration setup endpoints all run
@@ -344,7 +344,7 @@ app.get("/tools", (c) => c.json({ tools: registry.list() }));
 // to know `id -> vaultPath` to resolve incoming `X-Workspace-Id` headers.
 // On every workspace mutation (create/rename/delete/setFolderPath), the SPA
 // POSTs the full registry here; we write it atomically to
-// `~/.markview-brain/workspaces.json` (chmod 0644) and invalidate the
+// `~/.tether-brain/workspaces.json` (chmod 0644) and invalidate the
 // in-memory cache so subsequent requests see the new mapping immediately.
 //
 // Auth: same-origin (no CORS, no token) — mirroring Iris's setup pattern. The
@@ -606,7 +606,7 @@ app.get("/api/audit/export", (c) => {
   const raw = fs.readFileSync(auditPath, "utf-8");
   return c.body(raw, 200, {
     "content-type": "application/x-ndjson",
-    "content-disposition": 'attachment; filename="markview-audit.jsonl"',
+    "content-disposition": 'attachment; filename="tether-audit.jsonl"',
   });
 });
 
@@ -619,7 +619,7 @@ const brainAgent = new BrainAgentSupervisor({
 });
 // Supervisor-only: stdio children of another `claude` must not start the
 // brain-agent subprocess. Without this, the spawned `claude -p` re-loads
-// markview-brain via its own MCP config and recursively spawns another brain
+// tether-brain via its own MCP config and recursively spawns another brain
 // agent → fork bomb.
 if (IS_SUPERVISOR) brainAgent.start();
 
@@ -742,7 +742,7 @@ declare const Bun:
     };
 
 // HTTP/WS listener runs only on the supervisor instance (set via the launchd
-// plist's MARKVIEW_BRAIN_ROLE=supervisor env var). Stdio MCP children loaded
+// plist's TETHER_BRAIN_ROLE=supervisor env var). Stdio MCP children loaded
 // by other `claude` processes serve JSON-RPC over stdio and skip Bun.serve —
 // avoids $PORT contention with the dev server (5417) and is half the recursion
 // gate (the other half is on the brain-agent + integrations side above).

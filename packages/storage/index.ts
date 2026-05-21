@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 
-// markview-brain v2 storage — Dexie schema, Yjs binding, ingest pipeline,
+// tether-brain v2 storage — Dexie schema, Yjs binding, ingest pipeline,
 // FSAccess directory handle persistence. Browser-side, no server.
 
 // Types + frontmatter shape
@@ -19,7 +19,7 @@ export {
 export {
   DB_NAME,
   DB_VERSION,
-  MarkviewDB,
+  TetherDB,
   getDB,
   openNamedDB,
   _resetDBForTests,

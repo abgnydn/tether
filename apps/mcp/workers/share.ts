@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 /**
- * markview-brain — /share/:id Worker
+ * tether-brain — /share/:id Worker
  * --------------------------------------------------------------
  * Read-only public renderer for shared notes.
  *
@@ -65,8 +65,8 @@ export default {
 
     const md = await obj.text();
     const parsed = parseDoc(md);
-    const title = meta.title ?? parsed.title ?? "markview share";
-    const description = meta.description ?? parsed.description ?? "Shared from markview.app";
+    const title = meta.title ?? parsed.title ?? "tether share";
+    const description = meta.description ?? parsed.description ?? "Shared from tether.dev";
     const html = renderHtml({ id, title, description, body: renderMarkdown(parsed.body) });
 
     return new Response(html, {
@@ -325,7 +325,7 @@ function renderHtml(p: PageProps): string {
 <meta property="og:title" content="${title}"/>
 <meta property="og:description" content="${desc}"/>
 <meta property="og:type" content="article"/>
-<meta property="og:site_name" content="markview.app"/>
+<meta property="og:site_name" content="tether.dev"/>
 <meta name="twitter:card" content="summary_large_image"/>
 <meta name="twitter:title" content="${title}"/>
 <meta name="twitter:description" content="${desc}"/>
@@ -354,7 +354,7 @@ function renderHtml(p: PageProps): string {
 <main>
 ${p.body}
 <footer>
-  Shared from <a href="https://markview.app">markview.app</a> — read-only.
+  Shared from <a href="https://tether.dev">tether.dev</a> — read-only.
 </footer>
 </main>
 </body>

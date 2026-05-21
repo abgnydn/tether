@@ -1,5 +1,5 @@
 {
-  "name": "markview-brain-v2",
+  "name": "tether-brain-v2",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -8,14 +8,14 @@
     "packages/*"
   ],
   "scripts": {
-    "dev": "bun --filter @markview/web dev",
-    "dev:mcp": "bun --filter @markview/mcp dev",
-    "build": "bun --filter @markview/web build",
+    "dev": "bun --filter @tether/web dev",
+    "dev:mcp": "bun --filter @tether/mcp dev",
+    "build": "bun --filter @tether/web build",
     "lint": "eslint .",
     "typecheck": "bun --filter '*' typecheck",
-    "test:e2e": "bun --filter @markview/web test:e2e",
-    "test:e2e:headed": "bun --filter @markview/web test:e2e:headed",
-    "test:e2e:install": "bun --filter @markview/web test:e2e:install",
+    "test:e2e": "bun --filter @tether/web test:e2e",
+    "test:e2e:headed": "bun --filter @tether/web test:e2e:headed",
+    "test:e2e:install": "bun --filter @tether/web test:e2e:install",
     "provision:cf": "bash apps/mcp/scripts/provision-cf.sh",
     "provision:cf:with-secrets": "bash apps/mcp/scripts/provision-cf.sh --with-secrets",
     "provision:cf:dry-run": "bash apps/mcp/scripts/provision-cf.sh --dry-run",

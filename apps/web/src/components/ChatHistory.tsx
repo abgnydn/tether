@@ -203,7 +203,7 @@ export default function ChatHistory() {
           <span>
             couldn't reach {ENDPOINT} — is the local MCP server running?
           </span>
-          <pre class="fleet__error-cmd">curl markview.app/setup | bash</pre>
+          <pre class="fleet__error-cmd">curl tether.dev/setup | bash</pre>
           <button type="button" class="fleet__retry" onClick={() => void refetch()}>
             Retry
           </button>

@@ -1,6 +1,6 @@
 {
-  "name": "markview-brain",
-  "short_name": "markview",
+  "name": "tether-brain",
+  "short_name": "tether",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#000000",

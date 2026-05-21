@@ -1,16 +1,16 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 
-# markview-brain
+# tether-brain
 
-[![CI](https://github.com/abgnydn/markview-brain/actions/workflows/ci.yml/badge.svg)](https://github.com/abgnydn/markview-brain/actions/workflows/ci.yml)
-[![CodeQL](https://github.com/abgnydn/markview-brain/actions/workflows/codeql.yml/badge.svg)](https://github.com/abgnydn/markview-brain/actions/workflows/codeql.yml)
+[![CI](https://github.com/abgnydn/tether-brain/actions/workflows/ci.yml/badge.svg)](https://github.com/abgnydn/tether-brain/actions/workflows/ci.yml)
+[![CodeQL](https://github.com/abgnydn/tether-brain/actions/workflows/codeql.yml/badge.svg)](https://github.com/abgnydn/tether-brain/actions/workflows/codeql.yml)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 
 > **Open the brain. Stay in the tab.**
 
 Local-first browser brain. One URL, no install. SolidJS + WebGPU on Cloudflare. The right rail is a persistent agent that lives inside the page — and the privacy layer decides which model gets to see what before the message ships.
 
-- [markview.app](https://markview.app) — the public brain
+- [tether.dev](https://tether.dev) — the public brain
 - [zerotvm.com](https://zerotvm.com) — the experimental WGSL backend
 
 ## Install (persistent agent)
@@ -18,11 +18,11 @@ Local-first browser brain. One URL, no install. SolidJS + WebGPU on Cloudflare. 
 The browser surface works with no install. To wire the persistent `claude -p` supervisor:
 
 ```bash
-curl markview.app/setup | bash       # macOS / Linux
-irm markview.app/setup.ps1 | iex     # Windows
+curl tether.dev/setup | bash       # macOS / Linux
+irm tether.dev/setup.ps1 | iex     # Windows
 ```
 
-TCC-safe — refuses to install under `~/Documents/`. Drops a launchd plist, systemd user unit, or Scheduled Task at `~/.markview-brain/`. Uninstall: `--uninstall`.
+TCC-safe — refuses to install under `~/Documents/`. Drops a launchd plist, systemd user unit, or Scheduled Task at `~/.tether-brain/`. Uninstall: `--uninstall`.
 
 ## 5-minute tour
 

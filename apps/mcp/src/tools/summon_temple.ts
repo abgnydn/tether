@@ -6,7 +6,7 @@
  * Idempotent: if both are already running (lsof / pid-file check), no
  * double-spawn — just report status as "ready". If only one is up we
  * spawn the missing half. The supervisor owns the PID files at
- * `~/.markview-brain/run/temple-{relay,loop}.pid`.
+ * `~/.tether-brain/run/temple-{relay,loop}.pid`.
  *
  * Returns:
  *   { harnessUrl, relayPort, status: "starting" | "ready", relayPid, loopPid }
@@ -21,7 +21,7 @@
  *   - "starting" : we just spawned at least one — caller should poll
  *                  again in ~1s before pointing the harness at the URL.
  *   - "down"     : something failed; check logs at
- *                  ~/.markview-brain/logs/temple-{relay,loop}.log.
+ *                  ~/.tether-brain/logs/temple-{relay,loop}.log.
  */
 import * as fs from "node:fs";
 import type { ToolRegistry } from "../registry.ts";

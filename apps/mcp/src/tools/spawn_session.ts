@@ -13,7 +13,7 @@
  *     MCP process — that's the point: the user wants a new terminal-like
  *     session they can see in `list_sessions` later.
  *   - The returned PID is registered with the SessionsSupervisor under
- *     `~/.markview-brain/sessions/<pid>/` along with a meta.json + a FIFO
+ *     `~/.tether-brain/sessions/<pid>/` along with a meta.json + a FIFO
  *     for `send_to_session`.
  *
  * Approval: ask-15m. Spawning a new Claude session has cost and tool-use

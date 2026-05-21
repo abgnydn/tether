@@ -142,7 +142,7 @@ export default function CommsSnapshotButton(props: Props) {
 // approval frame (the PermissionModal in ChatPanel handles those). We just
 // wait for our request id to come back.
 //
-// Tests stub `globalThis.__markviewMcpDispatch` to bypass the WS — see
+// Tests stub `globalThis.__tetherMcpDispatch` to bypass the WS — see
 // e2e/comms-cards.spec.ts.
 
 interface DispatchHook {
@@ -153,8 +153,8 @@ async function dispatchSaveToVault(args: Record<string, unknown>): Promise<{
   saved?: string;
   absolutePath?: string;
 }> {
-  const hook = (globalThis as unknown as { __markviewMcpDispatch?: DispatchHook })
-    .__markviewMcpDispatch;
+  const hook = (globalThis as unknown as { __tetherMcpDispatch?: DispatchHook })
+    .__tetherMcpDispatch;
   if (hook) {
     const result = (await hook("save_to_vault", args)) as {
       saved?: string;

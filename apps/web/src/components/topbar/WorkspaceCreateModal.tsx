@@ -25,7 +25,7 @@ import {
   requestVaultDir,
   type VaultDirHandle,
   type Workspace,
-} from "@markview/storage";
+} from "@tether/storage";
 
 export interface WorkspaceCreateModalProps {
   /** Called with the freshly created workspace on success. The parent

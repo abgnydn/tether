@@ -39,7 +39,7 @@ export default function Share() {
     e.preventDefault();
     const id = extractShareId(pasted());
     if (!id) {
-      setError("Couldn't read a share id from that. Expected something like https://markview.app/share/abc123 or just abc123.");
+      setError("Couldn't read a share id from that. Expected something like https://tether.dev/share/abc123 or just abc123.");
       return;
     }
     setError(null);
@@ -103,7 +103,7 @@ export default function Share() {
               setPasted(e.currentTarget.value);
               if (error()) setError(null);
             }}
-            placeholder="https://markview.app/share/abc123  —or just—  abc123"
+            placeholder="https://tether.dev/share/abc123  —or just—  abc123"
             data-testid="share-paste-input"
             style={{
               flex: "1 1 320px",

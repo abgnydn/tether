@@ -2,7 +2,7 @@
 
 /**
  * Iris's integration barrel — every external-service stdio MCP wrapper that
- * markview-brain orchestrates.
+ * tether-brain orchestrates.
  *
  * Per `_pantheon/iris.md`: each integration runs as ITS OWN child stdio MCP
  * process. The `IntegrationOrchestrator` manages spawn/respawn lifecycles;

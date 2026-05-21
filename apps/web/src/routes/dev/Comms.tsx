@@ -78,11 +78,11 @@ export default function DevComms(): JSX.Element {
   const [mailToolName, setMailToolName] = createSignal("mail.read");
 
   // Install the test hook + the dispatch stub. The CommsSnapshotButton
-  // checks `globalThis.__markviewMcpDispatch` first, so we intercept here
+  // checks `globalThis.__tetherMcpDispatch` first, so we intercept here
   // and accumulate calls instead of opening a real WS.
   const w = window as unknown as {
     __commsTest?: CommsTestHook;
-    __markviewMcpDispatch?: (
+    __tetherMcpDispatch?: (
       toolName: string,
       args: Record<string, unknown>,
     ) => Promise<unknown>;
@@ -100,7 +100,7 @@ export default function DevComms(): JSX.Element {
     saveToVaultCallCount: 0,
   };
   w.__commsTest = hook;
-  w.__markviewMcpDispatch = async (toolName, args) => {
+  w.__tetherMcpDispatch = async (toolName, args) => {
     if (toolName === "save_to_vault") {
       hook.lastSaveToVaultArgs = args;
       hook.saveToVaultCallCount += 1;

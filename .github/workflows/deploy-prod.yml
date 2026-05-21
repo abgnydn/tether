@@ -1,9 +1,9 @@
 # SPDX-License-Identifier: Apache-2.0
 #
-# Production deploy for markview-brain v2.
+# Production deploy for tether-brain v2.
 #
 # Ships the SPA to one CF Pages project:
-#   - markview-app  → https://markview.app
+#   - tether-app  → https://tether.dev
 #
 # Required GitHub secrets (set once via `bun run provision:cf:with-secrets`,
 # which calls `apps/mcp/scripts/provision-cf.sh --with-secrets`):
@@ -35,8 +35,8 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  deploy-markview:
-    name: deploy markview-app → markview.app
+  deploy-tether:
+    name: deploy tether-app → tether.dev
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
@@ -60,7 +60,7 @@ jobs:
         run: bun run build
 
       - name: Build webcomponent dist (for bundle budget)
-        run: bun --filter @markview/viewer build
+        run: bun --filter @tether/viewer build
 
       # fail-fast — never deploy a regressed bundle.
       # No --report-only flag: a budget violation exits 1 and skips the deploy.
@@ -68,13 +68,13 @@ jobs:
       - name: Bundle size budget (enforce)
         run: bun run scripts/check-bundle-size.mjs
 
-      - name: Deploy to Cloudflare Pages (markview-app)
+      - name: Deploy to Cloudflare Pages (tether-app)
         uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy apps/web/dist --project-name=markview-app --branch=main
+          command: pages deploy apps/web/dist --project-name=tether-app --branch=main
 
-      - name: Smoke test markview.app
+      - name: Smoke test tether.dev
         run: |
-          curl -fsS https://markview.app | grep -q '<title>'
+          curl -fsS https://tether.dev | grep -q '<title>'

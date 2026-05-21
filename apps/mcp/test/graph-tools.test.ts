@@ -89,7 +89,7 @@ beforeAll(async () => {
   tmpVault = fs.realpathSync(raw);
   auditLog = new AuditLog(path.join(tmpVault, "audit.log"));
   policy = new PathPolicy({
-    allow: [`${tmpVault}/**`, `${os.homedir()}/.markview-brain/**`],
+    allow: [`${tmpVault}/**`, `${os.homedir()}/.tether-brain/**`],
     deny: [],
   });
 });

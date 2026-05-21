@@ -19,11 +19,11 @@ let tmpDir: string;
 let registryFile: string;
 
 beforeEach(() => {
-  tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "markview-wsp-"));
+  tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "tether-wsp-"));
   // os.homedir() reads $HOME on POSIX; Bun + Node both honor it dynamically.
   originalHome = process.env.HOME;
   process.env.HOME = tmpDir;
-  registryFile = path.join(tmpDir, ".markview-brain", "workspaces.json");
+  registryFile = path.join(tmpDir, ".tether-brain", "workspaces.json");
 });
 
 afterEach(() => {
@@ -47,7 +47,7 @@ async function freshResolver() {
 }
 
 describe("workspace-paths resolver", () => {
-  it("reads from ~/.markview-brain/workspaces.json when present", async () => {
+  it("reads from ~/.tether-brain/workspaces.json when present", async () => {
     fs.mkdirSync(path.dirname(registryFile), { recursive: true });
     fs.writeFileSync(
       registryFile,

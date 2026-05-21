@@ -9,11 +9,11 @@
  *      inert (single-doc mode — only this one document is published, so
  *      the rest of the vault isn't reachable).
  *   3. Generate a 12-char base62 share id.
- *   4. PUT the html to R2 at `<id>` in the `markview-shares` bucket. The
+ *   4. PUT the html to R2 at `<id>` in the `tether-shares` bucket. The
  *      `/share/:id` Worker (already shipped) reads this on incoming GET.
  *      We use the R2 S3-compat endpoint signed via `aws4fetch` (Cloudflare
  *      docs and the worker SDK both recommend this for non-Worker callers).
- *   5. Return `{ id, url: "https://markview.app/share/<id>" }`.
+ *   5. Return `{ id, url: "https://tether.dev/share/<id>" }`.
  *
  * R2 over S3-compat vs wrangler-style:
  *   - The MCP server runs as a long-lived Bun process under a launchd
@@ -40,8 +40,8 @@ import {
 import { renderStandaloneHtml } from "./_render_helpers.ts";
 import { hashContent } from "./_write_shared.ts";
 
-const SHARE_BUCKET = "markview-shares";
-const SHARE_HOST = "https://markview.app";
+const SHARE_BUCKET = "tether-shares";
+const SHARE_HOST = "https://tether.dev";
 
 /** 12-char base62 (no `O0Il1` confusion-pair removal — the share Worker
  *  matches `[A-Za-z0-9._~-]{1,128}` so we're well within scope). */
@@ -60,7 +60,7 @@ interface R2Env {
   endpoint: string;
   accessKeyId: string;
   secret: string;
-  /** Optional override — defaults to `markview-shares`. */
+  /** Optional override — defaults to `tether-shares`. */
   bucket?: string;
 }
 
@@ -144,7 +144,7 @@ export function register(registry: ToolRegistry, opts: { vaultPath: string; poli
       },
       required: ["path"],
     },
-    "Render a doc to standalone HTML and publish it to R2. Returns { id, url } where the URL points at https://markview.app/share/<id>. Approval: ask-15m.",
+    "Render a doc to standalone HTML and publish it to R2. Returns { id, url } where the URL points at https://tether.dev/share/<id>. Approval: ask-15m.",
     async (args) => {
       const filePath = String(args.path);
       const titleArg = typeof args.title === "string" ? args.title : undefined;

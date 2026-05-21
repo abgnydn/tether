@@ -4,8 +4,8 @@
  * analyze_reading_level — Flesch-Kincaid scoring per file or vault-wide.
  *
  * Arg shape ported verbatim from the OLD repo's
- * `~/Documents/GitHub/markview/apps/mcp/src/index.ts` impl. Returns the same
- * top-level fields the OLD MarkView UI consumed (`gradeLevel`, `readingEase`,
+ * `~/Documents/GitHub/tether/apps/mcp/src/index.ts` impl. Returns the same
+ * top-level fields the OLD Tether UI consumed (`gradeLevel`, `readingEase`,
  * `avgSentenceLength`, `avgSyllablesPerWord`, `level`).
  *
  * Additions over the OLD impl (still backwards-compatible — extras are

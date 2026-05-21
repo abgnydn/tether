@@ -6,7 +6,7 @@
  * The SPA holds the source of truth for workspaces (Dexie + localStorage),
  * but the local MCP server needs to know the `id -> vaultPath` map too so
  * that an incoming `X-Workspace-Id` header can be resolved to a real disk
- * folder. The SPA mirrors its registry to `~/.markview-brain/workspaces.json`
+ * folder. The SPA mirrors its registry to `~/.tether-brain/workspaces.json`
  * via `POST /api/workspaces/sync`; we read it here.
  *
  * Cache: parse + mtime-stamp once per call window. We re-stat on every
@@ -51,7 +51,7 @@ function homeDir(): string {
 }
 
 function registryDir(): string {
-  return path.join(homeDir(), ".markview-brain");
+  return path.join(homeDir(), ".tether-brain");
 }
 
 function registryFile(): string {
@@ -150,7 +150,7 @@ export async function resolveWorkspacePath(workspaceId: string): Promise<string>
 }
 
 /**
- * Persist the SPA's workspace registry to `~/.markview-brain/workspaces.json`.
+ * Persist the SPA's workspace registry to `~/.tether-brain/workspaces.json`.
  * Called from the `POST /api/workspaces/sync` endpoint. Ensures the parent
  * directory exists, writes 0644, and invalidates the in-memory cache so the
  * next `resolveWorkspacePath` call sees the new content immediately.

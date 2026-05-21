@@ -8,8 +8,8 @@ import { execSync } from "node:child_process";
 // The temple route mounts an iframe pointing at the standalone harness
 // served on :8000 by the relay subprocess that the MCP `summon_temple`
 // tool spawns. End-to-end this requires:
-//   - markview-brain SPA on :5173 (Playwright's webServer block handles this)
-//   - markview-brain MCP on :5417 (started separately)
+//   - tether-brain SPA on :5173 (Playwright's webServer block handles this)
+//   - tether-brain MCP on :5417 (started separately)
 //   - a `claude` binary on PATH (Claude Code Max subscription)
 //
 // CI safety: we skip the spec by default. claude-p init in headless

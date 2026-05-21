@@ -5,7 +5,7 @@
  *
  * Pairs with `audit_search` (filters reused 1:1) but returns the WHOLE filtered
  * set as a single payload, optionally written to disk under
- * `~/.markview-brain/exports/<filename>` with chmod 0600. The default redacts
+ * `~/.tether-brain/exports/<filename>` with chmod 0600. The default redacts
  * secret-tier bodies — that's the right server-side default. Operators with
  * server-side knowledge of `MARKVIEW_AUDIT_UNREDACT_TOKEN` can pass it through
  * the tool args to pull raw bodies; the audit row written for the export ITSELF
@@ -247,12 +247,12 @@ export function register(
           type: "string",
           enum: ["stdout", "file"],
           description:
-            'Where to deliver the export. "stdout" returns the bytes inline; "file" writes to ~/.markview-brain/exports/<filename> with chmod 0600.',
+            'Where to deliver the export. "stdout" returns the bytes inline; "file" writes to ~/.tether-brain/exports/<filename> with chmod 0600.',
         },
         filename: {
           type: "string",
           description:
-            "Filename under ~/.markview-brain/exports/. Required when destination=file. Path separators and '..' are rejected.",
+            "Filename under ~/.tether-brain/exports/. Required when destination=file. Path separators and '..' are rejected.",
         },
         include_secret_bodies: {
           type: "boolean",
@@ -424,7 +424,7 @@ export function register(
       const home =
         (typeof process.env.HOME === "string" && process.env.HOME) ||
         os.homedir();
-      const exportsDir = path.join(home, ".markview-brain", "exports");
+      const exportsDir = path.join(home, ".tether-brain", "exports");
       try {
         fs.mkdirSync(exportsDir, { recursive: true, mode: 0o700 });
       } catch (e) {

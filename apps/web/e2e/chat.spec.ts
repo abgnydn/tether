@@ -137,7 +137,7 @@ test.describe("/chat — UI streaming", () => {
     await page.goto("/chat");
     const empty = page.locator(".mv-chat__empty");
     await expect(empty).toBeVisible({ timeout: 10_000 });
-    await expect(empty).toContainText(/curl markview\.app\/setup/);
+    await expect(empty).toContainText(/curl tether\.app\/setup/);
   });
 });
 

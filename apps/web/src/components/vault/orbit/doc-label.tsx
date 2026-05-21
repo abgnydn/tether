@@ -15,7 +15,7 @@
 import { Show, createMemo } from "solid-js";
 import * as THREE from "three";
 import { TINT_HEX } from "./nodes";
-import type { VaultDoc } from "@markview/storage";
+import type { VaultDoc } from "@tether/storage";
 
 export interface DocLabelLayerProps {
   /** Reactive accessor — current camera (changes on resize/init). */

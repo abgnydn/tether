@@ -39,7 +39,7 @@ import {
 
 // ---------------------------------------------------------------------------
 // Test seam — every test sandboxes the homedir so we don't pollute the real
-// ~/.markview-brain or ~/.gmail-mcp.
+// ~/.tether-brain or ~/.gmail-mcp.
 
 const ORIGINAL_HOME = process.env.HOME;
 let sandboxHome: string;

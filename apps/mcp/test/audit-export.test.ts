@@ -32,12 +32,12 @@ let exportsRoot: string;
 let homeBackup: string | undefined;
 
 beforeEach(() => {
-  tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "markview-audit-export-"));
+  tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "tether-audit-export-"));
   logPath = path.join(tmpDir, "audit.log.jsonl");
   exportsRoot = path.join(tmpDir, "home");
   fs.mkdirSync(exportsRoot, { recursive: true });
   // Redirect HOME so the tool's exports/ dir lands inside tmpDir, not the
-  // real ~/.markview-brain.
+  // real ~/.tether-brain.
   homeBackup = process.env.HOME;
   process.env.HOME = exportsRoot;
 });
@@ -338,7 +338,7 @@ describe("audit_export", () => {
     expect(nul.ok).toBe(false);
   });
 
-  it("destination='file' writes to ~/.markview-brain/exports/ with chmod 0600", async () => {
+  it("destination='file' writes to ~/.tether-brain/exports/ with chmod 0600", async () => {
     const audit = new AuditLog(logPath);
     audit.append(baseRow({ message_preview: "for-disk" }));
 
@@ -351,7 +351,7 @@ describe("audit_export", () => {
     expect(result.path).toBeDefined();
     const expected = path.join(
       exportsRoot,
-      ".markview-brain",
+      ".tether-brain",
       "exports",
       "snapshot.jsonl",
     );

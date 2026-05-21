@@ -4,8 +4,8 @@
  * Shared helpers for write-side tools.
  *
  *  - `hashContent`: SHA-256 over the on-disk content, used for audit forensics.
- *  - `trashDir`: lazy `~/.markview-brain/trash/` setup.
- *  - `renameBackupDir`: lazy `~/.markview-brain/rename-backups/<ts>/` per-call.
+ *  - `trashDir`: lazy `~/.tether-brain/trash/` setup.
+ *  - `renameBackupDir`: lazy `~/.tether-brain/rename-backups/<ts>/` per-call.
  *  - `escapeRegex`: tiny utility for substring → regex with no metas.
  */
 import * as fs from "node:fs";
@@ -22,14 +22,14 @@ export async function hashContent(content: string): Promise<string> {
 }
 
 export function ensureTrashDir(): string {
-  const dir = path.join(os.homedir(), ".markview-brain", "trash");
+  const dir = path.join(os.homedir(), ".tether-brain", "trash");
   fs.mkdirSync(dir, { recursive: true });
   return dir;
 }
 
 export function renameBackupDir(): string {
   const ts = new Date().toISOString().replace(/[:.]/g, "-");
-  const dir = path.join(os.homedir(), ".markview-brain", "rename-backups", ts);
+  const dir = path.join(os.homedir(), ".tether-brain", "rename-backups", ts);
   fs.mkdirSync(dir, { recursive: true });
   return dir;
 }

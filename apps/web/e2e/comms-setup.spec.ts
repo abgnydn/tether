@@ -142,7 +142,7 @@ test.describe("Iris comms setup wizard", () => {
     // path is reachable without simulating a file upload.
     await page.evaluate(() => {
       localStorage.setItem(
-        "markview:setup-progress",
+        "tether:setup-progress",
         JSON.stringify({ slackStep: 1, gmailStep: 3 })
       );
     });

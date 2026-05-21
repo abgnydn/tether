@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 
-// render.ts — Markdown → HTML for <markview-doc>.
+// render.ts — Markdown → HTML for <tether-doc>.
 //
 // Wraps `marked` (v12) with the four extensions the v2 spec asks for:
 //
@@ -215,7 +215,7 @@ export function renderMarkdown(body: string, opts: RenderOptions = {}): string {
   // type system though: if a Promise comes back, we forced something async
   // and that's a bug — surface it loudly rather than ship `[object Promise]`.
   if (typeof out !== "string") {
-    throw new Error("markview/render: marked returned a Promise (extension forced async?)");
+    throw new Error("tether/render: marked returned a Promise (extension forced async?)");
   }
   return out;
 }

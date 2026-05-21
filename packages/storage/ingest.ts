@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 
-// markview-brain v2 — ingest dispatcher.
+// tether-brain v2 — ingest dispatcher.
 //
 // Forge-stream scope: dispatcher + md/txt parsers ONLY. Other parsers will be
 // ported in their own streams (see the future-stream map below). Each stub
@@ -20,13 +20,13 @@ import {
   parseCsv,
   parseXlsx,
   parseUdf,
-} from '@markview/ingest';
+} from '@tether/ingest';
 
 // ─── extension routing ─────────────────────────────────────────────────────
 
 const FORGE_PARSERS = new Set(['.md', '.txt']);
 
-/** Heavy parsers that live in `@markview/ingest`. The dispatcher delegates by
+/** Heavy parsers that live in `@tether/ingest`. The dispatcher delegates by
  *  extension. Spread .xls into .xlsx — SheetJS handles both with the same
  *  reader — so the spreadsheet path covers legacy Excel files too. */
 const HEAVY_PARSERS = new Set(['.docx', '.pdf', '.csv', '.xlsx', '.xls', '.udf']);
@@ -209,7 +209,7 @@ export async function parseFile(file: File): Promise<IngestResult | null> {
     };
   }
 
-  // Heavy formats live in @markview/ingest. Each parser is responsible for
+  // Heavy formats live in @tether/ingest. Each parser is responsible for
   // catching its own errors and returning a corrupt-result placeholder, so
   // this branch is straight delegation — no try/catch needed.
   if (ext === '.docx') return parseDocx(file);

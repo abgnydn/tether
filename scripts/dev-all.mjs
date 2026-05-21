@@ -7,7 +7,7 @@
 //
 //   [web   ] cyan      bun run dev          (Vite SPA on :5173)
 //   [mcp   ] magenta   bun run dev:mcp      (Hono MCP on :5417)
-//   [audit ] yellow    tail -F audit log    (~/.markview-brain/audit.log.jsonl)
+//   [audit ] yellow    tail -F audit log    (~/.tether-brain/audit.log.jsonl)
 //
 // Audit lines are JSON-pretty-printed when parseable; otherwise raw.
 // Ctrl+C tears all three down gracefully (SIGTERM, then SIGKILL after 5s).
@@ -137,7 +137,7 @@ function makeLineEmitter(onLine) {
 // ---------------------------------------------------------------------------
 // Audit log path setup
 // ---------------------------------------------------------------------------
-const AUDIT_PATH = join(homedir(), ".markview-brain", "audit.log.jsonl");
+const AUDIT_PATH = join(homedir(), ".tether-brain", "audit.log.jsonl");
 
 function ensureAuditFile() {
   // `tail -F` errors on a missing file. Touch it so tail starts cleanly.

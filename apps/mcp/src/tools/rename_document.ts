@@ -13,7 +13,7 @@
  *   1. Resolve old + new paths against the path allowlist. Fail loud before
  *      anything is written.
  *   2. Snapshot the original old-file content into the rename-backups dir
- *      `~/.markview-brain/rename-backups/<ts>/<old-path>`.
+ *      `~/.tether-brain/rename-backups/<ts>/<old-path>`.
  *   3. Walk all OTHER markdown files. For each that references the renamed
  *      doc (inline link OR wiki link by basename), compute the rewritten
  *      content. If anything changes, snapshot the original into the same

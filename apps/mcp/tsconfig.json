@@ -9,8 +9,8 @@
     "allowImportingTsExtensions": true,
     "noEmit": true,
     "paths": {
-      "@markview/core": ["../../packages/core"],
-      "@markview/veil": ["../../packages/veil"]
+      "@tether/core": ["../../packages/core"],
+      "@tether/veil": ["../../packages/veil"]
     }
   },
   "include": ["src", "test"],

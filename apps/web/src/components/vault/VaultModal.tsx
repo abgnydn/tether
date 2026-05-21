@@ -3,15 +3,15 @@
 // VaultModal — markdown viewer for the selected doc.
 //
 // Solid port of the old React `vault-modal.tsx`. The body uses the framework-
-// free `<markview-doc>` custom element from `@markview/viewer`: importing the
+// free `<tether-doc>` custom element from `@tether/viewer`: importing the
 // package once at the top side-effect-registers the element on the global
-// custom-element registry; we just drop `<markview-doc>` in the JSX with the
+// custom-element registry; we just drop `<tether-doc>` in the JSX with the
 // doc's content as the slot text. Wikilinks, math, mermaid, and Shiki-style
 // code highlighting all happen inside the element's shadow DOM with zero
 // extra wiring on this side.
 //
 // Frontmatter is still shown as a small badge row at the top — the chip row
-// inside `<markview-doc>` handles its own frontmatter render, but we keep the
+// inside `<tether-doc>` handles its own frontmatter render, but we keep the
 // outer row too because the modal-level chips are tinted by the vault's
 // per-doc tint, which the framework-free viewer doesn't know about.
 //
@@ -19,12 +19,12 @@
 // the vault hook (which re-parses frontmatter via the storage layer).
 
 import { createSignal, createMemo, createEffect, onCleanup, onMount, Show, For } from "solid-js";
-import type { VaultDoc } from "@markview/storage";
+import type { VaultDoc } from "@tether/storage";
 import type { UseVault } from "./useVault";
 
-// Side-effect import: registers <markview-doc> as a custom element. After this
+// Side-effect import: registers <tether-doc> as a custom element. After this
 // runs once anywhere in the app, the tag is available everywhere.
-import { MarkviewDoc as MarkviewDocElement } from "@markview/viewer";
+import { TetherDoc as TetherDocElement } from "@tether/viewer";
 
 import { WikilinkAutocomplete } from "./WikilinkAutocomplete";
 import { TagAutocomplete } from "./TagAutocomplete";
@@ -32,11 +32,11 @@ import { EditHistoryViewer } from "./EditHistoryViewer";
 import { useVaultGraph } from "./use-vault-graph";
 import "./autocomplete.css";
 
-// Solid uses TypeScript's JSX namespace; teach it about <markview-doc>.
+// Solid uses TypeScript's JSX namespace; teach it about <tether-doc>.
 declare module "solid-js" {
   namespace JSX {
     interface IntrinsicElements {
-      "markview-doc": JSX.HTMLAttributes<MarkviewDocElement> & {
+      "tether-doc": JSX.HTMLAttributes<TetherDocElement> & {
         src?: string;
         theme?: "dark" | "light";
         base?: string;
@@ -274,8 +274,8 @@ export function VaultModal(props: VaultModalProps) {
               <Show
                 when={editing()}
                 fallback={
-                  <markview-doc
-                    ref={(el: MarkviewDocElement) => {
+                  <tether-doc
+                    ref={(el: TetherDocElement) => {
                       // Imperative push on every doc change. Custom-element
                       // observed-attributes don't react to body text, so we
                       // drive it via setContent(). createEffect tracks
@@ -402,6 +402,6 @@ export function VaultModal(props: VaultModalProps) {
   );
 }
 
-// Markdown rendering now lives in `<markview-doc>` (@markview/viewer). The old
+// Markdown rendering now lives in `<tether-doc>` (@tether/viewer). The old
 // hand-rolled inline renderer was deleted in this commit — see git history if
 // you ever need to compare its output to the framework-free viewer.

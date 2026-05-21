@@ -6,7 +6,7 @@ import { test, expect, type Page } from "@playwright/test";
 //
 // These specs cover the SlackThreadCard / EmailPreviewCard / CommsSnapshotButton
 // rendered in the dev fixture page (/dev/comms). The fixture mounts the cards
-// with synthetic results AND stubs `window.__markviewMcpDispatch` so the
+// with synthetic results AND stubs `window.__tetherMcpDispatch` so the
 // snapshot button's save_to_vault call is captured locally — no MCP server
 // required.
 //

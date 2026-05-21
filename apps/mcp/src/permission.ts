@@ -64,7 +64,7 @@ export class NoApprovalUI extends Error {
   code = -32001;
   constructor(tool: string) {
     super(
-      `No approval UI connected. Open markview.app in your browser to authorise "${tool}".`
+      `No approval UI connected. Open tether.dev in your browser to authorise "${tool}".`
     );
     this.name = "NoApprovalUI";
   }

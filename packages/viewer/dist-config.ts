@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: Apache-2.0
 
-// dist-config.ts — esbuild config for the standalone <markview-doc> bundle.
+// dist-config.ts — esbuild config for the standalone <tether-doc> bundle.
 //
-// Produces `dist/markview-doc.js`: a single self-registering ES-module that
+// Produces `dist/tether-doc.js`: a single self-registering ES-module that
 // can be dropped into any page with one <script type="module" src="...">.
 // The bundle inlines `marked` (the only hard dep). KaTeX/Mermaid/Shiki are
 // loaded lazily from CDN at runtime, so they stay OUT of the static bundle.
@@ -22,7 +22,7 @@ import { fileURLToPath } from "node:url";
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 
-const outFile = join(__dirname, "dist", "markview-doc.js");
+const outFile = join(__dirname, "dist", "tether-doc.js");
 mkdirSync(dirname(outFile), { recursive: true });
 
 const result = await build({
@@ -34,7 +34,7 @@ const result = await build({
   target: ["es2022", "chrome108", "firefox110", "safari16"],
   platform: "browser",
   // Don't bundle KaTeX/Mermaid/Shiki — they're CDN-imported via raw URL
-  // strings inside markview-doc.ts (see CDN constant in render.ts).
+  // strings inside tether-doc.ts (see CDN constant in render.ts).
   external: [],
   treeShaking: true,
   legalComments: "none",
@@ -57,7 +57,7 @@ const stat = statSync(outFile);
 const fmt = (n: number) => `${(n / 1024).toFixed(2)} KB`;
 
 console.log("");
-console.log("╭─ markview-doc.js ──────────────────────────────╮");
+console.log("╭─ tether-doc.js ──────────────────────────────╮");
 console.log(`│  out:       ${outFile.replace(__dirname, ".")}`);
 console.log(`│  minified:  ${fmt(minified)}  (${minified} bytes)`);
 console.log(`│  gzipped:   ${fmt(gzipped)}  (${gzipped} bytes)`);

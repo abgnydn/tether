@@ -2,10 +2,10 @@
 
 // Apollo+Hermes — topbar that sits above the vault + chat.
 // Brand mark left, workspace switcher next to it, backend chip + settings cog right.
-// Mirrors the OLD MarkView vault-topbar shape (sticky, blurred near-black bar) but
+// Mirrors the OLD Tether vault-topbar shape (sticky, blurred near-black bar) but
 // strips the in-vault controls — those live in VaultExperience now.
 //
-// Hephaestus 2026-04-26: replaced the `globalThis.__markview_storage` probe with
+// Hephaestus 2026-04-26: replaced the `globalThis.__tether_storage` probe with
 // the real WorkspacesManager-backed switcher. Multi-workspace shipped.
 
 import { A } from "@solidjs/router";
@@ -30,11 +30,11 @@ export default function Topbar(props: TopbarProps) {
 
   return (
     <header class="mv-topbar">
-      <A href="/chat" class="mv-topbar__brand" aria-label="markview">
+      <A href="/chat" class="mv-topbar__brand" aria-label="tether">
         <span class="mv-topbar__brand-mark" aria-hidden>
           <span class="mv-topbar__brand-dot" />
         </span>
-        <span class="mv-topbar__brand-name">markview</span>
+        <span class="mv-topbar__brand-name">tether</span>
       </A>
 
       <span class="mv-topbar__sep" aria-hidden>/</span>

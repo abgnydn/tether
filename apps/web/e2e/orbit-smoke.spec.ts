@@ -31,7 +31,7 @@ test("orbit /vault renders without runtime errors after demo seed + click-around
     errors.push({ type: "pageerror", text: `${err.name}: ${err.message}\n${err.stack ?? ""}` });
   });
 
-  await page.goto("https://preview.markview-brain.pages.dev/vault", { waitUntil: "domcontentloaded" });
+  await page.goto("https://preview.tether-brain.pages.dev/vault", { waitUntil: "domcontentloaded" });
   await page.waitForTimeout(1500);
 
   // Click "Try with demo data" if the empty-state CTA is visible.

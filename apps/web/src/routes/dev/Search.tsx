@@ -12,7 +12,7 @@
 // CSR build is being shipped by another agent in parallel.
 
 import { createSignal, Show, For } from "solid-js";
-import { createDevice } from "@markview/kernels";
+import { createDevice } from "@tether/kernels";
 // Direct relative imports because index.ts re-exports for these are landing in
 // a follow-up Athena merge; this file owns its own kernel imports for now.
 // NOTE: extra ../ vs the original Search.tsx because we live under routes/dev/.

@@ -8,7 +8,7 @@
 //   the bundler-resolved absolute URL of any asset — that's what we hand to
 //   `GlobalWorkerOptions.workerSrc` so pdfjs can spawn its own Worker. We do
 //   NOT instantiate the Worker ourselves (that path tripped Vite's HMR in the
-//   old MarkView during dev). The dynamic import of the `?url` specifier means
+//   old Tether during dev). The dynamic import of the `?url` specifier means
 //   the worker stays a code-split chunk; cold load doesn't pay for it.
 //
 //   Tested combinations (works in Vite 6 + Bun + tsc):

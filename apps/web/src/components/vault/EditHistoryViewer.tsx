@@ -4,7 +4,7 @@
 // active doc.
 //
 // Layout: a 220px-wide list of snapshot rows on the left, a read-only
-// `<markview-doc>` preview on the right showing the historical state. Click a
+// `<tether-doc>` preview on the right showing the historical state. Click a
 // row → preview + activate. Click "restore" → the live Y.Doc's shared text is
 // overwritten with the historical content under a single transact() (a fresh
 // snapshot of the CURRENT state is captured first so the action is undoable
@@ -37,8 +37,8 @@ import {
   readYDocContent,
   type SnapshotRecord,
   type VaultDoc,
-} from "@markview/storage";
-import { MarkviewDoc as MarkviewDocElement } from "@markview/viewer";
+} from "@tether/storage";
+import { TetherDoc as TetherDocElement } from "@tether/viewer";
 import { diffLines, formatDiffBadge } from "./diff-utils";
 
 export interface EditHistoryViewerProps {
@@ -256,8 +256,8 @@ export function EditHistoryViewer(props: EditHistoryViewerProps) {
           when={activeContent() != null}
           fallback={<div class="mv-history__empty">no preview</div>}
         >
-          <markview-doc
-            ref={(el: MarkviewDocElement) => {
+          <tether-doc
+            ref={(el: TetherDocElement) => {
               createEffect(() => {
                 const c = activeContent();
                 if (c != null && typeof el.setContent === "function") {
