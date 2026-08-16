@@ -33,7 +33,7 @@
     "@tether/viewer": "workspace:*",
     "@playwright/test": "^1.49.0",
     "@types/jspdf": "^2.0.0",
-    "@types/three": "^0.171.0",
+    "@types/three": "^0.185.4",
     "@webgpu/types": "^0.1.51",
     "typescript": "^5.7.2",
     "vite": "^6.0.3",
